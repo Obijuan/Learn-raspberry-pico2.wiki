@@ -790,6 +790,9 @@ Se firma el binario puro
 
 Se genera el fichero de arranque .uf2 que es el que se mete en el dispositivo usb. Se genera a partir del elf... no de los binarios creados antes (ni el puro ni el firmado)
 
+12. riscv32-unknown-elf-size -A Test1.ino.elf
+
+Mostrar información sobre el tamaño del ejecutable
 
 
 
