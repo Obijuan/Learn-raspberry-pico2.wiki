@@ -778,6 +778,10 @@ Test1.ino.cpp.o core.a boot2.o ota.o libpico.a libipv4.a libbearssl.a
 
 Aquí se hace el linkado para generar el fichero ejecutable: `Test1.ino.elf`
 
+9. riscv32-unknown-elf-objcopy -Obinary Test1.ino.elf Test1.ino.bin
+
+Se genera el fichero ejecutable binario puro
+
 
 
 🚧 (DEBUG) 🚧
