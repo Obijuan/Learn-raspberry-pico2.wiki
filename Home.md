@@ -229,7 +229,9 @@ obijuan@JANEL:~$
 
 Efectivamente NO tenemos acceso. Vamos a cerrar la sesión y volver a entrar, y repetimos la operación
 
-
+He cerrado la sesión y vuelto a entrar: no consigo los permisos... joder...
+He apagado y vuelto a encender... tampoco!!!
+No obstante voy a volver a probar con el ide de arduino para cerciorarme...
 
 
 🚧 (DEBUG) 🚧
