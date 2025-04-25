@@ -244,6 +244,37 @@ Failed uploading: uploading error: exit status 249
 
 Así que voy a intentar lograr permisos de acceso, y luego sigo las pruebas
 
+Miro el dispositivo. Pertenece al grupo "dialout"
+
+```bash
+obijuan@JANEL:~$ ls -l /dev/ttyACM0 
+crw-rw---- 1 root dialout 166, 0 Apr 25 13:24 /dev/ttyACM0
+```
+
+Cuando conecto la Alhambra-II, veo que sus dos dispositivos pertenecen al grupo **plugdev**
+obijuan@JANEL:~$ ls -l /dev/ttyUSB0
+crw-rw---- 1 root plugdev 188, 0 Apr 25 13:30 /dev/ttyUSB0
+obijuan@JANEL:~$ ls -l /dev/ttyUSB1
+crw-rw---- 1 root plugdev 188, 1 Apr 25 13:30 /dev/ttyUSB1
+
+En el rules de la pico NO VEO NADA DE dialout... así que voy a cambiar el grupo de dialout a plugdev a ver qué pasa
+
+```bash
+obijuan@JANEL:~$ sudo chgrp plugdev /dev/ttyACM0
+obijuan@JANEL:~$ ls -l /dev/ttyACM0
+crw-rw---- 1 root plugdev 166, 0 Apr 25 13:32 /dev/ttyACM0
+```
+
+Y ahora intento escribir:
+
+```bash
+obijuan@JANEL:~$ echo "hola" > /dev/ttyACM0 
+obijuan@JANEL:~$
+```
+
+Siiiii!!! Bueno... esto ya lo tengo....
+Ahora voy a probar con el ide de arduino
+
 
 
 🚧 (DEBUG) 🚧
