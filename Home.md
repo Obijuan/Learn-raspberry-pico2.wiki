@@ -367,4 +367,41 @@ Flashing /media/obijuan/RP2350 (RP2350)
 Wrote 189952 bytes to /media/obijuan/RP2350/NEW.UF2
 ```
 
+Hay muchos parámetros que se pasan, y los paths son larguísimo... Voy a ir desenmarañando un poco todo
+
+Las fuentes se guardan en esta ruta `~/.cache/arduino/sketches/9D0067A39D552051537EA5CF80B2B377/sketch`. Ese número largo es un número único que se genera. Los ficheros que nos encontramos ahí son:
+
+```bash
+obijuan@JANEL:~/.cache/arduino/sketches/9D0067A39D552051537EA5CF80B2B377/sketch$ ls
+Test1.ino.cpp  Test1.ino.cpp.d  Test1.ino.cpp.o
+obijuan@JANEL:~/.cache/arduino/sketches/9D0067A39D552051537EA5CF80B2B377/sketch$
+```
+* Test1.ino.cpp: Son las fuentes originales, ligeramente modificadas
+
+```cpp
+#include <Arduino.h>
+#line 1 "/home/obijuan/Arduino/Test1/Test1.ino"
+#line 1 "/home/obijuan/Arduino/Test1/Test1.ino"
+void setup();
+#line 5 "/home/obijuan/Arduino/Test1/Test1.ino"
+void loop();
+#line 1 "/home/obijuan/Arduino/Test1/Test1.ino"
+void setup() {
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(LED_BUILTIN, HIGH);                    
+}
+```
+
+
+
+1. riscv32-unknown-elf-g++  Test1.ino.cpp -o /dev/null
+
+Se compila el fichero Test1.ino.cpp, pero no se genera ejecutable, que se envía a /dev/null. Me imagino que simplemente es para comprobar si está todo ok..
+
+
+
+
 🚧 (DEBUG) 🚧
