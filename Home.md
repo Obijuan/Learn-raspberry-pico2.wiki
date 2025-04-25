@@ -313,7 +313,7 @@ obijuan@JANEL:~$
 
 SIIIIII!!! Joder... ya sí ha funcionado.... Ya tengo el blink!
 
-
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img18-blinky.gif)  
 
 
 🚧 (DEBUG) 🚧
