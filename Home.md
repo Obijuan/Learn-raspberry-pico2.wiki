@@ -416,6 +416,10 @@ Este comando se usa para firmar. Genera el archivo `Updater_Signing.h` que conti
 #define ARDUINO_SIGNING 0
 ```
 
+5. riscv32-unknown-elf-g++ -c Test1.ino.cpp -o 9D0067A39D552051537EA5CF80B2B377/sketch/Test1.ino.cpp.o
+
+Compilación del sketch
+
 
 
 
