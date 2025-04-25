@@ -940,6 +940,17 @@ obijuan@JANEL:~/Develop/pico/pico-sdk$ cd ..
 obijuan@JANEL:~/Develop/pico$ git clone https://github.com/raspberrypi/pico-examples.git --branch master
 ```
 
+Vamos a probar el hola mundo:
+
+```bash
+obijuan@JANEL:~/Develop/pico$ cd pico-examples/
+obijuan@JANEL:~/Develop/pico/pico-examples$ mkdir build
+obijuan@JANEL:~/Develop/pico/pico-examples$ cd build/
+obijuan@JANEL:~/Develop/pico/pico-examples$ export PICO_SDK_PATH=../../pico-sdk
+```
+
+Mierda... hay que usar el cmake y peta porque no encuentra la toolchain... pero es que está buscando la de arm!!! Joder...
+
 
 
 
