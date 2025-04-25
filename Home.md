@@ -831,9 +831,11 @@ Sale mucho código. Si lo redireccionamos a un fichero y lo editamos, encontramo
 [...]
 ```
 
-El código tiene sentid... se compila usando el juego de instrucciones comprimido
+El código tiene sentido... se compila usando el juego de instrucciones comprimido
 
+## Hacia el hola mundo
 
+Con el IDE de Arduino he puesto la placa en marcha, y he aprendido a manejarla. Me he familiarizado con ella... y servirá para hacer un montón de pruebas....
 
 
 
