@@ -233,5 +233,17 @@ He cerrado la sesión y vuelto a entrar: no consigo los permisos... joder...
 He apagado y vuelto a encender... tampoco!!!
 No obstante voy a volver a probar con el ide de arduino para cerciorarme...
 
+Nada... no se carga. El mensaje de error es el mismo. He visto que hay una opción para cambiar el módo de carga y he seleccionado **picotool** (Está en Tools/upload Method). Sale otro mensaje de error:
+
+```
+Sketch uses 64960 bytes (1%) of program storage space. Maximum is 4186112 bytes.
+Global variables use 22068 bytes (4%) of dynamic memory, leaving 502220 bytes for local variables. Maximum is 524288 bytes.
+No accessible RP2040/RP2350 devices in BOOTSEL mode were found.
+Failed uploading: uploading error: exit status 249
+```
+
+Así que voy a intentar lograr permisos de acceso, y luego sigo las pruebas
+
+
 
 🚧 (DEBUG) 🚧
