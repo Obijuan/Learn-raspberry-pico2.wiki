@@ -275,6 +275,28 @@ obijuan@JANEL:~$
 Siiiii!!! Bueno... esto ya lo tengo....
 Ahora voy a probar con el ide de arduino
 
+SIIIIIIIIIIIIIIIIIIII!!! Ha cargado!!!!!!
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img17-Arduino-IDE-upload-ok.png)  
+
+Ahora viene ya la prueba definitiva... cargar el Blink!!!
+
+y... NO HA FUNCIONADO!! Su puta madre...
+
+Haciendo pruebas he visto que se ha vuelto a montar el /dev/ttyACM0 en el grupo dialout... así que voy a probar otra cosa...
+
+Mierda!!! He visto que mi usuario NO ESTÁ EN EL GRUPO dialout!!!
+
+```bash
+obijuan@JANEL:~$ groups
+obijuan adm cdrom sudo dip plugdev users lpadmin
+obijuan@JANEL:~$ 
+```
+
+obijuan@JANEL:~$ sudo usermod -a -G dialout obijuan
+[sudo] password for obijuan: 
+obijuan@JANEL:~$
+
 
 
 🚧 (DEBUG) 🚧
