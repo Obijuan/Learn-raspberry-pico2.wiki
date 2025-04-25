@@ -782,6 +782,11 @@ Aquí se hace el linkado para generar el fichero ejecutable: `Test1.ino.elf`
 
 Se genera el fichero ejecutable binario puro
 
+10. python3 -I signing.py --bin Test1.ino.bin --out Test1.ino.bin.signed
+
+Se firma el binario puro
+
+
 
 
 🚧 (DEBUG) 🚧
