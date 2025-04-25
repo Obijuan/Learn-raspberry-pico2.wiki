@@ -146,3 +146,8 @@ En la parte inferior derecha vemos que está la Raspberry pi pico 2 con UF2 dete
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img10-Arduino-IDE-conf7.png)  
 
+Ahora llega el momento clave. Hay que pulsar el botón de UPLOAD:
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img11-Arduino-IDE-conf8.png)  
+
+
