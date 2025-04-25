@@ -405,7 +405,11 @@ Se compila el fichero Test1.ino.cpp, pero no se genera ejecutable, que se envía
 
 Ahora se compila "de verdad" y se deja en un fichero temporal `sketch_merged.cpp`
 
-3. 
+3. ctags -u --language-force=c++ -f /tmp/2011513287/sketch_merged.cpp
+
+El comando ctags no se bien lo que hace, pero en cualquier caso añade etiquetas o meta-información en el archivo antes creado (sketch_merged.cpp)
+
+4. 
 
 
 
