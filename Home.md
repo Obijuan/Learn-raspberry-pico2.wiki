@@ -134,4 +134,8 @@ En la parte superio vemos que está seleccionada
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img07-Arduino-IDE-conf4.png)  
 
+En el menú de tools encontramos la información sobre la placa. Vamos a establecer el **RISC-V**:
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img08-Arduino-IDE-conf5.png)  
+
 
