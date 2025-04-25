@@ -146,9 +146,30 @@ En la parte inferior derecha vemos que está la Raspberry pi pico 2 con UF2 dete
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img10-Arduino-IDE-conf7.png)  
 
-Ahora llega el momento clave. Hay que pulsar el botón de UPLOAD:
+Ahora llega el momento clave. Hay que pulsar el botón de UPLOAD. Lo que vamos a cargar es un programa NULO. La idea es comprobar primero si las toolchains y las comunicaciones con la placa van bien
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img11-Arduino-IDE-conf8.png)  
+
+Empieza el proceso. Primero pone que compilando y luego subiendo...
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img12-Arduino-IDE-conf9.png)  
+
+y Ya termina!!!! Vemos que ahora nos pone que NO CONECTADA
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img13-Arduino-IDE-conf10.png)  
+
+Esto es así porque la placa ya no está MONTADA como una unidad USB. Se ha cargado el programa nulo y se está ejecutado. En la placa no vemos nada, pero ya no está en modo USB. Sin embargo sí que vemos que ha aparecido un **PUERTO SERIE**:
+
+```
+obijuan@JANEL:~$ ls /dev/ttyACM0 
+/dev/ttyACM0
+obijuan@JANEL:~$
+```
+Esta placa es la leche!! Ahora configuramos arduino para decirle que la placa está en el puerto serie, y será lo que utilicemos ahora para las cargas
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img14-Arduino-IDE-conf11.png)  
+
+
 
 
 🚧 (DEBUG) 🚧
