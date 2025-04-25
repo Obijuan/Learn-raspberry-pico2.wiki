@@ -142,3 +142,7 @@ Desde **Tools/Port** seleccionamos la opción **UF2 Board**
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img08-Arduino-IDE-conf5.png)  
 
+En la parte inferior derecha vemos que está la Raspberry pi pico 2 con UF2 detectada
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img10-Arduino-IDE-conf7.png)  
+
