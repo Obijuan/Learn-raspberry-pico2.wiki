@@ -113,5 +113,9 @@ https://github.com/earlephilhower/arduino-pico/releases/download/global/package_
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img05-Arduino-IDE-conf1.png)  
 
-Al hacerlo se empiezan a descargar las toolchains y todos los ficheros necesarios
+Al hacerlo se baja el fichero json y se instala. El siguiente paso es **instalar las toolchains** para ello pinchamos en el botón icono del lateral izquierda (Board manager). En la búsqueda ponemos `pico` y nos aparecerá la placa **Pico 2**. Pinchamos en el icono de **INSTALL**. En el pantallazo yo ya lo he instalado, por lo que aparece como ya instalado y con la posibilidad de eliminarlos. 
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img05-Arduino-IDE-conf2.png)  
+
+Esto se baja todas las toolchains y las instala
 
