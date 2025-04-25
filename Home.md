@@ -760,6 +760,20 @@ SECTIONS
 }
 ```
 
+7. riscv32-unknown-elf-gcc -march=rv32imac_zicsr_zifencei_zba_zbb_zbs_zbkb -mabi=ilp32 -c /home/obijuan/.arduino15/packages/rp2040/hardware/rp2040/4.5.2/boot2/rp2350-riscv/none.S -o boot2.o
+
+El fichero none.S se compila a boot2.o. Vamos a echar un vistacillo a este fichero en ensamblador, a ver si saco algo en claro
+
+```asm
+.section .boot2, "ax"
+
+.global __boot2_entry_point
+__boot2_entry_point:
+```
+
+Se define la sección `.boot2` y el punto de entrada __boot2_entry_point
+
+8. 
 
 
 🚧 (DEBUG) 🚧
