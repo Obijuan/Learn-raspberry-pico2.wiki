@@ -1024,7 +1024,85 @@ obijuan@JANEL:~/Develop/pico/pico-examples/build$
 
 Esto NO ha petado...
 
+Para compilar el blink hay que hacer:
 
+```bash
+obijuan@JANEL:~/Develop/pico/pico-examples/build$ cd blink
+obijuan@JANEL:~/Develop/pico/pico-examples/build/blink$ ls
+CMakeFiles  cmake_install.cmake  Makefile  picotool
+obijuan@JANEL:~/Develop/pico/pico-examples/build/blink$
+```
+
+Ahora ejecutamos make
+
+```bash
+obijuan@JANEL:~/Develop/pico/pico-examples/build/blink$ make
+Built target picotoolForceReconfigure
+Creating directories for 'picotoolBuild'
+No download step for 'picotoolBuild'
+No update step for 'picotoolBuild'
+No patch step for 'picotoolBuild'
+Performing configure step for 'picotoolBuild'
+Not searching for unused variables given on the command line.
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+.//home/obijuan/Develop/pico/pico-examples/build/_deps/picotool/
+-- Using the single-header code from /home/obijuan/Develop/pico/pico-examples/build/_deps/picotool-src/lib/nlohmann_json/single_include/
+PICOTOOL_NO_LIBUSB is set - no USB support will be built
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/obijuan/Develop/pico/pico-examples/build/_deps/picotool-build
+Performing build step for 'picotoolBuild'
+[ 83%] Built target mbedtls
+[ 85%] Built target errors
+[ 88%] Built target elf
+[ 91%] Built target bintool
+[ 93%] Built target elf2uf2
+[100%] Built target picotool
+Performing install step for 'picotoolBuild'
+[ 83%] Built target mbedtls
+[ 85%] Built target errors
+[ 88%] Built target elf
+[ 91%] Built target bintool
+[ 93%] Built target elf2uf2
+[100%] Built target picotool
+Install the project...
+-- Install configuration: "Release"
+Performing test step for 'picotoolBuild'
+picotool v2.1.2-develop (Linux, GNU-13.3.0, Release)
+Completed 'picotoolBuild'
+Built target picotoolBuild
+Building ASM object pico-sdk/src/rp2350/boot_stage2/CMakeFiles/bs2_default.dir/compile_time_choice.S.o
+Linking ASM executable bs2_default.elf
+Built target bs2_default
+Generating bs2_default.bin
+Generating bs2_default_padded_checksummed.S
+Building ASM object pico-sdk/src/rp2350/boot_stage2/CMakeFiles/bs2_default_library.dir/bs2_default_padded_checksummed.S.o
+Built target bs2_default_library
+Building C object blink/CMakeFiles/blink.dir/blink.c.o
+/tmp/ccsWr6Mz.s: Assembler messages:
+/tmp/ccsWr6Mz.s:59: Error: selected processor does not support `mcrr p0,#4,r3,r2,c4' in Thumb mode
+/tmp/ccsWr6Mz.s:106: Error: selected processor does not support `mcrr p0,#4,r3,r0,c0' in Thumb mode
+/tmp/ccsWr6Mz.s:171: Error: selected processor does not support `mcrr p0,#4,r3,r2,c4' in Thumb mode
+/tmp/ccsWr6Mz.s:234: Error: selected processor does not support `mcrr p0,#4,r4,r6,c0' in Thumb mode
+/tmp/ccsWr6Mz.s:265: Error: selected processor does not support `mcrr p0,#4,r4,r5,c0' in Thumb mode
+make[2]: *** [blink/CMakeFiles/blink.dir/build.make:76: blink/CMakeFiles/blink.dir/blink.c.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:5640: blink/CMakeFiles/blink.dir/all] Error 2
+make: *** [Makefile:91: all] Error 2
+obijuan@JANEL:~/Develop/pico/pico-examples/build/blink$
+```
+
+Joder.. hace mil cosas... Y PETA!! Su puta madre....
 
 
 🚧 (DEBUG) 🚧
