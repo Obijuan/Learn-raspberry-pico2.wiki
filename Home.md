@@ -395,12 +395,13 @@ void loop() {
 }
 ```
 
-
+Estos son los comandos ejecutados, sin paths, sin parámetros y sólo dejando lo fundamental
 
 1. riscv32-unknown-elf-g++  Test1.ino.cpp -o /dev/null
 
 Se compila el fichero Test1.ino.cpp, pero no se genera ejecutable, que se envía a /dev/null. Me imagino que simplemente es para comprobar si está todo ok..
 
+2. 
 
 
 
