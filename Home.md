@@ -885,6 +885,25 @@ Este código tiene mucho sentido. Se mete en a0 el pin del LED. Y en el a1 el va
 
 Lo interesante es que se llama a funciones interesantes: **gp_io_init**, **<gpio_set_dir>**, <gpio_set_pulls>. Vamos a echar un vistazo a ver qué es lo que hacen...
 
+No saco nada en claro porque están con el juego comprimido... Voy a analizar loop a ver...
+
+```asm
+10003176 <loop>:
+10003176:	4585                	c.li	a1,1
+10003178:	4565                	c.li	a0,25
+1000317a:	a981                	c.j	100035ca <__digitalWrite>
+```
+Se llama a la función **DigitalWrite** pasándole como argumentos a0=25, que es el pin, y a1 es el estado `1` 
+
+Vamos a ver la función digitalWrite.... ummm está... pero no saco nada en claro
+
+## Hacia el Hola mundo
+
+Dejamos el entorno de Arduino. Está muy bien para hacer las primeras pruebas, y para comprobar cosas.. sin embargo lo veo complicado para llegar al bajo nivel...
+
+El objetivo es hacer un "Hola mundo" en ensamblador y conocer la manera de cargarlo en la placa... Voy a buscar información sobre el tema
+
+
 
 
 🚧 (DEBUG) 🚧
