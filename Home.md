@@ -45,4 +45,33 @@ Buscando información, he visto que la placa se puede utilizar desde el Entorno 
 
 ## Entorno de Arduino
 
+Voy a seguir las instrucciones indicadas en este vídeo de Youtube:  https://www.youtube.com/watch?v=cG89EN-pkWs
+
+La placa no está directamente soportada por el IDE, pero se puede añadir muy fácilmente. Hay que configurarla con un fichero JSON accesible desde esta URL: https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
+
+Voy a echar un vistazo al fichero, por curiosidad. Lo he subido también a este repo. Es un fichero muy grande. Pero su estructura principal es esta:
+
+```json
+{
+  "packages": [
+    {
+      "name": "rp2040",
+      "maintainer": "Earle F. Philhower, III",
+      "websiteURL": "https://github.com/earlephilhower/arduino-pico",
+      "email": "earlephilhower@yahoo.com",
+      "help": {
+        "online": "https://arduino-pico.readthedocs.io/en/latest/"
+      },
+      "platforms": [...
+      ],
+      "tools": [...
+      ]
+   }
+  ]
+}
+```
+
+
+
+
 
