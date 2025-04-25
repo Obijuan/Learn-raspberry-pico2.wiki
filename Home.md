@@ -119,3 +119,11 @@ Al hacerlo se baja el fichero json y se instala. El siguiente paso es **instalar
 
 Esto se baja todas las toolchains y las instala. Antes de seguir quiero ver dónde ha instalado las toolchains
 
+Los paquetes se han instalado aquí:  `/home/obijuan/.arduino15/packages`
+
+* Las toolchains están aquí: `/home/obijuan/.arduino15/packages/rp2040/tools`
+* El pico-sdk aquí: `/home/obijuan/.arduino15/packages/rp2040/hardware/rp2040`
+
+Todos los binarios del gcc están aquí: `/home/obijuan/.arduino15/packages/rp2040/tools/pqt-gcc-riscv/4.0.1-8ec9d6f/bin`
+
+
