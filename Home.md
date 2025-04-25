@@ -71,7 +71,30 @@ Voy a echar un vistazo al fichero, por curiosidad. Lo he subido también a este 
 }
 ```
 
+Vemos lo que hay en platforms:
 
+```json
+{
+"platforms": [
+        {
+          "category": "Raspberry Pi Pico",
+          "name": "Raspberry Pi Pico/RP2040/RP2350",
+          "url": "https://github.com/earlephilhower/arduino-pico/releases/download/4.5.2/rp2040-4.5.2.zip",
+          "version": "4.5.2",
+          "architecture": "rp2040",
+          "archiveFileName": "rp2040-4.5.2.zip",
+          "boards": [...
+          ],
+          "help": {...},
+          "size": "...",
+          "checksum": "..."
+        }
+    ]        
+}
+```
 
+Vemos que apunta al paquete `rp2040-4.5.2.zip` dado por una URL... Lo he bajado, y lo que está ahí guardado es el entorno de desarrollo pico-sdk
+
+En tools están las toolchains, como el gcc... Están compiladas en este enlace: https://github.com/earlephilhower/pico-quick-toolchain
 
 
