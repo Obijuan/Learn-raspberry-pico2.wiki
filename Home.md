@@ -293,10 +293,24 @@ obijuan adm cdrom sudo dip plugdev users lpadmin
 obijuan@JANEL:~$ 
 ```
 
+Se añade con este comando:
+
+```bash
 obijuan@JANEL:~$ sudo usermod -a -G dialout obijuan
 [sudo] password for obijuan: 
 obijuan@JANEL:~$
+```
 
-sudo usermod -a -G dialout obijuan
+He tenido algunos problemas... tras reiniciar ya consigo aparecer en el grupo correcto:
+
+
+```bash
+obijuan@JANEL:~$ groups
+obijuan adm dialout cdrom sudo dip plugdev users lpadmin
+obijuan@JANEL:~$ echo "hola" > /dev/ttyACM0
+obijuan@JANEL:~$
+```
+
+
 
 🚧 (DEBUG) 🚧
