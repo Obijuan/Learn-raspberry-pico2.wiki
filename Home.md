@@ -39,3 +39,6 @@ https://www.raspberrypi.com/documentation/microcontrollers/?version=5A09D5312E22
 
 Esa URL es la que voy a utilizar como referencia para la documentación
 
+La Raspberry pico 2 utiliza el [Chip RP](https://www.raspberrypi.com/documentation/microcontrollers/silicon.html#rp2350), desarrollado por la propia empresa Raspberry. Incluye 2 cores de ARM y 2 cores de RISC-V. NO hay 4 cores en total, sino que se pueden seleccionar los dos ARM o los 2 RISC-V. Yo estoy interesado en los RISC-V, y es en lo que quiero profundizar 
+
+
