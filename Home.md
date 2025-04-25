@@ -798,6 +798,40 @@ Mostrar información sobre el tamaño del ejecutable
 
 Este comando realiza el flasheado
 
+Conociendo cuál es el ejecutable, se puede desensamblar... el problema es que se linka con cantidad de librerías.. y es un ejecutable muy gordo. Para desensamblaro usamos este comando:
+
+```bash
+riscv64-unknown-elf-objdump  -m riscv -D -d  -M no-aliases --disassembler-color=on  Test1.ino.elf
+```
+Sale mucho código. Si lo redireccionamos a un fichero y lo editamos, encontramos el punto de entrada `main`. Reproduzco aquí su comienzo:
+
+```asm
+10003346 <main>:
+10003346:	1141                	c.addi	sp,-16
+10003348:	00000793          	addi	a5,zero,0
+1000334c:	c422                	c.swsp	s0,8(sp)
+1000334e:	00f03733          	sltu	a4,zero,a5
+10003352:	20005437          	lui	s0,0x20005
+10003356:	c606                	c.swsp	ra,12(sp)
+10003358:	c226                	c.swsp	s1,4(sp)
+1000335a:	c04a                	c.swsp	s2,0(sp)
+1000335c:	56e40123          	sb	a4,1378(s0) # 20005562 <__isFreeRTOS>
+10003360:	e7a1                	c.bnez	a5,100033a8 <main+0x62>
+10003362:	00000793          	addi	a5,zero,0
+10003366:	e781                	c.bnez	a5,1000336e <main+0x28>
+10003368:	00000793          	addi	a5,zero,0
+1000336c:	cf95                	c.beqz	a5,100033a8 <main+0x62>
+1000336e:	04c00593          	addi	a1,zero,76
+10003372:	4505                	c.li	a0,1
+10003374:	2239                	c.jal	10003482 <__wrap_calloc>
+10003376:	200057b7          	lui	a5,0x20005
+1000337a:	04c00613          	addi	a2,zero,76
+1000337e:	4581                	c.li	a1,0
+10003380:	84aa                	c.mv	s1,a0
+[...]
+```
+
+El código tiene sentid... se compila usando el juego de instrucciones comprimido
 
 
 
