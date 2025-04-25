@@ -297,6 +297,6 @@ obijuan@JANEL:~$ sudo usermod -a -G dialout obijuan
 [sudo] password for obijuan: 
 obijuan@JANEL:~$
 
-
+sudo usermod -a -G dialout obijuan
 
 🚧 (DEBUG) 🚧
