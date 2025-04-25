@@ -113,3 +113,5 @@ https://github.com/earlephilhower/arduino-pico/releases/download/global/package_
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img05-Arduino-IDE-conf1.png)  
 
+Al hacerlo se empiezan a descargar las toolchains y todos los ficheros necesarios
+
