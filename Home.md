@@ -16,8 +16,24 @@ La placa me llegó muy rápido (en 2 días), y ya la tengo aquí:
 
 Voy a empezar las pruebas y la documentación. Lo primero que hago es conectarla al USB a ver qué dispositivo aparece por defecto, y cómo se comporta la placa
 
-La conecto y NO se enciende ningún led... pero se monta como una unidad de USB y se abre un explorador de ficheros
+La conecto y NO se enciende ningún led... pero se monta como una **unidad de USB** y se abre un explorador de ficheros
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img02-nautilus.png)  
 
+También podemos acceder desde el terminal. Vemos que hay dos archivos
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img03-terminal.png)  
+
+El fichero `INFO_UF2.TXT` contiene esta información:
+
+```
+UF2 Bootloader v1.0
+Model: Raspberry Pi RP2350
+Board-ID: RP2350
+```
+El otro fichero es un HTML que al pincharlo te redirije a esta web:
+
+https://www.raspberrypi.com/documentation/microcontrollers/?version=5A09D5312E22
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img04-navegador-raspberry-site.png)  
 
