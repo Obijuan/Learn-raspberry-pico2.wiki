@@ -844,6 +844,47 @@ Vamos a echar un vistazo al **setup**, a ver si lo encontramos
 
 Este código tiene mucho sentido. Se mete en a0 el pin del LED. Y en el a1 el valor 1 (que no tengo claro lo que es todavía). Y luego salta a la función **__pinMode**
 
+```asm
+100034f4 <__pinMode>:
+100034f4:	47f5                	c.li	a5,29
+100034f6:	0ca7e963          	bltu	a5,a0,100035c8 <__pinMode+0xd4>
+100034fa:	1141                	c.addi	sp,-16
+100034fc:	c226                	c.swsp	s1,4(sp)
+100034fe:	c606                	c.swsp	ra,12(sp)
+10003500:	c422                	c.swsp	s0,8(sp)
+10003502:	47a1                	c.li	a5,8
+10003504:	84ae                	c.mv	s1,a1
+10003506:	0ab7ec63          	bltu	a5,a1,100035be <__pinMode+0xca>
+1000350a:	100127b7          	lui	a5,0x10012
+1000350e:	1a078793          	addi	a5,a5,416 # 100121a0 <__EH_FRAME_BEGIN__+0x36c>
+10003512:	20f5c7b3          	sh2add	a5,a1,a5
+10003516:	439c                	c.lw	a5,0(a5)
+10003518:	842a                	c.mv	s0,a0
+1000351a:	8782                	c.jr	a5
+1000351c:	22a010ef          	jal	ra,10004746 <gpio_init>
+10003520:	4581                	c.li	a1,0
+10003522:	8522                	c.mv	a0,s0
+10003524:	377d                	c.jal	100034d2 <gpio_set_dir>
+10003526:	4601                	c.li	a2,0
+10003528:	4581                	c.li	a1,0
+1000352a:	8522                	c.mv	a0,s0
+1000352c:	1e0010ef          	jal	ra,1000470c <gpio_set_pulls>
+10003530:	200057b7          	lui	a5,0x20005
+10003534:	90878793          	addi	a5,a5,-1784 # 20004908 <_ZL3_pm>
+10003538:	20f447b3          	sh2add	a5,s0,a5
+1000353c:	c384                	c.sw	s1,0(a5)
+1000353e:	47e5                	c.li	a5,25
+10003540:	0687ff63          	bgeu	a5,s0,100035be <__pinMode+0xca>
+10003544:	8522                	c.mv	a0,s0
+10003546:	4422                	c.lwsp	s0,8(sp)
+10003548:	40b2                	c.lwsp	ra,12(sp)
+1000354a:	4492                	c.lwsp	s1,4(sp)
+1000354c:	0141                	c.addi	sp,16
+1000354e:	0c60106f          	jal	zero,10004614 <_Z13__clearADCPinh>
+```
+
+Lo interesante es que se llama a funciones interesantes: **gp_io_init**, **<gpio_set_dir>**, <gpio_set_pulls>. Vamos a echar un vistazo a ver qué es lo que hacen...
+
 
 
 🚧 (DEBUG) 🚧
