@@ -192,6 +192,44 @@ Failed uploading: uploading error: exit status 1
 ```
 En vídeo sí les funciona bien... Pero es una máquina windows... Esto huele a que es un problema de permisos con el puerto serie... Seguramente tengo que añadir algunas reglas en el **udev** para tener todal acceso a todo. Voy a buscar información sobre el tema
 
+Según leo en este enlace:
+
 https://github.com/raspberrypi/picotool#linux--macos
+
+dice que para usar las picotools sin sudo hay que copiar el fichero de las reglas en el `/etc/udev/rules.d/`
+
+Lo podemos hacer ejecutando estos dos comandos. Primero bajamos el archivo .rules y luego lo copiamos
+
+```bash
+wget https://github.com/raspberrypi/picotool/raw/refs/heads/master/udev/99-picotool.rules
+sudo cp 99-picotool.rules /etc/udev/rules.d/
+```
+Comprobamos que efectivamente se ha copiado bien. Esto es lo que me aparece a mi:
+
+```bash
+obijuan@JANEL:~$ ls /etc/udev/rules.d/
+60-libsigrok.rules              70-snap.gimp.rules
+61-libsigrok-plugdev.rules      70-snap.libreoffice.rules
+61-libsigrok-uaccess.rules      70-snap.snapd-desktop-integration.rules
+70-snap.cheese.rules            70-snap.snapd.rules
+70-snap.chromium.rules          70-snap.snap-store.rules
+70-snap.cups.rules              80-fpga-ftdi.rules
+70-snap.firefox.rules           99-picotool.rules
+70-snap.firmware-updater.rules
+obijuan@JANEL:~$ 
+```
+
+Para que tenga efecto hay que cerrar la sesión y volver a abrirla. Pero para comprobar que efectivamente tenemos permisos vamos a ejecutar este comando de prueba:
+
+```bash
+obijuan@JANEL:~$ echo "hola" > /dev/ttyACM0 
+bash: /dev/ttyACM0: Permission denied
+obijuan@JANEL:~$
+```
+
+Efectivamente NO tenemos acceso. Vamos a cerrar la sesión y volver a entrar, y repetimos la operación
+
+
+
 
 🚧 (DEBUG) 🚧
