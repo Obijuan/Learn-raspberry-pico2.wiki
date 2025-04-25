@@ -103,3 +103,13 @@ x86_64-linux-gnu.riscv32-unknown-elf-8ec9d6f.240929.tar.gz
 
 Y efectivamente están todas las herramientas de gnu para el riscv. Ya compiladas
 
+Ahora que ya tengo claro el panorama, sigo las instrucciones del vídeo: https://www.youtube.com/watch?v=cG89EN-pkWs
+
+Lo primero es ir a File/Preferences y copiar en la zona indicada este enlace con el json:  
+
+```
+https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
+```
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img05-Arduino-IDE-conf1.png)  
+
