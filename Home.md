@@ -138,4 +138,7 @@ En el menú de tools encontramos la información sobre la placa. Vamos a estable
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img08-Arduino-IDE-conf5.png)  
 
+Desde **Tools/Port** seleccionamos la opción **UF2 Board**
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img08-Arduino-IDE-conf5.png)  
 
