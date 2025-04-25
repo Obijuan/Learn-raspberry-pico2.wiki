@@ -311,6 +311,9 @@ obijuan@JANEL:~$ echo "hola" > /dev/ttyACM0
 obijuan@JANEL:~$
 ```
 
+SIIIIII!!! Joder... ya sí ha funcionado.... Ya tengo el blink!
+
+
 
 
 🚧 (DEBUG) 🚧
