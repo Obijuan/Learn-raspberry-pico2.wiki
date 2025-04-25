@@ -97,4 +97,9 @@ Vemos que apunta al paquete `rp2040-4.5.2.zip` dado por una URL... Lo he bajado,
 
 En tools están las toolchains, como el gcc... Están compiladas en este enlace: https://github.com/earlephilhower/pico-quick-toolchain
 
+He echado un vistazo a este fichero:
+
+x86_64-linux-gnu.riscv32-unknown-elf-8ec9d6f.240929.tar.gz 
+
+Y efectivamente están todas las herramientas de gnu para el riscv. Ya compiladas
 
