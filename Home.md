@@ -401,7 +401,11 @@ Estos son los comandos ejecutados, sin paths, sin parámetros y sólo dejando lo
 
 Se compila el fichero Test1.ino.cpp, pero no se genera ejecutable, que se envía a /dev/null. Me imagino que simplemente es para comprobar si está todo ok..
 
-2. 
+2. riscv32-unknown-elf-g++ -c Test1.ino.cpp -o /tmp/2011513287/sketch_merged.cpp
+
+Ahora se compila "de verdad" y se deja en un fichero temporal `sketch_merged.cpp`
+
+3. 
 
 
 
