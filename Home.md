@@ -773,7 +773,11 @@ __boot2_entry_point:
 
 Se define la sección `.boot2` y el punto de entrada __boot2_entry_point
 
-8. 
+8. riscv32-unknown-elf-g++  -Wl,--script=memmap_default.ld -Wl,-Map,Test1.ino.map -o Test1.ino.elf 
+Test1.ino.cpp.o core.a boot2.o ota.o libpico.a libipv4.a libbearssl.a
+
+Aquí se hace el linkado para generar el fichero ejecutable: `Test1.ino.elf`
+
 
 
 🚧 (DEBUG) 🚧
