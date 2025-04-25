@@ -903,6 +903,43 @@ Dejamos el entorno de Arduino. Está muy bien para hacer las primeras pruebas, y
 
 El objetivo es hacer un "Hola mundo" en ensamblador y conocer la manera de cargarlo en la placa... Voy a buscar información sobre el tema
 
+Con VSCode hay una extensión... pero de momento voy a instalar las herramientas "a mano" para entenderlas bien. Las instrucciones las he encontrado en este PDF:  https://datasheets.raspberrypi.com/pico/getting-started-with-pico.pdf, En el apéndice C (Página 31 del pdf)
+
+Lo primero es bajarse el script "pico_setup.sh". Me lo bajo en el home:
+
+```bash
+obijuan@JANEL:~$ wget https://raw.githubusercontent.com/raspberrypi/pico-setup/master/pico_setup.sh 
+--2025-04-25 20:00:28--  https://raw.githubusercontent.com/raspberrypi/pico-setup/master/pico_setup.sh
+Resolving raw.githubusercontent.com (raw.githubusercontent.com)... 185.199.109.133, 185.199.111.133, 185.199.108.133, ...
+Connecting to raw.githubusercontent.com (raw.githubusercontent.com)|185.199.109.133|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 3344 (3.3K) [text/plain]
+Saving to: ‘pico_setup.sh’
+
+pico_setup.sh       100%[===================>]   3.27K  --.-KB/s    in 0s      
+
+2025-04-25 20:00:29 (24.0 MB/s) - ‘pico_setup.sh’ saved [3344/3344]
+
+obijuan@JANEL:~$ 
+```
+
+OK.... casi la cago... lo anterior era para desarrollar desde una raspberry pi.... Las instrucciones están en la siguiente página:
+
+Hay que clonarse repositorios de github:
+
+```bash
+obijuan@JANEL:~$ cd Develop/
+obijuan@JANEL:~/Develop$ mkdir pico
+obijuan@JANEL:~/Develop$ cd pico
+obijuan@JANEL:~/Develop/pico$ git clone https://github.com/raspberrypi/pico-sdk.git --branch master
+[...]
+obijuan@JANEL:~/Develop/pico$ cd pico-sdk/
+obijuan@JANEL:~/Develop/pico/pico-sdk$ git submodule update --init
+[...]
+obijuan@JANEL:~/Develop/pico/pico-sdk$ cd ..
+obijuan@JANEL:~/Develop/pico$ git clone https://github.com/raspberrypi/pico-examples.git --branch master
+```
+
 
 
 
