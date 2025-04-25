@@ -126,4 +126,6 @@ Los paquetes se han instalado aquí:  `/home/obijuan/.arduino15/packages`
 
 Todos los binarios del gcc están aquí: `/home/obijuan/.arduino15/packages/rp2040/tools/pqt-gcc-riscv/4.0.1-8ec9d6f/bin`
 
+Ahora seleccionamos la placa Raspberry pico 2 desde el menú **Tool/Board/Raspberry pi Pico/Raspberry pi Pico2**
 
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img06-Arduino-IDE-conf3.png)  
