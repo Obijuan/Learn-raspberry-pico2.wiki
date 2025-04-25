@@ -420,6 +420,7 @@ Este comando se usa para firmar. Genera el archivo `Updater_Signing.h` que conti
 
 Compilación del sketch
 
+6. riscv32-unknown-elf-g++ -c Test1.ino.cpp -o Test1.ino.cpp.o
 
 
 
