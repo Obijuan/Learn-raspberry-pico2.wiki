@@ -315,5 +315,19 @@ SIIIIII!!! Joder... ya sí ha funcionado.... Ya tengo el blink!
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img18-blinky.gif)  
 
+He modificado el blink para tener un **LEDON**, que sólo deja el LED encendido. Así puedo cargar un programa u otro y comprobar que efectivamente todo va ok
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img19-Arduino-IDE-test1.png)  
+
+Dejo aquí un pantallazo con los valores de la configuración. He visto que ha veces el **upload method** se cambia a **picotool** y ahí falla la carga
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img20-Arduino-IDE-parametros.png)  
+
+La placa, entonces, ya está lista y operativa con el entorno de Arduino
+
+### Ingenieria inversa
+
+Antes de seguir voy a intentar descubrir en qué directorio se generan los ficheros ejecutables. Sería genial incluso poder ver qué comando se han ejecutado exactamente para compilar y cargar... no sé cómo hacer esto en arduino
+
 
 🚧 (DEBUG) 🚧
