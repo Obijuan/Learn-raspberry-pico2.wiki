@@ -173,5 +173,25 @@ Ahora en la parte inferior derecha vemos que pone `Raspberry pi pico2 on /dev/tt
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img15-Arduino-IDE-conf12.png)  
 
+### Problemas de escritura
+
+Si ahora repetimos el proceso, es decir, volvemos a cargar el sketch nulo pero a través del puerto serie... aparece un mensaje de error
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img16-Arduino-IDE-error.png)  
+
+Lo pongo aquí en modo texto:
+
+```
+Sketch uses 63928 bytes (1%) of program storage space. Maximum is 4186112 bytes.
+Global variables use 21916 bytes (4%) of dynamic memory, leaving 502372 bytes for local variables. Maximum is 524288 bytes.
+Resetting /dev/ttyACM0
+Converting to uf2, output size: 188928, start address: 0x2000
+Scanning for RP2040 devices
+No drive to deploy.
+Failed uploading: uploading error: exit status 1
+```
+En vídeo sí les funciona bien... Pero es una máquina windows... Esto huele a que es un problema de permisos con el puerto serie... Seguramente tengo que añadir algunas reglas en el **udev** para tener todal acceso a todo. Voy a buscar información sobre el tema
+
+https://github.com/raspberrypi/picotool#linux--macos
 
 🚧 (DEBUG) 🚧
