@@ -794,6 +794,10 @@ Se genera el fichero de arranque .uf2 que es el que se mete en el dispositivo us
 
 Mostrar información sobre el tamaño del ejecutable
 
+13. python3 -I uf2conv.py --serial "/dev/ttyACM0" --family RP2040 --deploy Test1.ino.uf2
+
+Este comando realiza el flasheado
+
 
 
 
