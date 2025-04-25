@@ -169,7 +169,9 @@ Esta placa es la leche!! Ahora configuramos arduino para decirle que la placa es
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img14-Arduino-IDE-conf11.png)  
 
+Ahora en la parte inferior derecha vemos que pone `Raspberry pi pico2 on /dev/ttyACM0`
 
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img15-Arduino-IDE-conf12.png)  
 
 
 🚧 (DEBUG) 🚧
