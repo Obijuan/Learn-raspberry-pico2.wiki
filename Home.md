@@ -409,7 +409,13 @@ Ahora se compila "de verdad" y se deja en un fichero temporal `sketch_merged.cpp
 
 El comando ctags no se bien lo que hace, pero en cualquier caso añade etiquetas o meta-información en el archivo antes creado (sketch_merged.cpp)
 
-4. 
+4. python3 signing.py --out 9D0067A39D552051537EA5CF80B2B377/core/Updater_Signing.h
+
+Este comando se usa para firmar. Genera el archivo `Updater_Signing.h` que contiene esto:
+```cpp
+#define ARDUINO_SIGNING 0
+```
+
 
 
 
