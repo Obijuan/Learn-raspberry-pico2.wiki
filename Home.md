@@ -117,5 +117,5 @@ Al hacerlo se baja el fichero json y se instala. El siguiente paso es **instalar
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img05-Arduino-IDE-conf2.png)  
 
-Esto se baja todas las toolchains y las instala
+Esto se baja todas las toolchains y las instala. Antes de seguir quiero ver dónde ha instalado las toolchains
 
