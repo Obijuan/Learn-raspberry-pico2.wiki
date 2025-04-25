@@ -37,3 +37,5 @@ https://www.raspberrypi.com/documentation/microcontrollers/?version=5A09D5312E22
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-25-Img04-navegador-raspberry-site.png)  
 
+Esa URL es la que voy a utilizar como referencia para la documentación
+
