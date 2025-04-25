@@ -951,6 +951,79 @@ obijuan@JANEL:~/Develop/pico/pico-examples$ export PICO_SDK_PATH=../../pico-sdk
 
 Mierda... hay que usar el cmake y peta porque no encuentra la toolchain... pero es que está buscando la de arm!!! Joder...
 
+Voy a leer esto:
+
+https://github.com/raspberrypi/pico-sdk
+
+No me queda claro... joder... el cmake me sigue petando... así que voy a seguir las instrucciones como para usar arm. Tenog que instalar esto:
+
+```
+sudo apt install g++ libstdc++-arm-none-eabi-newlib
+```
+
+Ahora voy a preparar los ejemplos. Al crear el cmake le digo que quiero el riscv, con estos parámetros que he sacado de la documentación:
+
+```bash
+obijuan@JANEL:~/Develop/pico/pico-examples/build$ cmake -DPICO_BOARD='pico2' -DPICO_PLATFORM=rp2350-riscv ..
+PICO_SDK_PATH is /home/obijuan/Develop/pico/pico-sdk
+Target board (PICO_BOARD) is 'pico2'.
+Using board configuration from /home/obijuan/Develop/pico/pico-sdk/src/boards/include/boards/pico2.h
+Pico Platform (PICO_PLATFORM) is 'rp2350-riscv'.
+Defaulting compiler (PICO_COMPILER) to 'pico_arm_cortex_m0plus_gcc' since not specified.
+Configuring toolchain based on PICO_COMPILER 'pico_arm_cortex_m0plus_gcc'
+-- The C compiler identification is GNU 13.2.1
+-- The CXX compiler identification is GNU 13.2.1
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/arm-none-eabi-gcc
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/arm-none-eabi-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/arm-none-eabi-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+Build type is Release
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+TinyUSB available at /home/obijuan/Develop/pico/pico-sdk/lib/tinyusb/src/portable/raspberrypi/rp2040; enabling build support for USB.
+BTstack available at /home/obijuan/Develop/pico/pico-sdk/lib/btstack
+cyw43-driver available at /home/obijuan/Develop/pico/pico-sdk/lib/cyw43-driver
+lwIP available at /home/obijuan/Develop/pico/pico-sdk/lib/lwip
+mbedtls available at /home/obijuan/Develop/pico/pico-sdk/lib/mbedtls
+CMake Warning at /home/obijuan/Develop/pico/pico-sdk/tools/Findpicotool.cmake:30 (message):
+  No installed picotool with version 2.1.1 found - building from source
+
+  It is recommended to build and install picotool separately, or to set
+  PICOTOOL_FETCH_FROM_GIT_PATH to a common directory for all your SDK
+  projects
+Call Stack (most recent call first):
+  /home/obijuan/Develop/pico/pico-sdk/tools/CMakeLists.txt:138 (find_package)
+  /home/obijuan/Develop/pico/pico-sdk/tools/CMakeLists.txt:493 (pico_init_picotool)
+  /home/obijuan/Develop/pico/pico-sdk/src/cmake/on_device.cmake:56 (picotool_postprocess_binary)
+  blink/CMakeLists.txt:13 (pico_add_extra_outputs)
+
+
+Downloading Picotool
+Only building blink_any for non W boards as PICO_CYW43_SUPPORTED is not set
+Skipping encrypted example which is unsupported on this platform
+Skipping hello_dcp example which is unsupported on this platform
+Skipping cache_perfctr example which is unsupported on this platform
+Skipping ssi_dma example which is unsupported on this platform
+Skipping multicore_fifo_irqs example which is unsupported on this platform
+Skipping RTC examples as hardware_rtc is unavailable on this platform
+Skipping universal examples as PICO_RISCV_TOOLCHAIN_PATH and PICO_ARM_TOOLCHAIN_PATH are not defined
+Skipping TinyUSB dual examples, as TinyUSB hw/mcu/raspberry_pi/Pico-PIO-USB submodule unavailable
+Skipping FreeRTOS examples as FREERTOS_KERNEL_PATH not defined
+-- Configuring done (2.6s)
+-- Generating done (1.5s)
+-- Build files have been written to: /home/obijuan/Develop/pico/pico-examples/build
+obijuan@JANEL:~/Develop/pico/pico-examples/build$
+```
+
+Esto NO ha petado...
+
 
 
 
