@@ -835,11 +835,14 @@ El código tiene sentido... se compila usando el juego de instrucciones comprimi
 
 Vamos a echar un vistazo al **setup**, a ver si lo encontramos
 
+```asm
+10003170 <setup>:
+10003170:	4585                	c.li	a1,1
+10003172:	4565                	c.li	a0,25
+10003174:	a641                	c.j	100034f4 <__pinMode>
+```
 
-
-## Hacia el hola mundo
-
-Con el IDE de Arduino he puesto la placa en marcha, y he aprendido a manejarla. Me he familiarizado con ella... y servirá para hacer un montón de pruebas....
+Este código tiene mucho sentido. Se mete en a0 el pin del LED. Y en el a1 el valor 1 (que no tengo claro lo que es todavía). Y luego salta a la función **__pinMode**
 
 
 
