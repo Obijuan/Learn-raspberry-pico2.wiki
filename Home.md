@@ -786,6 +786,13 @@ Se genera el fichero ejecutable binario puro
 
 Se firma el binario puro
 
+11. picotool uf2 convert Test1.ino.elf Test1.ino.uf2 
+
+Se genera el fichero de arranque .uf2 que es el que se mete en el dispositivo usb. Se genera a partir del elf... no de los binarios creados antes (ni el puro ni el firmado)
+
+
+
+
 
 
 
