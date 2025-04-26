@@ -2110,7 +2110,9 @@ Esta no incluye ningún otro fichero .h
 Esta es otra pico.h: /home/obijuan/Develop/pico/pico-sdk/src/common/pico_base_headers/include/pico.h  
 Esta cabecera es la que se incluye en muchos sitios
 
+Aquí están definidas las direcciones de memoria:
 
+/home/obijuan/Develop/pico/pico-sdk/src/rp2350/hardware_regs/include/hardware/regs/addressmap.h
 
 
 
