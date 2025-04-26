@@ -2076,4 +2076,8 @@ pico_add_extra_outputs(helloworld)
 target_link_libraries(helloworld pico_stdlib)
 ```
 
+Voy a crear otro proyecto, test2, a partir de este en el que quiero modificarlo a lo mínimo: encender un led, y aprovechar tambien para obtener los comandos exactos de compilación
+
+
+
 🚧 (DEBUG) 🚧
