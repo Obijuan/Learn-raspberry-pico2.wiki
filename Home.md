@@ -1926,6 +1926,69 @@ Desensamblamos el binario y lo volcamos en `test.s` para verlo
 obijuan@JANEL:~/Develop/pico/test/build$ $PICO_TOOLCHAIN_PATH/riscv32-corev-elf/bin/objdump -d test.elf > test.s
 ```
 
+Este código generado lo entiendo mejor. Está comprimido, pero el desensamblador lo escribe en riscv-normal... así es muchísimo más legible
+Vamos a ver la función main:
+
+```asm
+10000184 <main>:
+10000184:	1141                	addi	sp,sp,-16
+10000186:	4565                	li	a0,25
+10000188:	c606                	sw	ra,12(sp)
+1000018a:	2819                	jal	100001a0 <gpio_init>
+1000018c:	40b2                	lw	ra,12(sp)
+1000018e:	d00007b7          	lui	a5,0xd0000
+10000192:	02000737          	lui	a4,0x2000
+10000196:	df98                	sw	a4,56(a5)
+10000198:	cf98                	sw	a4,24(a5)
+1000019a:	4501                	li	a0,0
+1000019c:	0141                	addi	sp,sp,16
+1000019e:	8082                	ret
+```
+
+Se ve claramente que es una función que empieza y termina (hay un ret). 
+* Se ve claramente la llamada a gpio_init, pero no a las otras funciones gpio_set_dir() y gpio_put()  
+* Igual están definidas como inline
+
+Para diferencialo bien voy a meter un bucle infinito sólo en la escritura a 1 del pin
+
+El nuevo programa es este:
+
+```c
+#include "hardware/gpio.h"
+
+int main() {
+  gpio_init(25);
+  gpio_set_dir(25, 1);
+
+  while (1) 
+    gpio_put(25, 1);
+}
+```
+
+Y este es el nuevo main desensablado:
+
+```c
+10000184 <main>:
+10000184:	1141                	addi	sp,sp,-16
+10000186:	4565                	li	a0,25
+10000188:	c606                	sw	ra,12(sp)
+1000018a:	2809                	jal	1000019c <gpio_init>
+1000018c:	d00007b7          	lui	a5,0xd0000
+10000190:	02000737          	lui	a4,0x2000
+10000194:	df98                	sw	a4,56(a5)
+10000196:	cf98                	sw	a4,24(a5)
+10000198:	cf98                	sw	a4,24(a5)
+1000019a:	bff5                	j	10000196 <main+0x12>
+```
+
+El bucle principal se ve claramente ahora. la única instrucción que se ejecuta es: `sw a4,24(a5)`
+
+a5 contiene la dirección del pin. Su offset no lo conocemos... pero sí sus 20-bits. De momento podemos suponer que a5 vale 0xD0000_xxx
+El registro a4 contiene el valor a escribir. Tampoco sabemos el offset, pero sí sus bits de mayor peso: 0x02000_xxx
+
+Voy a analizar gpio_init()
+
+
 
 
 🚧 (DEBUG) 🚧
