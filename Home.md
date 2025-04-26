@@ -1988,7 +1988,35 @@ El registro a4 contiene el valor a escribir. Tampoco sabemos el offset, pero sí
 
 Voy a analizar gpio_init()
 
-
-
+```asm
+1000019c <gpio_init>:
+1000019c:	28a016b3          	bset	a3,zero,a0
+100001a0:	d0000737          	lui	a4,0xd0000
+100001a4:	400387b7          	lui	a5,0x40038
+100001a8:	c334                	sw	a3,64(a4)
+100001aa:	0791                	addi	a5,a5,4 # 40038004 <__StackTop+0x1ffb6004>
+100001ac:	d314                	sw	a3,32(a4)
+100001ae:	20f547b3          	sh2add	a5,a0,a5
+100001b2:	4398                	lw	a4,0(a5)
+100001b4:	6685                	lui	a3,0x1
+100001b6:	96be                	add	a3,a3,a5
+100001b8:	04074713          	xori	a4,a4,64
+100001bc:	0c077713          	andi	a4,a4,192
+100001c0:	40028637          	lui	a2,0x40028
+100001c4:	c298                	sw	a4,0(a3)
+100001c6:	20c56533          	sh3add	a0,a0,a2
+100001ca:	4715                	li	a4,5
+100001cc:	668d                	lui	a3,0x3
+100001ce:	c158                	sw	a4,4(a0)
+100001d0:	97b6                	add	a5,a5,a3
+100001d2:	10000713          	li	a4,256
+100001d6:	c398                	sw	a4,0(a5)
+100001d8:	8082                	ret
+```
+* Por a0 se le pasa el pin (25)
+* Se activa el bit 25 de a3
+* a4=0xd0000_xxx
+* a5=0x40038_xxx
+No saco nada más en claro...
 
 🚧 (DEBUG) 🚧
