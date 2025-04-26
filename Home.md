@@ -1615,11 +1615,28 @@ Listo!! Funciona!!!
 Vamos a probar el hola mundo que envía una cadena por el puerto serie. En tramos en el directorio /pico-examples/hello_world y hacemos el proceso completo de configuración y compilación:
 
 ```bash
-cmake -DPICO_PLATFORM=rp2350-riscv ..
-cd hello_world/
-make
+obijuan@JANEL:~/Develop/pico/pico-examples/hello_world$ cmake -DPICO_PLATFORM=rp2350-riscv ..
+[...]
+obijuan@JANEL:~/Develop/pico/pico-examples/hello_world$ cd hello_world/
+obijuan@JANEL:~/Develop/pico/pico-examples/hello_world/hello_world$ make
+[...]
+obijuan@JANEL:~/Develop/pico/pico-examples/hello_world/hello_world$ cd usb
+obijuan@JANEL:~/Develop/pico/pico-examples/hello_world/hello_world/usb$ cp hello_usb.uf2 /media/obijuan/RP2350/
 ```
 
+Abrimos un terminal serie:
+
+```bash
+obijuan@JANEL:~$ tio /dev/ttyACM0 
+[10:11:32.552] tio v3.9
+[10:11:32.552] Press ctrl-t q to quit
+[10:11:32.552] Connected to /dev/ttyACM0
+Hello, world!
+Hello, world!
+Hello, world!
+Hello, world!
+[...]
+```
 
 
 
