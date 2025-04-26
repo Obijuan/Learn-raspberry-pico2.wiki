@@ -1610,5 +1610,18 @@ obijuan@JANEL:~/Develop/pico/pico-examples/blink_simple/blink_simple$
 ```
 Listo!! Funciona!!!
 
+## Salida serie
+
+Vamos a probar el hola mundo que envía una cadena por el puerto serie. En tramos en el directorio /pico-examples/hello_world y hacemos el proceso completo de configuración y compilación:
+
+```bash
+cmake -DPICO_PLATFORM=rp2350-riscv ..
+cd hello_world/
+make
+```
+
+
+
+
 
 🚧 (DEBUG) 🚧
