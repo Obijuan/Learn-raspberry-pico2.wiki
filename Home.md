@@ -2033,4 +2033,47 @@ Utiliza el VSCode. Voy a intentar replicarlo en consola, y si no lo consigo, ins
 Primero replico el proyecto Test, pero cambiando el nombre a Helloworld. Listo... ya lo tengo...
 Ahora voy a hacer las modificaciones necesarias
 
+Listo!
+
+Este es el programa:
+
+```asm
+#
+# Risc-V Assembler program to print "Hello RISC-V World xx"
+#
+# a0-a1 - parameters to printf
+# s0 - counter
+#
+
+.global main      # Provide program starting address to linker
+
+main:   jal   stdio_init_all
+        mv    s0, x0
+loop:   la    a0, helloworld # load address of helloworld
+        addi  s0, s0, 1
+        mv    a1, s0        # counter        
+        jal   printf
+        j     loop
+.data
+helloworld:      .asciz "Hello RISC-V World %d\n"
+```
+
+Este es el CMakeList.txt:
+
+```
+cmake_minimum_required(VERSION 3.13)
+include(pico_sdk_import.cmake)
+project(helloworld C CXX ASM)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
+pico_sdk_init()
+add_executable(helloworld
+helloworld.S
+)
+pico_enable_stdio_usb(helloworld 1)
+pico_enable_stdio_uart(helloworld 1)
+pico_add_extra_outputs(helloworld)
+target_link_libraries(helloworld pico_stdlib)
+```
+
 🚧 (DEBUG) 🚧
