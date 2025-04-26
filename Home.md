@@ -1868,4 +1868,58 @@ obijuan@JANEL:~/Develop/pico/test/build$
 
 Estos pasos los tengo claros... Ahora voy a ir reduciendo el programa a lo mínimo posible
 
+Este es el programa mínimo que permite cargar programas con picotool sin necesidad de entrar en el modo BOOTSEL manualmente
+
+```c
+#include "pico/stdlib.h"
+#include "hardware/gpio.h"
+
+const uint LED_PIN = 25;
+
+int main() {
+
+  stdio_init_all();
+  gpio_init(LED_PIN);
+  gpio_set_dir(LED_PIN, GPIO_OUT);
+
+  gpio_put(LED_PIN, 1);
+  while (1);
+
+}
+```
+
+Si eliminamos **stdio_init_all()** ya sólo se puede hacer carga manual
+También quitamos el bucle infinito
+Este es el programa mínimo que enciende un LED
+
+```c
+#include "hardware/gpio.h"
+
+const uint LED_PIN = 25;
+
+int main() {
+  gpio_init(LED_PIN);
+  gpio_set_dir(LED_PIN, GPIO_OUT);
+
+  gpio_put(LED_PIN, 1);
+}
+```
+
+Voy a seguir minimizándolo... quito las constantes
+
+Esto es lo más pequeño que he conseguido:
+
+```
+#include "hardware/gpio.h"
+
+int main() {
+  gpio_init(25);
+  gpio_set_dir(25, 1);
+
+  gpio_put(25, 1);
+}
+```
+
+
+
 🚧 (DEBUG) 🚧
