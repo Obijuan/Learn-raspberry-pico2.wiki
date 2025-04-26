@@ -1373,6 +1373,59 @@ obijuan@JANEL:~/Develop/pico$ export PICO_TOOLCHAIN_PATH=~/edev/Raspberry-Pi-Pic
 obijuan@JANEL:~/Develop/pico$ export PICO_RISCV_TOOLCHAIN_PATH=~/edev/Raspberry-Pi-Pico-2/corev-openhw-gcc-ubuntu2204-20240530
 ```
 
+La hora de la verdad... ahora hay que compilar
+
+```bash
+obijuan@JANEL:~/Develop/pico$ cd pico-examples/blink_simple/
+obijuan@JANEL:~/Develop/pico/pico-examples/blink_simple$ rm CMakeCache.txt
+```
+
+El momento de la verdad...
+
+```bash
+obijuan@JANEL:~/Develop/pico/pico-examples/blink_simple$ cmake -DPICO_PLATFORM=rp2350-riscv ..
+Using PICO_SDK_PATH from environment ('../../pico-sdk')
+PICO_SDK_PATH is /home/obijuan/Develop/pico/pico-sdk
+Defaulting target board (PICO_BOARD) to 'pico2' since not specified.
+Using board configuration from /home/obijuan/Develop/pico/pico-sdk/src/boards/include/boards/pico2.h
+Pico Platform (PICO_PLATFORM) is 'rp2350-riscv'.
+-- Defaulting build type to 'Release' since not specified.
+Defaulting compiler (PICO_COMPILER) to 'pico_riscv_gcc' since not specified.
+Configuring toolchain based on PICO_COMPILER 'pico_riscv_gcc'
+Defaulting PICO_GCC_TRIPLE to 'riscv32-unknown-elf;riscv32-corev-elf'
+CMake Warning at /home/obijuan/Develop/pico/pico-sdk/cmake/preload/toolchains/util/find_compiler.cmake:22 (message):
+  PICO_TOOLCHAIN_PATH specified
+  (/home/obijuan/edev/Raspberry-Pi-Pico-2/corev-openhw-gcc-ubuntu2204-20240530),
+  but not found there
+Call Stack (most recent call first):
+  /home/obijuan/Develop/pico/pico-sdk/cmake/preload/toolchains/util/find_compiler.cmake:39 (pico_find_compiler)
+  /home/obijuan/Develop/pico/pico-sdk/cmake/preload/toolchains/util/pico_arm_gcc_common.cmake:25 (pico_find_compiler_with_triples)
+  /home/obijuan/Develop/pico/pico-sdk/cmake/preload/toolchains/pico_riscv_gcc.cmake:7 (include)
+  /usr/share/cmake-3.28/Modules/CMakeDetermineSystem.cmake:170 (include)
+  CMakeLists.txt:7 (project)
+
+
+CMake Error at /home/obijuan/Develop/pico/pico-sdk/cmake/preload/toolchains/util/find_compiler.cmake:29 (message):
+  Compiler 'riscv32-unknown-elf-gcc / riscv32-corev-elf-gcc' not found, you
+  can specify search path with "PICO_TOOLCHAIN_PATH".
+Call Stack (most recent call first):
+  /home/obijuan/Develop/pico/pico-sdk/cmake/preload/toolchains/util/find_compiler.cmake:39 (pico_find_compiler)
+  /home/obijuan/Develop/pico/pico-sdk/cmake/preload/toolchains/util/pico_arm_gcc_common.cmake:25 (pico_find_compiler_with_triples)
+  /home/obijuan/Develop/pico/pico-sdk/cmake/preload/toolchains/pico_riscv_gcc.cmake:7 (include)
+  /usr/share/cmake-3.28/Modules/CMakeDetermineSystem.cmake:170 (include)
+  CMakeLists.txt:7 (project)
+
+
+CMake Error: CMake was unable to find a build program corresponding to "Unix Makefiles".  CMAKE_MAKE_PROGRAM is not set.  You probably need to select a different build tool.
+CMake Error: CMAKE_C_COMPILER not set, after EnableLanguage
+CMake Error: CMAKE_CXX_COMPILER not set, after EnableLanguage
+CMake Error: CMAKE_ASM_COMPILER not set, after EnableLanguage
+-- Configuring incomplete, errors occurred!
+obijuan@JANEL:~/Develop/pico/pico-examples/blink_simple$
+```
+
+Mierda... peta....
+
 
 
 🚧 (DEBUG) 🚧
