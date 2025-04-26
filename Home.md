@@ -1639,6 +1639,12 @@ Hello, world!
 ```
 Funciona!!!
 
+## Cargando un programa nuevo
+
+Cuando se está ejecutando un programa en la pic2, deja de estar montado como una unidad usb... Para cargar otro programa hay que entrar en el modo usb, desconectando la placa, apretando el botón bootsel y conectándola de nuevo. Se monta la unidad usb...
+
+Esto es muy incómodo. Tengo que encontrar los comandos para poder cargar desde la línea de comandos si tener que desconectar la placa
+
 
 
 
