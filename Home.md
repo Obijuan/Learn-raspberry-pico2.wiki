@@ -1791,8 +1791,50 @@ obijuan@JANEL:~/Develop/pico$ cd test
 Creamos el fichero `test.c`:
 
 ```c
+#include <stdio.h>
+#include "pico/stdlib.h"
+#include "hardware/gpio.h"
+#include "pico/binary_info.h"
 
+const uint LED_PIN = 25;
+
+int main() {
+
+  bi_decl(bi_program_description("This is a test binary."));
+  bi_decl(bi_1pin_with_name(LED_PIN, "On-board LED"));
+
+  stdio_init_all();
+  gpio_init(LED_PIN);
+  gpio_set_dir(LED_PIN, GPIO_OUT);
+
+  while (1) {
+    gpio_put(LED_PIN, 0);
+    sleep_ms(250);
+    gpio_put(LED_PIN, 1);
+    puts("Hello World\n");
+    sleep_ms(1000);
+  }
+}
 ```
+
+Creamos el `CMakeLists.txt`
+
+```cmake
+cmake_minimum_required(VERSION 3.13)
+include(pico_sdk_import.cmake)
+project(test_project C CXX ASM)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
+pico_sdk_init()
+add_executable(test
+test.c
+)
+pico_enable_stdio_usb(test 1)
+pico_enable_stdio_uart(test 1)
+pico_add_extra_outputs(test)
+target_link_libraries(test pico_stdlib)
+```
+
 
 
 🚧 (DEBUG) 🚧
