@@ -1426,6 +1426,9 @@ obijuan@JANEL:~/Develop/pico/pico-examples/blink_simple$
 
 Mierda... peta....
 
+Voy a comparar línea a línea la salida de cmake con la proporcionada en el artículo
+
+
 
 
 🚧 (DEBUG) 🚧
