@@ -2101,6 +2101,19 @@ Vamos a por gpio_set_dir()
 Está definida aquí:  /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_gpio/include/hardware/gpio.h
 En este fichero hay documentación, en los comentarios, sobre el funcionamiento de los gpios
 
+Es una función inline, como sospechaba, que está definida en esta otra: gpioc_bit_oe_put(gpio, out);
+Encuentro la de arm, pero no de riscv...
+
+La cabecera más básica es **pico.h**: /home/obijuan/Develop/pico/pico-sdk/src/boards/include/boards/pico.h  
+Esta no incluye ningún otro fichero .h
+
+Esta es otra pico.h: /home/obijuan/Develop/pico/pico-sdk/src/common/pico_base_headers/include/pico.h  
+Esta cabecera es la que se incluye en muchos sitios
+
+
+
+
+
 
 
 
