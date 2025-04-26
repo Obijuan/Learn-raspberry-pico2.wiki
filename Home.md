@@ -2028,5 +2028,9 @@ https://smist08.wordpress.com/2024/10/21/risc-v-on-the-raspberry-pi-pico-2/
 Ahora que ya se un poco cómo manejarla, voy a ver si entiendo bien este post y consigo hacer el primer hola-mundo...
 
 
+Utiliza el VSCode. Voy a intentar replicarlo en consola, y si no lo consigo, instalo el VSCode
+
+Primero replico el proyecto Test, pero cambiando el nombre a Helloworld. Listo... ya lo tengo...
+Ahora voy a hacer las modificaciones necesarias
 
 🚧 (DEBUG) 🚧
