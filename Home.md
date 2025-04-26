@@ -2080,7 +2080,7 @@ Voy a crear otro proyecto, test2, a partir de este en el que quiero modificarlo 
 
 Listo... lo tengo...
 
-Tengo que lograr ahora encender un LED. Para ello lo primero que necesito es ver las fuentes de la función gpio_init(). ¿Dónde está?
+Tengo que lograr ahora encender un LED. Para ello lo primero que necesito es ver las fuentes de la función **gpio_init()**. ¿Dónde está?
 
 las definiciones de gpio.h están aquí:
 
