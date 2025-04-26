@@ -1781,8 +1781,18 @@ Vamos a empezar un proyecto nuevo, a partir del blinky... y lo vamos a ir simpli
 
 No me queda nada claro... joder... Voy a empezar un proyecto nuevo desde cero, a ver si hay suerte
 
+Voy a hacer lo que se indica en la página 36 de este pdf: https://datasheets.raspberrypi.com/pico/getting-started-with-pico.pdf
+Apartado: "Manually Create your own Project"
 
+```bash 
+obijuan@JANEL:~/Develop/pico$ mkdir test
+obijuan@JANEL:~/Develop/pico$ cd test
+```
+Creamos el fichero `test.c`:
 
+```c
+
+```
 
 
 🚧 (DEBUG) 🚧
