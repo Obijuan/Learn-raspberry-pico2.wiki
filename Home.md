@@ -1645,6 +1645,8 @@ Cuando se está ejecutando un programa en la pic2, deja de estar montado como un
 
 Esto es muy incómodo. Tengo que encontrar los comandos para poder cargar desde la línea de comandos si tener que desconectar la placa
 
+Voy a seguir leyendo la documentación:  https://datasheets.raspberrypi.com/pico/getting-started-with-pico.pdf
+
 
 
 
