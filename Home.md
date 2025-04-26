@@ -2099,6 +2099,9 @@ void gpio_init(uint gpio) {
 Vamos a por gpio_set_dir()
 
 Está definida aquí:  /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_gpio/include/hardware/gpio.h
+En este fichero hay documentación, en los comentarios, sobre el funcionamiento de los gpios
+
+
 
 
 
