@@ -2019,4 +2019,14 @@ Voy a analizar gpio_init()
 * a5=0x40038_xxx
 No saco nada más en claro...
 
+## Hola mundo en ensamblador RISC-V
+
+He encontrado este post sobre RISC-V en la pico2 en ensamblador
+
+https://smist08.wordpress.com/2024/10/21/risc-v-on-the-raspberry-pi-pico-2/
+
+Ahora que ya se un poco cómo manejarla, voy a ver si entiendo bien este post y consigo hacer el primer hola-mundo...
+
+
+
 🚧 (DEBUG) 🚧
