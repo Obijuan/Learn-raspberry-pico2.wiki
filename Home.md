@@ -2114,6 +2114,8 @@ Aquí están definidas las direcciones de memoria:
 
 /home/obijuan/Develop/pico/pico-sdk/src/rp2350/hardware_regs/include/hardware/regs/addressmap.h
 
+La hoja de datos del chip rp2350 está aquí: https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf
+
 
 
 
