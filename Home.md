@@ -1428,7 +1428,27 @@ Mierda... peta....
 
 Voy a comparar línea a línea la salida de cmake con la proporcionada en el artículo
 
+La discrepancia es en esta línea:
 
+```bash
+CMake Warning at /home/obijuan/Develop/pico/pico-sdk/cmake/preload/toolchains/util/find_compiler.cmake:22 (message):
+  PICO_TOOLCHAIN_PATH specified
+  (/home/obijuan/edev/Raspberry-Pi-Pico-2/corev-openhw-gcc-ubuntu2204-20240530),
+  but not found there
+Call Stack (most recent call first):
+  /home/obijuan/Develop/pico/pico-sdk/cmake/preload/toolchains/util/find_compiler.cmake:39 (pico_find_compiler)
+  /home/obijuan/Develop/pico/pico-sdk/cmake/preload/toolchains/util/pico_arm_gcc_common.cmake:25 (pico_find_compiler_with_triples)
+  /home/obijuan/Develop/pico/pico-sdk/cmake/preload/toolchains/pico_riscv_gcc.cmake:7 (include)
+  /usr/share/cmake-3.28/Modules/CMakeDetermineSystem.cmake:170 (include)
+  CMakeLists.txt:7 (project)
+```
 
+Lo que debería salir es:
+
+```bash
+-- The C compiler identification is GNU 14.1.0
+```
+
+Parece que no lo encuentra...
 
 🚧 (DEBUG) 🚧
