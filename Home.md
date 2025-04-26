@@ -2082,6 +2082,21 @@ Listo... lo tengo...
 
 Tengo que lograr ahora encender un LED. Para ello lo primero que necesito es ver las fuentes de la función gpio_init(). ¿Dónde está?
 
+las definiciones de gpio.h están aquí:
+
+/home/obijuan/Develop/pico/pico-sdk/src/host/hardware_gpio/include/hardware/gpio.h
+
+La implementación está en este fichero: /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_gpio/gpio.c
+
+```c
+void gpio_init(uint gpio) {
+    gpio_set_dir(gpio, GPIO_IN);
+    gpio_put(gpio, 0);
+    gpio_set_function(gpio, GPIO_FUNC_SIO);
+}
+```
+
+Vamos a por gpio_set_dir()
 
 
 
