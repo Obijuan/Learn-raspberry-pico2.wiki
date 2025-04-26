@@ -1866,5 +1866,6 @@ obijuan@JANEL:~/Develop/pico/test/build$ cp test.uf2 /media/obijuan/RP2350/
 obijuan@JANEL:~/Develop/pico/test/build$
 ```
 
+Estos pasos los tengo claros... Ahora voy a ir reduciendo el programa a lo mínimo posible
 
 🚧 (DEBUG) 🚧
