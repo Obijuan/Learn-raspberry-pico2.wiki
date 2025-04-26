@@ -1835,6 +1835,36 @@ pico_add_extra_outputs(test)
 target_link_libraries(test pico_stdlib)
 ```
 
+Hay que copiar el fichero `pico_sdk_import`
+
+```bash
+obijuan@JANEL:~/Develop/pico/test$ cp ../pico-sdk/external/pico_sdk_import.cmake .
+```
+
+Creamos las variables de entorno:
+
+```bash
+obijuan@JANEL:~/Develop/pico/test/build$ export PICO_SDK_PATH=../../pico-sdk
+obijuan@JANEL:~/Develop/pico/test/build$ export PICO_TOOLCHAIN_PATH=/home/obijuan/Develop/pico/corev-openhw-gcc-ubuntu2204-20240530
+```
+
+Configuramos y compilamos
+
+```bash
+obijuan@JANEL:~/Develop/pico/test/build$ cmake -DPICO_PLATFORM=rp2350-riscv ..
+[...]
+obijuan@JANEL:~/Develop/pico/test/build$ make
+[...]
+```
+
+Comprobamos que es RISCV y lo cargamos (Hay que activar el modo BOOTSEL manualmente)
+
+```bash
+obijuan@JANEL:~/Develop/pico/test/build$ file test.elf
+test.elf: ELF 32-bit LSB executable, UCB RISC-V, RVC, soft-float ABI, version 1 (SYSV), statically linked, with debug_info, not stripped
+obijuan@JANEL:~/Develop/pico/test/build$ cp test.uf2 /media/obijuan/RP2350/
+obijuan@JANEL:~/Develop/pico/test/build$
+```
 
 
 🚧 (DEBUG) 🚧
