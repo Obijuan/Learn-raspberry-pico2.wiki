@@ -1920,6 +1920,12 @@ int main() {
 }
 ```
 
+Desensamblamos el binario y lo volcamos en `test.s` para verlo
+
+```bash
+obijuan@JANEL:~/Develop/pico/test/build$ $PICO_TOOLCHAIN_PATH/riscv32-corev-elf/bin/objdump -d test.elf > test.s
+```
+
 
 
 🚧 (DEBUG) 🚧
