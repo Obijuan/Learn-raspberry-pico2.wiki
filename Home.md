@@ -2116,6 +2116,8 @@ Aquí están definidas las direcciones de memoria:
 
 La hoja de datos del chip rp2350 está aquí: https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf
 
+## Puertos de entrada/salida
+
 
 
 
