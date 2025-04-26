@@ -1451,4 +1451,157 @@ Lo que debería salir es:
 
 Parece que no lo encuentra...
 
+OK!! Ya he visto el problema... usa path absolutos... y yo he hecho copy&paste directamente... Tengo que actualizarlo con mi path....
+Repito
+
+```bash
+obijuan@JANEL:~/Develop/pico$ export PICO_TOOLCHAIN_PATH=~/Develop/pico/corev-openhw-gcc-ubuntu2204-20240530
+obijuan@JANEL:~/Develop/pico$ export PICO_RISCV_TOOLCHAIN_PATH=~/Develop/pico/corev-openhw-gcc-ubuntu2204-20240530
+obijuan@JANEL:~/Develop/pico$ cd pico-examples/blink_simple/
+obijuan@JANEL:~/Develop/pico/pico-examples/blink_simple$ rm CMakeCache.txt
+```
+
+Y repetimos
+
+```bash
+obijuan@JANEL:~/Develop/pico/pico-examples/blink_simple$ cmake -DPICO_PLATFORM=rp2350-riscv ..
+Using PICO_SDK_PATH from environment ('../../pico-sdk')
+PICO_SDK_PATH is /home/obijuan/Develop/pico/pico-sdk
+Defaulting target board (PICO_BOARD) to 'pico2' since not specified.
+Using board configuration from /home/obijuan/Develop/pico/pico-sdk/src/boards/include/boards/pico2.h
+Pico Platform (PICO_PLATFORM) is 'rp2350-riscv'.
+-- Defaulting build type to 'Release' since not specified.
+Defaulting compiler (PICO_COMPILER) to 'pico_riscv_gcc' since not specified.
+Configuring toolchain based on PICO_COMPILER 'pico_riscv_gcc'
+Defaulting PICO_GCC_TRIPLE to 'riscv32-unknown-elf;riscv32-corev-elf'
+-- The C compiler identification is GNU 14.1.0
+-- The CXX compiler identification is GNU 14.1.0
+-- The ASM compiler identification is GNU
+-- Found assembler: /home/obijuan/Develop/pico/corev-openhw-gcc-ubuntu2204-20240530/bin/riscv32-corev-elf-gcc
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /home/obijuan/Develop/pico/corev-openhw-gcc-ubuntu2204-20240530/bin/riscv32-corev-elf-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/obijuan/Develop/pico/corev-openhw-gcc-ubuntu2204-20240530/bin/riscv32-corev-elf-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+Build type is Release
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+TinyUSB available at /home/obijuan/Develop/pico/pico-sdk/lib/tinyusb/src/portable/raspberrypi/rp2040; enabling build support for USB.
+BTstack available at /home/obijuan/Develop/pico/pico-sdk/lib/btstack
+cyw43-driver available at /home/obijuan/Develop/pico/pico-sdk/lib/cyw43-driver
+lwIP available at /home/obijuan/Develop/pico/pico-sdk/lib/lwip
+mbedtls available at /home/obijuan/Develop/pico/pico-sdk/lib/mbedtls
+Only building blink_any for non W boards as PICO_CYW43_SUPPORTED is not set
+Skipping encrypted example which is unsupported on this platform
+Skipping hello_dcp example which is unsupported on this platform
+Skipping cache_perfctr example which is unsupported on this platform
+Skipping ssi_dma example which is unsupported on this platform
+Skipping multicore_fifo_irqs example which is unsupported on this platform
+Skipping RTC examples as hardware_rtc is unavailable on this platform
+Skipping universal examples as PICO_RISCV_TOOLCHAIN_PATH and PICO_ARM_TOOLCHAIN_PATH are not defined
+Skipping TinyUSB dual examples, as TinyUSB hw/mcu/raspberry_pi/Pico-PIO-USB submodule unavailable
+Skipping FreeRTOS examples as FREERTOS_KERNEL_PATH not defined
+-- Configuring done (0.9s)
+-- Generating done (1.3s)
+-- Build files have been written to: /home/obijuan/Develop/pico/pico-examples/blink_simple
+obijuan@JANEL:~/Develop/pico/pico-examples/blink_simple$ 
+``` 
+
+Vaaaaamos!!! Ahora parece que sí se ha configurado!!!
+
+```bash
+obijuan@JANEL:~/Develop/pico/pico-examples/blink_simple$ cd blink_simple/
+obijuan@JANEL:~/Develop/pico/pico-examples/blink_simple/blink_simple$ make
+[  0%] Building ASM object pico-sdk/src/rp2350/boot_stage2/CMakeFiles/bs2_default.dir/compile_time_choice.S.o
+[ 50%] Linking ASM executable bs2_default.elf
+[ 50%] Built target bs2_default
+[ 50%] Generating bs2_default.bin
+[ 50%] Generating bs2_default_padded_checksummed.S
+[ 50%] Building ASM object pico-sdk/src/rp2350/boot_stage2/CMakeFiles/bs2_default_library.dir/bs2_default_padded_checksummed.S.o
+[ 50%] Built target bs2_default_library
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/blink_simple.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_stdlib/stdlib.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_gpio/gpio.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2350/pico_platform/platform.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_platform_panic/panic.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/common/hardware_claim/claim.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_sync/sync.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_sync_spin_lock/sync_spin_lock.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_irq/irq.c.o
+[ 50%] Building ASM object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_irq/irq_handler_chain.S.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/common/pico_sync/sem.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/common/pico_sync/lock_core.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/common/pico_sync/mutex.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/common/pico_sync/critical_section.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/common/pico_time/time.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/common/pico_time/timeout_helper.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_timer/timer.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/common/pico_util/datetime.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/common/pico_util/pheap.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/common/pico_util/queue.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_uart/uart.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_clocks/clocks.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_pll/pll.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_vreg/vreg.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_watchdog/watchdog.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_ticks/ticks.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_bootrom/bootrom.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_bootrom/bootrom_lock.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_boot_lock/boot_lock.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_flash/flash.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_xosc/xosc.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_divider/divider.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_runtime/runtime.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_runtime_init/runtime_init.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_runtime_init/runtime_init_clocks.c.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_runtime_init/runtime_init_stack_guard.c.o
+[ 50%] Building ASM object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_bit_ops/bit_ops_aeabi.S.o
+[ 50%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_divider/divider_compiler.c.o
+[ 50%] Building ASM object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_float/float_single_hazard3.S.o
+[100%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_malloc/malloc.c.o
+[100%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_atomic/atomic.c.o
+[100%] Building CXX object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_cxx_options/new_delete.cpp.o
+[100%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_standard_binary_info/standard_binary_info.c.o
+[100%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_printf/printf.c.o
+[100%] Building ASM object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_crt0/crt0_riscv.S.o
+[100%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_clib_interface/newlib_interface.c.o
+[100%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_stdio/stdio.c.o
+[100%] Building C object blink_simple/CMakeFiles/blink_simple.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_stdio_uart/stdio_uart.c.o
+[100%] Linking CXX executable blink_simple.elf
+[100%] Built target blink_simple
+obijuan@JANEL:~/Develop/pico/pico-examples/blink_simple/blink_simple$
+```
+
+Comprobamos que el ejecutable generado es para riscv:
+
+```bash
+obijuan@JANEL:~/Develop/pico/pico-examples/blink_simple/blink_simple$ file blink_simple.elf
+blink_simple.elf: ELF 32-bit LSB executable, UCB RISC-V, RVC, soft-float ABI, version 1 (SYSV), statically linked, with debug_info, not stripped
+obijuan@JANEL:~/Develop/pico/pico-examples/blink_simple/blink_simple$
+```
+siiiiiii!!!! Vaaaaamos!!!!
+
+Para utilizar la utilidad uf2conv clonamos el repositorio primero, y luego la ejecutamos
+
+
+```bash
+obijuan@JANEL:~/Develop/pico$ git clone https://github.com/microsoft/uf2.git
+obijuan@JANEL:~/Develop/pico$ cd uf2/utils/
+obijuan@JANEL:~/Develop/pico/uf2/utils$ ./uf2conv.py -i ~/Develop/pico/pico-examples/blink_simple/blink_simple/blink_simple.uf2
+--- UF2 File Header Info ---
+Family ID is RP2XXX_ABSOLUTE, hex value is 0xe48bff57
+Target Address is 0x10ffff00
+Family ID is RP2350_RISCV, hex value is 0xe48bff5a
+Target Address is 0x10000000
+Flags were not all the same
+----------------------------
+```
+
+
+
+
 🚧 (DEBUG) 🚧
