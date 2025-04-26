@@ -1600,8 +1600,15 @@ Target Address is 0x10000000
 Flags were not all the same
 ----------------------------
 ```
+Efectivamente es un archivo uf2 para RISCV
 
+Ahora lo cargamos:
 
+```
+obijuan@JANEL:~/Develop/pico/pico-examples/blink_simple/blink_simple$ cp blink_simple.uf2 /media/obijuan/RP2350/
+obijuan@JANEL:~/Develop/pico/pico-examples/blink_simple/blink_simple$
+```
+Listo!! Funciona!!!
 
 
 🚧 (DEBUG) 🚧
