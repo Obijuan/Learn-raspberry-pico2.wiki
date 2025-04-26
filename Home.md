@@ -2078,6 +2078,11 @@ target_link_libraries(helloworld pico_stdlib)
 
 Voy a crear otro proyecto, test2, a partir de este en el que quiero modificarlo a lo mínimo: encender un led, y aprovechar tambien para obtener los comandos exactos de compilación
 
+Listo... lo tengo...
+
+Tengo que lograr ahora encender un LED. Para ello lo primero que necesito es ver las fuentes de la función gpio_init(). ¿Dónde está?
+
+
 
 
 🚧 (DEBUG) 🚧
