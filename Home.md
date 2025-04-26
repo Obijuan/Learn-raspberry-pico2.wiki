@@ -2118,6 +2118,8 @@ La hoja de datos del chip rp2350 está aquí: https://datasheets.raspberrypi.com
 
 ## Puertos de entrada/salida
 
+Los GPIOs son accesibles por muchos recursos dentro del microcontrolador. Uno de ellos es el SIO (Syngle cycle Input/Output), que es el que permite controlarlos por software. Es el software el que los pone a 1 ó a 0
+
 
 
 
