@@ -1104,7 +1104,7 @@ obijuan@JANEL:~/Develop/pico/pico-examples/build/blink$
 
 Joder.. hace mil cosas... Y PETA!!
 
-# 2025-04-25
+# 2025-04-26
 
 ## Hacia el Hola Mundo
 
