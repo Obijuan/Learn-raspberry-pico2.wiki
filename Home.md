@@ -1647,6 +1647,140 @@ Esto es muy incómodo. Tengo que encontrar los comandos para poder cargar desde 
 
 Voy a seguir leyendo la documentación:  https://datasheets.raspberrypi.com/pico/getting-started-with-pico.pdf
 
+Tengo que instalar las picotools. Las he instalado siguiendo estas instrucciones: https://github.com/raspberrypi/picotool
+
+Voy a aprender un poco sobre picotool. Primero ejecutamos el ejecutable, que acabamos de compilar:
+
+```bash
+obijuan@JANEL:~/Develop/pico/picotool/build$ ./picotool 
+PICOTOOL:
+    Tool for interacting with RP-series device(s) in BOOTSEL mode, or with an RP-series
+    binary
+
+SYNOPSIS:
+    picotool info [-b] [-m] [-p] [-d] [--debug] [-l] [-a] [device-selection]
+    picotool info [-b] [-m] [-p] [-d] [--debug] [-l] [-a] <filename> [-t <type>]
+[...]
+COMMANDS:
+    info        Display information from the target device(s) or file.
+                Without any arguments, this will display basic information for all
+                connected RP-series devices in BOOTSEL mode
+    config      Display or change program configuration settings from the target
+                device(s) or file.
+    load        Load the program / memory range stored in a file onto the device.
+    encrypt     Encrypt the program.
+    seal        Add final metadata to a binary, optionally including a hash and/or
+                signature.
+    link        Link multiple binaries into one block loop.
+    save        Save the program / memory stored in flash on the device to a file.
+    erase       Erase the program / memory stored in flash on the device.
+    verify      Check that the device contents match those in the file.
+    reboot      Reboot the device
+    otp         Commands related to the RP2350 OTP (One-Time-Programmable) Memory
+    partition   Commands related to RP2350 Partition Tables
+    uf2         Commands related to UF2 creation and status
+    version     Display picotool version
+    coprodis    Post-process coprocessor instructions in disassembly files.
+    help        Show general help or help for a specific command
+
+Use "picotool help <cmd>" for more info
+obijuan@JANEL:~/Develop/pico/picotool/build$
+```
+
+Voy a ir probando comandos poco a poco...
+
+Primero **info**, a ver qué pasa. Ahora mismo la pico está corriendo el programa hello_world, y en otro terminal veo los mensajes que está mandando. No está montada por el USB
+
+```bash
+obijuan@JANEL:~/Develop/pico/picotool/build$ ./picotool info
+No accessible RP-series devices in BOOTSEL mode were found.
+
+but:
+
+RP2350 device at bus 1, address 17 appears to have a USB serial connection, so consider
+    -f (or -F) to force reboot in order to run the command.
+obijuan@JANEL:~/Develop/pico/picotool/build$
+```
+
+No podemos obtener la información porque no está en modo  BOOTSEL, pero la ayuda sugiere usar el comando -F
+
+```bash
+obijuan@JANEL:~/Develop/pico/picotool/build$ ./picotool info -F
+Tracking device serial number D13CB08F7A0C8CE8 for reboot
+The device was asked to reboot into BOOTSEL mode so the command can be executed.
+
+Program Information
+ name:          hello_usb
+ web site:      https://github.com/raspberrypi/pico-examples/tree/HEAD/hello_world/usb
+ features:      USB stdin / stdout
+ binary start:  0x10000000
+ binary end:    0x10006484
+ target chip:   RP2350
+ image type:    RISC-V
+
+                The device has been left accessible, but without the drive mounted; use
+                'picotool reboot' to reboot into regular BOOTSEL mode or application
+                mode.
+obijuan@JANEL:~/Develop/pico/picotool/build$
+```
+
+Tras esto el software se queda "congelado". En el terminal no se está ejecutando nada. Ejecuto el comando sugerido **reboot**
+
+```bash
+obijuan@JANEL:~/Develop/pico/picotool/build$ ./picotool reboot
+obijuan@JANEL:~/Develop/pico/picotool/build$
+```
+
+La aplicación vuelve a funcionar
+
+Voy a intentar cargar el blinky que ya he probado antes, y que se que funciona
+
+```
+obijuan@JANEL:~/Develop/pico/picotool/build$ ./picotool load ../../pico-examples/blink_simple/blink_simple/blink_simple.uf2
+No accessible RP-series devices in BOOTSEL mode were found.
+
+but:
+
+RP2350 device at bus 1, address 19 appears to have a USB serial connection, so consider
+    -f (or -F) to force reboot in order to run the command.
+obijuan@JANEL:~/Develop/pico/picotool/build$
+```
+
+Lo mismo que antes... así que voy a usar -F:
+
+```bash
+obijuan@JANEL:~/Develop/pico/picotool/build$ ./picotool load ../../pico-examples/blink_simple/blink_simple/blink_simple.uf2 -F
+Tracking device serial number D13CB08F7A0C8CE8 for reboot
+The device was asked to reboot into BOOTSEL mode so the command can be executed.
+
+Family ID 'rp2350-riscv' can be downloaded in absolute space:
+  00000000->02000000
+Loading into Flash:   [==============================]  100%
+
+The device has been left accessible, but without the drive mounted; use 'picotool
+reboot' to reboot into regular BOOTSEL mode or application mode.
+obijuan@JANEL:~/Develop/pico/picotool/build$
+```
+
+Y ahora hago un reboot... ¡¡¡siiiii!!! Funciona!!!!!! Vamos!!!!
+
+Mierda.. tras grabar el blink... ya no puedo hacer nada con el picotool...
+
+```bash
+obijuan@JANEL:~/Develop/pico/picotool/build$ ./picotool info -F
+No accessible RP-series devices in BOOTSEL mode were found.
+```
+
+El puerto serie ha desaparecido.... con picotool no puedo hacer nada....
+
+ok... esto pinta a algo de software... bueno... de momento puedo vivir con el modo BOOTSEL...
+
+## Profundizando en el Blinky
+
+Vamos a empezar un proyecto nuevo, a partir del blinky... y lo vamos a ir simplificando hasta llegar a lo mínimo
+
+No me queda nada claro... joder... Voy a empezar un proyecto nuevo desde cero, a ver si hay suerte
+
 
 
 
