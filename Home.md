@@ -3040,5 +3040,67 @@ obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/02-Ejemplos-asm-
 obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/02-Ejemplos-asm-no-sdk$ 
 ```
 
+La parte de la firma está guardada en el fichero **boot.h**
+
+```asm
+# -----------------------------------------------------------------------------
+# Firma especial para que la pico2 reconozca este archivo como 
+# un binario RISC-V.
+# Debe estar situada en la primera sección de 4kb de la memoria
+# -----------------------------------------------------------------------------
+
+.p2align 8 
+
+image_def:
+.word 0xffffded3
+.word 0x11010142
+.word 0x00000344
+.word _start
+.word _stack_top
+.word 0x000004ff
+.word 0x00000000
+.word 0xab123579
+```
+
+El programa de ejemplo es este:
+
+```asm
+# -- Se debe incluir para generar una imagen válida
+.include "boot.h"
+
+# -- Definición de constantes para accer 
+# -- a los GPIOs
+.include "gpio.h"
+
+.section .text
+
+# -- Punto de entrada
+.global _start
+_start:
+    
+    #-- Configuracion de GPIO0 para controlarse por software
+    li t0, GPIO25_CTRL  
+    li t1, FUNC_SOFTWARE          
+    sw t1, 0(t0)        
+
+    #-- Configuracion de GPIO0 como salida
+    li t0, GPIO_OE      
+    li t1, BIT25
+    sw t1, 0(t0)
+
+    #-- Habilitar el pin GPIO0
+    li t0, GPIO25_PAD_ISO  
+    li t1, PAD_ENABLE
+    sw t1, 0(t0)
+
+    # -- Encender el LED
+    li t0, GPIO_OUT
+    li t1, BIT25    #-- Activar el bit 25
+    sw t1, 0(t0)  
+
+    # -- FIN
+inf:  j inf
+```
+
 🚧 (DEBUG) 🚧
 
