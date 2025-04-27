@@ -2957,8 +2957,78 @@ RP2350-E10: Adding absolute block to UF2 targeting 0x10ffff00
 obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$
 ```
 Convertir lo ha convertido... pero no debería funcionar por el tema de la firma. Vamos a probar
+NO funciona, como era de esperar. Al copiarlo no hace nada, y a los pocos segundos se vuelve a montar el dispositivo usb. Cuando es un uf2 válido no se monta
 
+Al añadir la firma siiiiiii!!! Se carga y se enciende el led!! Vaaaamos!!!!
 
+Voy a recapitular todo. Este es el programa:
+
+```asm
+.section .text
+.global _start
+
+.include "gpio.h"
+
+_start:
+    la sp, _stack_top   # Load stack pointer
+    call main           # Call main
+    wfi                 # Wait for interrupt (to save power)
+    j _start            # Loop forever (should never reach here)
+
+# -----------------------------------------------------------------------------
+.p2align 8 # This special signature must appear within the first 4 kb of
+image_def: # the memory image to be recognised as a valid RISC-V binary.
+# -----------------------------------------------------------------------------
+
+.word 0xffffded3
+.word 0x11010142
+.word 0x00000344
+.word _start
+.word _stack_top
+.word 0x000004ff
+.word 0x00000000
+.word 0xab123579
+
+main:   
+
+    #-- Configuracion de GPIO0 para controlarse por software
+    li t0, GPIO25_CTRL  
+    li t1, FUNC_SOFTWARE          
+    sw t1, 0(t0)        
+
+    #-- Configuracion de GPIO0 como salida
+    li t0, GPIO_OE      
+    li t1, BIT25
+    sw t1, 0(t0)
+
+    #-- Habilitar el pin GPIO0
+    li t0, GPIO25_PAD_ISO  
+    li t1, PAD_ENABLE
+    sw t1, 0(t0)
+
+    # -- Encender el LED
+    li t0, GPIO_OUT
+    li t1, BIT25    #-- Activar el bit 25
+    sw t1, 0(t0)  
+
+    # -- FIN
+inf:  j inf
+      nop
+```
+
+Estos son los comandos completos para probarlo:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$ /home/obijuan/Develop/pico/corev-openhw-gcc-ubuntu2204-20240530/bin/riscv32-corev-elf-as -g -march=rv32imac -mabi=ilp32 -I.. -o 08-ledon.o ../08-ledon.S
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$ /home/obijuan/Develop/pico/corev-openhw-gcc-ubuntu2204-20240530/bin/riscv32-corev-elf-ld -g -m elf32lriscv -T ../linker.ld -o 08-ledon.elf 08-ledon.o
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$ _deps/picotool/picotool uf2 convert 08-ledon.elf 08-ledon.uf2 --family rp2350-riscv --abs-block
+RP2350-E10: Adding absolute block to UF2 targeting 0x10ffff00
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$
+```
+
+Esto genera el fichero 08-ledon.uf2 correcto
+
+## 09-ledon
 
 🚧 (DEBUG) 🚧
 
