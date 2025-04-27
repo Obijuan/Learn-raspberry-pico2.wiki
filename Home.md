@@ -2376,6 +2376,10 @@ Vamos a leer sobre esto
 
 En la página 32 están las direcciones de todos los elementos. Lo que en este código se llama IOMUX, en el datasheet lo llaman **IO_BANK0_BASE**. Aquí se encuentras registro de control, datos y estatus de los periféricos del banco 0. En este banco 0 están los 30 GPIOS de la pico2. Estos 30 GPIOS, del banco 0, se pueden asignar a diferentes periféricos. Uno de ellos es el **SIO** que lo que nos permite es el control directo mediante software. Es el que queremos usar
 
+ok... ya lo voy entendiendo. Cada GPIO tiene 2 registros: Control y Status, situados a partir de la dirección base IO_BANK0_BASE, que es 0x40028000. El registro de control tiene 32 bits de configuración. Por defecto está todo a 0 (modo normal). Salvo los 5 bits de menor peso que determinan LA FUNCION DEL GPIO. Un valor de 0x1F significa NULL. Es decir, que el pin NO está asignado a ningún periférico, y NO se puede controlar por software por tanto. Un valor de 0x05 significa que se asigna a SIO (Es decir, controlados por software)
+
+Vamos ahora a por la función SIO: Controlar los pines por software. Los registros encargados de esto están situados a partir de la dirección base **SIO_BASE**, que es **0xD00000000**. Hay un registro, llamado GPIO_OE que constrola si la salida correspondiente se comporta como salida (1) o como entrada (0). El bit 0 se corresponde con GPIO0, el bit 1 con GPIO1, etc...
+
 
 
  
