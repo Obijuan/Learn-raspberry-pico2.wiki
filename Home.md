@@ -2948,6 +2948,10 @@ obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/
 obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$
 ```
 
+Se general el 08-ledon.elf. Lo intentamos convertir a uf2... pero debería dar el mensaje de error, como antes. Lo probamos:
+
+
+
 
 🚧 (DEBUG) 🚧
 
