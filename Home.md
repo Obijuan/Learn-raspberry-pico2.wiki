@@ -2897,7 +2897,13 @@ obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/
 
 Pero sale un ERROR... por tanto hay que volver al cmakelist anterior
 
-bueno, me voy a centrar en probar
+## 08-ledon
+
+En este ejemplo voy a intentar compilar "a pelo", sin utilizar cmake. Me voy a basar en este post:
+
+http://blog.wolfman.com/articles/2025/3/23/bare-metal-gpio-twiddling-for-risc-v-on-rpi-pico2
+
+
 
 🚧 (DEBUG) 🚧
-* Siguiente paso...  
+
