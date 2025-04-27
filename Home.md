@@ -2122,6 +2122,8 @@ Los GPIOs son accesibles por muchos recursos dentro del microcontrolador. Uno de
 
 # 2025-04-27
 
+## LEDON-asm
+
 
 
 
