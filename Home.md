@@ -2492,8 +2492,9 @@ main:
 inf:  j inf
 ``` 
 
-Conectamos el LED al gpio0, que es el primer pin de la pico2
+Conectamos el LED al gpio0, que es el primer pin de la pico2. ¡Se enciende!
 
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-27-img04-gpio0.png)  
 
 
 🚧 (DEBUG) 🚧
