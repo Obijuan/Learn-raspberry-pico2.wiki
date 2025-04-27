@@ -2433,6 +2433,11 @@ loop:
     j loop
 ```
 
+## 04-ledon-gpio0
+
+Para consolidar lo aprendido, y practicar más, voy a hacer el programa para encender el LED situado en el gpio0
+
+ 
 
 🚧 (DEBUG) 🚧
 * Siguiente paso... migrar al LED GPIO0
