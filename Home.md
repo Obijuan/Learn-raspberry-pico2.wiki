@@ -2380,7 +2380,9 @@ ok... ya lo voy entendiendo. Cada GPIO tiene 2 registros: Control y Status, situ
 
 Vamos ahora a por la función SIO: Controlar los pines por software. Los registros encargados de esto están situados a partir de la dirección base **SIO_BASE**, que es **0xD00000000**. Hay un registro, llamado GPIO_OE que constrola si la salida correspondiente se comporta como salida (1) o como entrada (0). El bit 0 se corresponde con GPIO0, el bit 1 con GPIO1, etc...
 
+En la pico2 los pines tienen más opciones de configuración. Por defecto los pines están deshabilitados (para consumir menos). Por eso hay que eliminar esta deshabilitación a través de los registros PAD_CTRL, situados en el banco PADS_BANK0, en la dirección 0x40038000 
 
+El PAD_CTRL del GPIO15 está en el offset 0x40. El bit 8 se debe poner a 0 para habilitarlo (de lo contrario no se podrá constrolar por software)
 
  
 
