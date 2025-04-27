@@ -2386,7 +2386,7 @@ En la pico2 los pines tienen más opciones de configuración. Por defecto los pi
 
 El PAD_CTRL del GPIO15 está en el offset 0x40. El bit 8 se debe poner a 0 para habilitarlo (de lo contrario no se podrá constrolar por software)
 
-
+Para escribir un bit por el pin indicado hay que escribir en el registros GPIO_OUT del bloque SIO. Este registro tiene el offset 0x10
 
 
 
