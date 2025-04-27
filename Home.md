@@ -2686,7 +2686,117 @@ inf:  j inf
 
 La idea con este ejemplo es la de averiguar exactamente cómo se realiza el ensamblado, linkado y generación del .uf2... Si se descubren los comandos ya no será necesario cmake
 
+Para ver los comandos que usa make ponemos este comando `make 07-ledon -n > test.txt`. En el fichero test.txt aparecen todos los comandos ejecutados. Este es el resultado, eliminado cosas que no interesan (de dependencias de cmake):
 
+```bash
+/home/obijuan/Develop/pico/corev-openhw-gcc-ubuntu2204-20240530/bin/riscv32-corev-elf-gcc 
+-DCFG_TUSB_DEBUG=0 
+-DCFG_TUSB_MCU=OPT_MCU_RP2040 
+-DCFG_TUSB_OS=OPT_OS_PICO 
+-DLIB_BOOT_STAGE2_HEADERS=1 
+-DLIB_PICO_ATOMIC=1 
+-DLIB_PICO_BIT_OPS=1 
+-DLIB_PICO_BIT_OPS_PICO=1 -DLIB_PICO_CLIB_INTERFACE=1 -DLIB_PICO_CRT0=1 -DLIB_PICO_CXX_OPTIONS=1
+-DLIB_PICO_DIVIDER=1 -DLIB_PICO_DIVIDER_COMPILER=1 -DLIB_PICO_DOUBLE=1 -DLIB_PICO_DOUBLE_COMPILER=1
+-DLIB_PICO_FIX_RP2040_USB_DEVICE_ENUMERATION=1 -DLIB_PICO_FLASH=1 -DLIB_PICO_FLOAT=1
+-DLIB_PICO_FLOAT_PICO=1 -DLIB_PICO_INT64_OPS=1 -DLIB_PICO_INT64_OPS_COMPILER=1 -DLIB_PICO_MALLOC=1
+-DLIB_PICO_MEM_OPS=1 -DLIB_PICO_MEM_OPS_COMPILER=1 -DLIB_PICO_NEWLIB_INTERFACE=1 -DLIB_PICO_PLATFORM=1
+-DLIB_PICO_PLATFORM_COMPILER=1 -DLIB_PICO_PLATFORM_PANIC=1 -DLIB_PICO_PLATFORM_SECTIONS=1
+-DLIB_PICO_PRINTF=1 -DLIB_PICO_PRINTF_PICO=1 -DLIB_PICO_RUNTIME=1 -DLIB_PICO_RUNTIME_INIT=1
+-DLIB_PICO_STANDARD_BINARY_INFO=1 -DLIB_PICO_STANDARD_LINK=1 -DLIB_PICO_STDIO=1 -DLIB_PICO_STDIO_UART=1
+-DLIB_PICO_STDIO_USB=1 -DLIB_PICO_STDLIB=1 -DLIB_PICO_SYNC=1 -DLIB_PICO_SYNC_CRITICAL_SECTION=1
+-DLIB_PICO_SYNC_MUTEX=1 -DLIB_PICO_SYNC_SEM=1 -DLIB_PICO_TIME=1 -DLIB_PICO_TIME_ADAPTER=1
+-DLIB_PICO_UNIQUE_ID=1 -DLIB_PICO_UTIL=1 -DPICO_32BIT=1 -DPICO_BOARD=\"pico2\" -DPICO_BUILD=1
+-DPICO_CMAKE_BUILD_TYPE=\"Release\" -DPICO_COPY_TO_RAM=0 -DPICO_CXX_ENABLE_EXCEPTIONS=0
+-DPICO_NO_FLASH=0 -DPICO_NO_HARDWARE=0 -DPICO_ON_DEVICE=1 -DPICO_RISCV=1 
+-DPICO_RP2040_USB_DEVICE_UFRAME_FIX=1 -DPICO_RP2350=1 -DPICO_TARGET_NAME=\"07-ledon\" 
+-DPICO_USE_BLOCKED_RAM=0 
+-I/home/obijuan/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/. 
+-I/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_atomic/include 
+-I/home/obijuan/Develop/pico/pico-sdk/lib/tinyusb/src 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/common/pico_stdlib_headers/include
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_gpio/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/common/pico_base_headers/include 
+-isystem /home/obijuan/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build/generated/pico_base 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/boards/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2350/pico_platform/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2350/hardware_regs/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_base/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_platform_compiler/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_platform_panic/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_platform_sections/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_dcp/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2350/hardware_structs/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_rcp/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_hazard3/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/common/hardware_claim/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_sync/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_sync_spin_lock/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_irq/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_uart/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_resets/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_clocks/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_pll/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_vreg/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_watchdog/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_ticks/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_bootrom/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/common/boot_picoboot_headers/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/boot_bootrom_headers/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_boot_lock/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_flash/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/common/pico_time/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_timer/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/common/pico_sync/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/common/pico_util/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_time_adapter/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_xosc/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_divider/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_runtime/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_runtime_init/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/common/pico_bit_ops_headers/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/common/pico_divider_headers/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_double/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_float/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_malloc/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/common/pico_binary_info/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_printf/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_stdio/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_stdio_uart/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_stdio_usb/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_unique_id/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_flash/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_xip_cache/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/common/pico_usb_reset_interface_headers/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_riscv/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_multicore/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/common/boot_picobin_headers/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2350/boot_stage2/include 
+-isystem /home/obijuan/Develop/pico/pico-sdk/src/rp2_common/pico_fix/rp2040_usb_device_enumeration/include 
+-march=rv32imac_zicsr_zifencei_zba_zbb_zbs_zbkb -mabi=ilp32 -g -O3 -DNDEBUG 
+-ffunction-sections -fdata-sections -o CMakeFiles/07-ledon.dir/07-ledon.S.o   
+-c /home/obijuan/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/07-ledon.S
+
+
+/home/obijuan/Develop/pico/corev-openhw-gcc-ubuntu2204-20240530/bin/riscv32-corev-elf-objdump 
+  -h /home/obijuan/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build/07-ledon.elf > 07-ledon.dis
+
+
+/home/obijuan/Develop/pico/corev-openhw-gcc-ubuntu2204-20240530/bin/riscv32-corev-elf-objdump 
+  -d /home/obijuan/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build/07-ledon.elf >> 07-ledon.dis
+
+
+/home/obijuan/Develop/pico/corev-openhw-gcc-ubuntu2204-20240530/bin/riscv32-corev-elf-objcopy 
+  -Oihex /home/obijuan/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build/07-ledon.elf 07-ledon.hex
+
+/home/obijuan/Develop/pico/corev-openhw-gcc-ubuntu2204-20240530/bin/riscv32-corev-elf-objcopy 
+  -Obinary /home/obijuan/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build/07-ledon.elf 07-ledon.bin
+
+_deps/picotool/picotool uf2 convert --quiet 
+  /home/obijuan/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build/07-ledon.elf 07-ledon.uf2 --family rp2350-riscv --abs-block
+```
+
+Voy a empezar por la conversión de elf a uf2
 
 🚧 (DEBUG) 🚧
 * Siguiente paso...  
