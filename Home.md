@@ -3030,5 +3030,15 @@ Esto genera el fichero 08-ledon.uf2 correcto
 
 ## 09-ledon
 
+Este es el mismo ejemplo que el 8, pero llevado a un directorio nuevo. Ya no se necesita cmake. Se ha creado el script **build.sh** que realiza todo el proceso de ensamblado, linkado y conversión a uf2. También está el script **clean.sh** para limpiar todo y **run.sh** para copiar el uf2 a la pico2. Este es el proceso:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/02-Ejemplos-asm-no-sdk$ ./build.sh 
+RP2350-E10: Adding absolute block to UF2 targeting 0x10ffff00
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/02-Ejemplos-asm-no-sdk$ # Poner pico en modo boot
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/02-Ejemplos-asm-no-sdk$ ./run.sh 
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/02-Ejemplos-asm-no-sdk$ 
+```
+
 🚧 (DEBUG) 🚧
 
