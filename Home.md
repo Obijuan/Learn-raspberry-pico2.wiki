@@ -2230,8 +2230,143 @@ Esto es un gran avance. Ahora ya puedo ir reduciéndolo a lo mínimo para sólo 
 Como este es el código base, a partir del que voy a ir haciendo pruebas, lo voy a meter en el repositorio de este log
 
 
+## 01-blinky-gpio15
+
+Este es el primer ejemplo del repo. Una vez configurado con cmake (las instrucciones están en el README), compilamos con make, activamos el modo boot y copiamos el ejecutable (.uf2):
+
+```bash
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$ make
+[...]
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$ cp 01-blinky-gpio15.uf2 /media/obijuan/RP2350
+```
+
+y Listo.... tenemos el led conectado al gpio15 parpadeando, como en el ejemplo anterior. Este es nuestro ejemplo base
+
+## 02-ledon-gpio15
+
+En este ejemplo eliminamos la parte del blinky, y sólo encendemos el led de gpio15. Para compilarlo se ha modificado el CMakeList.txt:
+
+```cmake
+cmake_minimum_required(VERSION 3.13)
+include(pico_sdk_import.cmake)
+project(01-Ejemplos-asm C CXX ASM)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
+pico_sdk_init()
+
+#-- Ejemplo 01-blinky-gpio15
+add_executable(01-blinky-gpio15
+01-blinky-gpio15.S
+)
+
+pico_enable_stdio_usb(01-blinky-gpio15 1)
+pico_enable_stdio_uart(01-blinky-gpio15 1)
+pico_add_extra_outputs(01-blinky-gpio15)
+
+target_link_libraries(01-blinky-gpio15 pico_stdlib)
+
+#-- Ejemplo 02-ledon-gpio15
+
+add_executable(02-ledon-gpio15
+02-ledon-gpio15.S
+)
+
+pico_enable_stdio_usb(02-ledon-gpio15 1)
+pico_enable_stdio_uart(02-ledon-gpio15 1)
+pico_add_extra_outputs(02-ledon-gpio15)
+
+target_link_libraries(02-ledon-gpio15 pico_stdlib)
+```
+
+Este es el programa
+
+```asm
+.global main      # Provide program starting address to linker
+
+.equ SYSCTL_BASE,    0x40000000
+.equ CLK_EN_REG,     SYSCTL_BASE + 0x100   # Clock enable register
+
+.equ PAD_ISO_REG,    0x40038000 + 0x40   # Pad isolation control register for GPIO15
+
+.equ IOMUX_BASE,     0x40028000
+.equ IOMUX_GPIO15,   IOMUX_BASE + 0x7C     # IOMUX register for GPIO15
+
+.equ SIO_BASE,       0xD0000000
+.equ GPIO_OUT_REG,   SIO_BASE + 0x10       # GPIO output register
+.equ GPIO_OUT_SET,   SIO_BASE + 0x14       # GPIO output set register
+.equ GPIO_OUT_CLR,   SIO_BASE + 0x18       # GPIO output clear register
+.equ GPIO_DIR_REG,   SIO_BASE + 0x30       # ✅ **Corrected: GPIO direction register**
+
+.equ GPIO15_MASK,    (1 << 15)             # Bitmask for GPIO15
 
 
+main:   
+
+    # 2 Configure IOMUX for GPIO15
+    li t0, IOMUX_GPIO15
+    lw t1, 0(t0)
+    li t2, ~0x1F
+    and t1, t1, t2   # clear it first
+    ori t1, t1, 5        # Function 5 selects GPIO mode
+    sw t1, 0(t0)         # Set IOMUX for GPIO15
+
+    # 3 Set GPIO15 as an output
+    li t0, GPIO_DIR_REG
+    lw t1, 0(t0)         # Read current GPIO direction register
+    li t2, GPIO15_MASK
+    or t1, t1, t2
+    sw t1, 0(t0)         # Set GPIO15 as output
+
+    # 4 Clear Pad Isolation for GPIO
+    li t0, PAD_ISO_REG
+    lw t1, 0(t0)
+    li t2, ~0x100
+    and t1, t1, t2  # Clear GPIO15 isolation bit
+    sw t1, 0(t0)
+
+loop:
+    # 5 Turn LED ON (Use SIO fast register access)
+    li t0, GPIO_OUT_REG
+    lw t1, 0(t0)        # Read current GPIO_OUT
+    li t2, GPIO15_MASK
+    or t1, t1, t2
+    sw t1, 0(t0)        # Set GPIO15 high
+
+    j loop
+```
+
+Como hemos modificado el CMake, hay que reconstruirlo:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$ cmake -DPICO_PLATFORM=rp2350-riscv ..
+PICO_SDK_PATH is /home/obijuan/Develop/pico/pico-sdk
+Target board (PICO_BOARD) is 'pico2'.
+Using board configuration from /home/obijuan/Develop/pico/pico-sdk/src/boards/include/boards/pico2.h
+Pico Platform (PICO_PLATFORM) is 'rp2350-riscv'.
+Build type is Release
+TinyUSB available at /home/obijuan/Develop/pico/pico-sdk/lib/tinyusb/src/portable/raspberrypi/rp2040; enabling build support for USB.
+BTstack available at /home/obijuan/Develop/pico/pico-sdk/lib/btstack
+cyw43-driver available at /home/obijuan/Develop/pico/pico-sdk/lib/cyw43-driver
+lwIP available at /home/obijuan/Develop/pico/pico-sdk/lib/lwip
+mbedtls available at /home/obijuan/Develop/pico/pico-sdk/lib/mbedtls
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/obijuan/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$
+```
+
+Y ahora ya podemos compilar con **make**:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$ make
+[  2%] Built target bs2_default
+[  4%] Built target bs2_default_library
+[ 52%] Built target 01-blinky-gpio15
+[100%] Built target 02-ledon-gpio15
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$
+```
+
+Cargamos el ejecutable en la pico2 y se enciende el LED (sin parpadeos)
 
 
 
