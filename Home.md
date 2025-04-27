@@ -2825,8 +2825,36 @@ obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/
 obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$ 
 ```
 
+He reducido el CMakeList.txt:
 
+```cmake
+#-- Ejemplo 07-ledon
+add_executable(07-ledon 07-ledon.S gpio.h)
+target_include_directories(07-ledon PRIVATE .)
+target_link_libraries(07-ledon pico_stdlib)
+```
 
+Compilamos, y no se genera el **07-ledon.uf2**. Pero ya sabemos cómo generarlo. Vemos los tamaños:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$ ls -l *.uf2 && ls -l *.elf
+-rw-rw-r-- 1 obijuan obijuan 13312 Apr 27 21:15 01-blinky-gpio15.uf2
+-rw-rw-r-- 1 obijuan obijuan 13312 Apr 27 21:15 02-ledon-gpio15.uf2
+-rw-rw-r-- 1 obijuan obijuan 13312 Apr 27 21:15 03-ledon-gpio15.uf2
+-rw-rw-r-- 1 obijuan obijuan 13312 Apr 27 21:15 04-ledon-gpio0.uf2
+-rw-rw-r-- 1 obijuan obijuan 13312 Apr 27 21:16 05-ledon.uf2
+-rw-rw-r-- 1 obijuan obijuan 13312 Apr 27 21:16 06-ledon.uf2
+-rw-rw-r-- 1 obijuan obijuan 12800 Apr 27 22:18 07-ledon.uf2
+-rwxrwxr-x 1 obijuan obijuan 316924 Apr 27 21:15 01-blinky-gpio15.elf
+-rwxrwxr-x 1 obijuan obijuan 316740 Apr 27 21:15 02-ledon-gpio15.elf
+-rwxrwxr-x 1 obijuan obijuan 316452 Apr 27 21:15 03-ledon-gpio15.elf
+-rwxrwxr-x 1 obijuan obijuan 316516 Apr 27 21:15 04-ledon-gpio0.elf
+-rwxrwxr-x 1 obijuan obijuan 316604 Apr 27 21:16 05-ledon.elf
+-rwxrwxr-x 1 obijuan obijuan 316652 Apr 27 21:16 06-ledon.elf
+-rwxrwxr-x 1 obijuan obijuan 311256 Apr 27 22:16 07-ledon.elf
+```
+
+Tanto el elf como el uf2 son ligeramente más pequeños
 
 🚧 (DEBUG) 🚧
 * Siguiente paso...  
