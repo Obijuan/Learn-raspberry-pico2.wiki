@@ -2124,6 +2124,12 @@ Los GPIOs son accesibles por muchos recursos dentro del microcontrolador. Uno de
 
 ## LEDON-asm
 
+He encontrado este post donde muestran un hola mundo para risc-v en la raspberry pi pico2:
+
+http://blog.wolfman.com/articles/2025/3/23/bare-metal-gpio-twiddling-for-risc-v-on-rpi-pico2
+
+Lo voy a analizar a ver si saco algo en claro
+
 
 
 
