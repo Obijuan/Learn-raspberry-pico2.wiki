@@ -2856,5 +2856,46 @@ obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/
 
 Tanto el elf como el uf2 son ligeramente más pequeños
 
+Ahora reduzco el cmakelist todavía más, quitando las dependencias de la pico_stdlib:
+
+```cmake
+#-- Ejemplo 07-ledon
+add_executable(07-ledon
+07-ledon.S gpio.h
+)
+target_include_directories(07-ledon PRIVATE .)
+target_link_libraries(07-ledon)
+```
+
+Recompilamos y vemos los archivos generados:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$ ls -l *.uf2 && ls -l *.elf
+-rw-rw-r-- 1 obijuan obijuan 13312 Apr 27 22:27 01-blinky-gpio15.uf2
+-rw-rw-r-- 1 obijuan obijuan 13312 Apr 27 22:27 02-ledon-gpio15.uf2
+-rw-rw-r-- 1 obijuan obijuan 13312 Apr 27 22:27 03-ledon-gpio15.uf2
+-rw-rw-r-- 1 obijuan obijuan 13312 Apr 27 22:27 04-ledon-gpio0.uf2
+-rw-rw-r-- 1 obijuan obijuan 13312 Apr 27 22:28 05-ledon.uf2
+-rw-rw-r-- 1 obijuan obijuan 13312 Apr 27 22:28 06-ledon.uf2
+-rwxrwxr-x 1 obijuan obijuan 316924 Apr 27 22:27 01-blinky-gpio15.elf
+-rwxrwxr-x 1 obijuan obijuan 316740 Apr 27 22:27 02-ledon-gpio15.elf
+-rwxrwxr-x 1 obijuan obijuan 316452 Apr 27 22:27 03-ledon-gpio15.elf
+-rwxrwxr-x 1 obijuan obijuan 316516 Apr 27 22:27 04-ledon-gpio0.elf
+-rwxrwxr-x 1 obijuan obijuan 316604 Apr 27 22:28 05-ledon.elf
+-rwxrwxr-x 1 obijuan obijuan 316652 Apr 27 22:28 06-ledon.elf
+-rwxrwxr-x 1 obijuan obijuan  13784 Apr 27 22:28 07-ledon.elf
+```
+
+El nuevo elf es mucho menor. Generamos el uf2...
+
+```
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$ _deps/picotool/picotool uf2 convert 07-ledon.elf 07-ledon.uf2 --family rp2350-riscv --abs-block
+RP2350-E10: Adding absolute block to UF2 targeting 0x10ffff00
+ERROR: entry point is not in mapped part of file
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$
+```
+
+Pero sale un ERROR... por tanto hay que volver al cmakelist anterior
+
 🚧 (DEBUG) 🚧
 * Siguiente paso...  
