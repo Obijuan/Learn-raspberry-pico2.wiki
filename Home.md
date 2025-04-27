@@ -2944,7 +2944,8 @@ OUTPUT_ARCH(riscv)
 Para linkar usamos este comando:
 
 ```bash
-
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$ /home/obijuan/Develop/pico/corev-openhw-gcc-ubuntu2204-20240530/bin/riscv32-corev-elf-ld -g -m elf32lriscv -T ../linker.ld -o 08-ledon.elf 08-ledon.o
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$
 ```
 
 
