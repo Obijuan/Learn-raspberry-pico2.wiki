@@ -2566,4 +2566,4 @@ Este es el resultado:
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-27-img05-led.png)  
 
 🚧 (DEBUG) 🚧
-* Siguiente paso... 
+* Siguiente paso...  LLevar las constantes a un fichero .h. Documentar
