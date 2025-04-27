@@ -2496,6 +2496,10 @@ Conectamos el LED al gpio0, que es el primer pin de la pico2. ¡Se enciende!
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-27-img04-gpio0.png)  
 
+## 05-ledon
+
+En este ejemplo se enciende el LED integrado en la placa, que está en el GPIO25
+
 
 🚧 (DEBUG) 🚧
 * Siguiente paso... migrar al LED GPIO25
