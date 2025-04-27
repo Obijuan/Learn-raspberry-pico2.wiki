@@ -2565,5 +2565,26 @@ Este es el resultado:
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-27-img05-led.png)  
 
+## 06-ledon
+
+Este es el mismo ejemplo ledon, pero llevamos las constantes al fichero gpio.h. El CMakeList.txt hay que modificarlo. He añadido esto para el ejemplo:
+
+```cmake
+# -- [...] 
+#-- Ejemplo 06-ledon
+add_executable(06-ledon
+06-ledon.S gpio.h
+)
+target_include_directories(06-ledon PRIVATE .)
+pico_enable_stdio_usb(06-ledon 1)
+pico_enable_stdio_uart(06-ledon 1)
+pico_add_extra_outputs(06-ledon)
+target_link_libraries(06-ledon pico_stdlib)
+```
+
+Si no se incluye el `target_include_directories()` no se detecta el fichero gpio.h, y da un error al hacer make
+
+
+
 🚧 (DEBUG) 🚧
 * Siguiente paso...  LLevar las constantes a un fichero .h. Documentar
