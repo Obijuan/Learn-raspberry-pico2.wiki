@@ -2798,5 +2798,35 @@ _deps/picotool/picotool uf2 convert --quiet
 
 Voy a empezar por la conversión de elf a uf2
 
+```bash
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$ _deps/picotool/picotool uf2 convert 07-ledon.elf 07-ledon.uf2 --family rp2350-riscv --abs-block
+```
+Ahora que ya se generar el uf2 voy a hacer un experimento. En el CMakeList voy a dejar lo mínimo. Quiero quitar todas las dependencias, generar un elf, convertirlo a uf2 y probar
+
+El elf actual tiene muchas dependencias. Esto es lo que ocupan los ficheros:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$ ls -l *.uf2
+-rw-rw-r-- 1 obijuan obijuan 13312 Apr 27 21:15 01-blinky-gpio15.uf2
+-rw-rw-r-- 1 obijuan obijuan 13312 Apr 27 21:15 02-ledon-gpio15.uf2
+-rw-rw-r-- 1 obijuan obijuan 13312 Apr 27 21:15 03-ledon-gpio15.uf2
+-rw-rw-r-- 1 obijuan obijuan 13312 Apr 27 21:15 04-ledon-gpio0.uf2
+-rw-rw-r-- 1 obijuan obijuan 13312 Apr 27 21:16 05-ledon.uf2
+-rw-rw-r-- 1 obijuan obijuan 13312 Apr 27 21:16 06-ledon.uf2
+-rw-rw-r-- 1 obijuan obijuan 13312 Apr 27 22:08 07-ledon.uf2
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$ ls -l *.elf
+-rwxrwxr-x 1 obijuan obijuan 316924 Apr 27 21:15 01-blinky-gpio15.elf
+-rwxrwxr-x 1 obijuan obijuan 316740 Apr 27 21:15 02-ledon-gpio15.elf
+-rwxrwxr-x 1 obijuan obijuan 316452 Apr 27 21:15 03-ledon-gpio15.elf
+-rwxrwxr-x 1 obijuan obijuan 316516 Apr 27 21:15 04-ledon-gpio0.elf
+-rwxrwxr-x 1 obijuan obijuan 316604 Apr 27 21:16 05-ledon.elf
+-rwxrwxr-x 1 obijuan obijuan 316652 Apr 27 21:16 06-ledon.elf
+-rwxrwxr-x 1 obijuan obijuan 316652 Apr 27 21:16 07-ledon.elf
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$ 
+```
+
+
+
+
 🚧 (DEBUG) 🚧
 * Siguiente paso...  
