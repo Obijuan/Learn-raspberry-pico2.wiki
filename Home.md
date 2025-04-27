@@ -2374,5 +2374,9 @@ La información que tenemos es que la dirección base para **IOMUX** es **0x4002
 
 Vamos a leer sobre esto
 
+En la página 32 están las direcciones de todos los elementos. Lo que en este código se llama IOMUX, en el datasheet lo llaman **IO_BANK0_BASE**. Aquí se encuentras registro de control, datos y estatus de los periféricos del banco 0. En este banco 0 están los 30 GPIOS de la pico2
+
+ 
+
 
 🚧 (DEBUG) 🚧
