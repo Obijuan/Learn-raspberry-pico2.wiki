@@ -2374,6 +2374,8 @@ La información que tenemos es que la dirección base para **IOMUX** es **0x4002
 
 Vamos a leer sobre esto
 
+## 03-ledon-gpio15 
+
 En la página 32 están las direcciones de todos los elementos. Lo que en este código se llama IOMUX, en el datasheet lo llaman **IO_BANK0_BASE**. Aquí se encuentras registro de control, datos y estatus de los periféricos del banco 0. En este banco 0 están los 30 GPIOS de la pico2. Estos 30 GPIOS, del banco 0, se pueden asignar a diferentes periféricos. Uno de ellos es el **SIO** que lo que nos permite es el control directo mediante software. Es el que queremos usar
 
 ok... ya lo voy entendiendo. Cada GPIO tiene 2 registros: Control y Status, situados a partir de la dirección base IO_BANK0_BASE, que es 0x40028000. El registro de control tiene 32 bits de configuración. Por defecto está todo a 0 (modo normal). Salvo los 5 bits de menor peso que determinan LA FUNCION DEL GPIO. Un valor de 0x1F significa NULL. Es decir, que el pin NO está asignado a ningún periférico, y NO se puede controlar por software por tanto. Un valor de 0x05 significa que se asigna a SIO (Es decir, controlados por software)
@@ -2384,7 +2386,9 @@ En la pico2 los pines tienen más opciones de configuración. Por defecto los pi
 
 El PAD_CTRL del GPIO15 está en el offset 0x40. El bit 8 se debe poner a 0 para habilitarlo (de lo contrario no se podrá constrolar por software)
 
- 
+
+
+
 
 
 🚧 (DEBUG) 🚧
