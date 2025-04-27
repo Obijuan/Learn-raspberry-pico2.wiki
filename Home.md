@@ -2950,6 +2950,13 @@ obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/
 
 Se general el 08-ledon.elf. Lo intentamos convertir a uf2... pero debería dar el mensaje de error, como antes. Lo probamos:
 
+```bash
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$ _deps/picotool/picotool uf2 convert 08-ledon.elf 08-ledon.uf2 --family rp2350-riscv --abs-bloc
+k
+RP2350-E10: Adding absolute block to UF2 targeting 0x10ffff00
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$
+```
+Convertir lo ha convertido... pero no debería funcionar por el tema de la firma. Vamos a probar
 
 
 
