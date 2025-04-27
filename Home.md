@@ -2219,7 +2219,13 @@ Sueldo los pines, la conecto a la protoboard y le conecto un LED al GPIO15. He u
 
 Este es el montaje:
 
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-27-Img02-montaje-leds.png)  
 
+En esta **animación** se ve el led parpadeando
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-27-Img03-montaje-led.gif)  
+
+Esto es un gran avance. Ahora ya puedo ir reduciéndolo a lo mínimo para sólo encender un LED, y entender definitivamente todas los registros implicados, y sus direcciones
 
 
 
