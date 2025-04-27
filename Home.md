@@ -2440,4 +2440,4 @@ Para consolidar lo aprendido, y practicar más, voy a hacer el programa para enc
  
 
 🚧 (DEBUG) 🚧
-* Siguiente paso... migrar al LED GPIO0
+* Siguiente paso... migrar al LED GPIO25
