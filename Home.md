@@ -2897,5 +2897,7 @@ obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/
 
 Pero sale un ERROR... por tanto hay que volver al cmakelist anterior
 
+bueno, me voy a centrar en probar
+
 🚧 (DEBUG) 🚧
 * Siguiente paso...  
