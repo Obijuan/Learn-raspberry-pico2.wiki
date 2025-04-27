@@ -2227,6 +2227,8 @@ En esta **animación** se ve el led parpadeando
 
 Esto es un gran avance. Ahora ya puedo ir reduciéndolo a lo mínimo para sólo encender un LED, y entender definitivamente todas los registros implicados, y sus direcciones
 
+Como este es el código base, a partir del que voy a ir haciendo pruebas, lo voy a meter en el repositorio de este log
+
 
 
 
