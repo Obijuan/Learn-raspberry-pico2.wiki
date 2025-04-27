@@ -2368,7 +2368,11 @@ obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/
 
 Cargamos el ejecutable en la pico2 y se enciende el LED (sin parpadeos)
 
+El programa lo primero que hace es configurar los IOMUX para el GPIO15. No sé nada de los IOMUX, así que voy a mirar el datasheet
 
+La información que tenemos es que la dirección base para **IOMUX** es **0x40028000**, y el registro IOMUX para el GPIO15 está en el **offset 0x7C**
+
+Vamos a leer sobre esto
 
 
 🚧 (DEBUG) 🚧
