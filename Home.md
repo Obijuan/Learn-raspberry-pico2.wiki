@@ -2682,6 +2682,11 @@ main:
 inf:  j inf
 ```
 
+## 07-ledon
+
+La idea con este ejemplo es la de averiguar exactamente cómo se realiza el ensamblado, linkado y generación del .uf2... Si se descubren los comandos ya no será necesario cmake
+
+
 
 🚧 (DEBUG) 🚧
 * Siguiente paso...  
