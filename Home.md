@@ -2903,6 +2903,13 @@ En este ejemplo voy a intentar compilar "a pelo", sin utilizar cmake. Me voy a b
 
 http://blog.wolfman.com/articles/2025/3/23/bare-metal-gpio-twiddling-for-risc-v-on-rpi-pico2
 
+Este es el comando para ensamblar
+
+```bash
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$ /home/obijuan/Develop/pico/corev-openhw-gcc-ubuntu2204-20240530/bin/riscv32-corev-elf-as -g -march=rv32imac -mabi=ilp32 -I.. -o 08-ledon.o ../08-ledon.S 
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$
+```
+
 
 
 🚧 (DEBUG) 🚧
