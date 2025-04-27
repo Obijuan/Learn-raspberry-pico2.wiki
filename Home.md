@@ -2910,6 +2910,42 @@ obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/
 obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/01-Ejemplos-asm/build$
 ```
 
+Este es el script de linkado: **linker.ld**
+
+```
+OUTPUT_ARCH(riscv)
+    ENTRY(_start)
+
+    MEMORY {
+        FLASH (rx)  : ORIGIN = 0x10000000, LENGTH = 2M
+        RAM   (rwx) : ORIGIN = 0x20000000, LENGTH = 256K
+    }
+
+    SECTIONS {
+        .text : {
+            *(.text*)
+        } > FLASH
+
+        .data : {
+            *(.data*)
+        } > RAM
+
+        .bss : {
+            *(.bss*)
+        } > RAM
+
+        .stack (NOLOAD) : {
+            . = ALIGN(8);
+            _stack_top = . + 4K; /* 4KB stack */
+        } > RAM
+    }
+```
+
+Para linkar usamos este comando:
+
+```bash
+
+```
 
 
 🚧 (DEBUG) 🚧
