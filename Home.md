@@ -3382,6 +3382,16 @@ obijuan@JANEL:~/Develop/pico/pico-examples/uart$ make
 obijuan@JANEL:~/Develop/pico/pico-examples/uart$
 ```
 
+Y lo cargamos en la pico2:
+
+```bash
+obijuan@JANEL:~/Develop/pico/pico-examples/uart/uart/hello_uart$ cp hello_uart.uf2 /media/obijuan/RP2350/
+```
+
+Se supone que por el pin de transmisión (TX) saca los valores en serie. Ese pin de TX lo voy a meter por un pin de la Alhambra-II donde habrá un receptor uart y un transmisor para enviarlo al PC
+
+Así que primero voy a preparar la Alhambra-II para funcionar. Voy a hacer el circuito de eco por el puerto serie, para comprobar primero
+
 
 
 
