@@ -3376,8 +3376,12 @@ obijuan@JANEL:~/Develop/pico/pico-examples/uart$ make
 [  0%] Generating bs2_default.bin
 [  0%] Generating bs2_default_padded_checksummed.S
 [...]
-
+[100%] Building C object sha/mbedtls_sha256/CMakeFiles/mbedtls_sha256.dir/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_sha256/sha256.c.o
+[100%] Linking CXX executable mbedtls_sha256.elf
+[100%] Built target mbedtls_sha256
+obijuan@JANEL:~/Develop/pico/pico-examples/uart$
 ```
+
 
 
 
