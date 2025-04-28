@@ -3325,5 +3325,16 @@ loop:
     j loop
 ```
 
+## Hacia el puerto serie
+
+Lo siguiente es poner en marcha la UART para tener comunicaciones serie. No se utiliza el USB integrado de la pico, sino que vamos a usar la uart interna y sacar las señales TX y RX por pines de la pico. Tenemos señales TTL de 3.3v que habrá que enviar al PC a través de un cables USB-serie
+
+Así, la pico estará conectada al pc mediante 2 USB. Uno es para la grabación, y el otro es para el puerto serie
+
+Para poner la uart en marcha hay que leer mucha información. Voy a empezar primero por echar un vistazo a los ejemplos de pico-examples
+
+
+
+
 🚧 (DEBUG) 🚧
 
