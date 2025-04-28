@@ -3400,6 +3400,24 @@ Lo probamos, para comprobar que está todo ok:
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-28-img02-tio-eco.png)  
 
+Ya estamos listo para hacer la prueba. En la FPGA metemos un circuito que recibe el dato serie de la pico2 y lo envía al PC. De momento sólo en ese sentido. Además lo saca por los LEDs
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-28-img03-icestudio-pico2-tx.png)  
+
+La alhambra recibe por el pin D13, y lo transmite al pc. La velocidad es de 115200 baudios
+
+La pico2 transmite por el ping GPIO0 así que tiramos un cable desde pico2.gpio0 --> Alhambra.D13
+
+De momento sólo tengo un único cable usb. Lo dejamos conectado a la Alhambra-II
+Para alimentar la pico tiramos un cable desde Alhambra.vcc --> pico2.VSYS.   El pin VSYS es la entrada de tensión para alimentar externamente la pico2. Incorpora un regulador por lo que se le puede poner 5v sin problemas
+Unimos las masas. Alhambra.GND --> pico2.GND
+
+Abrimos el tio. El programa **hello_uart** envía la cadena cuando se enciende la placa, y luego se queda sin hacer nada
+
+Este es el setup que tengo montado para las pruebas:
+
+
+
 
 🚧 (DEBUG) 🚧
 
