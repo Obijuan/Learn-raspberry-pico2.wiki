@@ -3339,5 +3339,47 @@ https://github.com/raspberrypi/pico-examples/blob/master/uart/hello_uart/hello_u
 
 Voy a intentar poner en marcha este ejemplo. Lo primero es compilarlo. Luego crearé un setup usando la Alhambra-II como conversor usb-serie. De momento sólo en el sentido pico2 --> Alhambra --> PC (Porque no tengo claro la compatibilidad de tensiones entre pico2 y alhambra). Si conecto la salida de la Alhambra-II a la entrada de la pico2 no tengo claro qué pasará... la salida de la Alhambra-II en principio es de 5v... o no? No lo tengo claro...
 
+* Paso 1: Compilar los ejemplos de la UART
+
+Abrimos un terminal y realizamos las exportaciones necesarias:
+
+```bash
+export PICO_SDK_PATH=/home/obijuan/Develop/pico/pico-sdk/
+export PICO_TOOLCHAIN_PATH=/home/obijuan/Develop/pico/corev-openhw-gcc-ubuntu2204-20240530
+```
+
+Ahora entramos en el directorio pico-examples/uart y ejecutamos el `cmake -DPICO_PLATFORM=rp2350-riscv ..`
+
+```bash
+obijuan@JANEL:~/Develop/pico/pico-examples/uart$ cmake -DPICO_PLATFORM=rp2350-riscv ..
+PICO_SDK_PATH is /home/obijuan/Develop/pico/pico-sdk
+Target board (PICO_BOARD) is 'pico2'.
+Using board configuration from /home/obijuan/Develop/pico/pico-sdk/src/boards/include/boards/pico2.h
+Pico Platform (PICO_PLATFORM) is 'rp2350-riscv'.
+Defaulting compiler (PICO_COMPILER) to 'pico_riscv_gcc' since not specified.
+Configuring toolchain based on PICO_COMPILER 'pico_riscv_gcc'
+-- The C compiler identification is GNU 14.1.0
+[...]
+-- Configuring done (3.0s)
+-- Generating done (3.3s)
+-- Build files have been written to: /home/obijuan/Develop/pico/pico-examples/uart
+obijuan@JANEL:~/Develop/pico/pico-examples/uart$ cmake -DPICO_PLATFORM=rp2350-riscv ..
+```
+
+Ahora compilamos:
+
+```bash
+obijuan@JANEL:~/Develop/pico/pico-examples/uart$ make
+[  0%] Building ASM object pico-sdk/src/rp2350/boot_stage2/CMakeFiles/bs2_default.dir/compile_time_choice.S.o
+[  0%] Linking ASM executable bs2_default.elf
+[  0%] Built target bs2_default
+[  0%] Generating bs2_default.bin
+[  0%] Generating bs2_default_padded_checksummed.S
+[...]
+
+```
+
+
+
 🚧 (DEBUG) 🚧
 
