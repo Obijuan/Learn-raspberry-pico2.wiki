@@ -3416,6 +3416,18 @@ Abrimos el tio. El programa **hello_uart** envía la cadena cuando se enciende l
 
 Este es el setup que tengo montado para las pruebas:
 
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-28-img05-setup-alhambra-pico2.png)  
+
+Y esto es lo que aparece en el terminal:
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-28-img04-tio-pico2-tx.png)  
+
+¡¡¡FUNCIONA!!! Sale correctamente el mensaje que envía la pico2: "AB, Hello UART!"
+
+El carácter inicial es debido al encendido. Hay que quitar el cable de vcc y volver a conectarlo para resetear la pico2 y hacer que arranque el programa, por eso sale "mierda" al principio
+
+Este setup es la caña!! Ahora ya puedo hacer pruebas con la uart de la pico!!! De momento sólo con el transmisor
+
 
 
 
