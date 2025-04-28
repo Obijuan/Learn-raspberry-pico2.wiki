@@ -3333,8 +3333,11 @@ Así, la pico estará conectada al pc mediante 2 USB. Uno es para la grabación,
 
 Para poner la uart en marcha hay que leer mucha información. Voy a empezar primero por echar un vistazo a los ejemplos de pico-examples
 
+En los pico-examples está el ejemplo **hello_uart.c**, que genera una uart conectada a los pines 0 y 1:
 
+https://github.com/raspberrypi/pico-examples/blob/master/uart/hello_uart/hello_uart.c
 
+Voy a intentar poner en marcha este ejemplo. Lo primero es compilarlo. Luego crearé un setup usando la Alhambra-II como conversor usb-serie. De momento sólo en el sentido pico2 --> Alhambra --> PC (Porque no tengo claro la compatibilidad de tensiones entre pico2 y alhambra). Si conecto la salida de la Alhambra-II a la entrada de la pico2 no tengo claro qué pasará... la salida de la Alhambra-II en principio es de 5v... o no? No lo tengo claro...
 
 🚧 (DEBUG) 🚧
 
