@@ -3102,5 +3102,13 @@ _start:
 inf:  j inf
 ```
 
+# 2025-04-28
+
+## 03-blinky
+
+Continuo haciendo ejemplos... los ejemplos de la carpeta 01-ejemplos son para cmake. Los ejemplos de la carpeta 02-ejemplos son los que están en ensamblador y sin usar el sdk. A partir de ahora todos los ejemplos ya será así, y los pondré en carpetas sucesivas comenzando por 03-blinky. Cada carpeta tiene un ejemplo independiente
+
+
+
 🚧 (DEBUG) 🚧
 
