@@ -3392,7 +3392,13 @@ Se supone que por el pin de transmisión (TX) saca los valores en serie. Ese pin
 
 Así que primero voy a preparar la Alhambra-II para funcionar. Voy a hacer el circuito de eco por el puerto serie, para comprobar primero
 
+El circuito para icestudio es **eco.ice**. Tiene esta pinta:
 
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-28-img01-icestudio-eco.png)  
+
+Lo probamos, para comprobar que está todo ok:
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-04-28-img02-tio-eco.png)  
 
 
 🚧 (DEBUG) 🚧
