@@ -3616,6 +3616,18 @@ Otra cosa que hay que probar es el borrado del bit del RESET_CTRL, que yo lo hag
 
 La función a rastrear es: `hw_clear_bits(reset, mask);`
 
+```c
+__force_inline static void hw_clear_bits(io_rw_32 *addr, uint32_t mask) {
+    *(io_rw_32 *) hw_clear_alias_untyped((volatile void *) addr) = mask;
+}
+```
+
+sustituyendo los parámetros queda:
+
+```
+*(io_rw_32 *) hw_clear_alias_untyped(reset) = mask;
+```
+
 
 
 🚧 (DEBUG) 🚧
