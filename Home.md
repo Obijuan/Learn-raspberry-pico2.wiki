@@ -3446,7 +3446,14 @@ Vamos con el punto 1. Tenemos que asignar al registro de control del GPIO0 el va
 
 La información la encotramos en la página 587 (Sección 9.4). Hay que asignarle la función F2, que se corresponde con UART0 TX. Por ello hay que escribir el valor 2 en el registro de control (Página 608, sección 9.11)
 
-Ahora a por el punto 2. Este es más complicado
+Ahora a por el punto 2. Este es más complicado. Vamos a emular la función uart_init(). Lo primero que hace es:
+
+```
+p_uart->UART_CR = UART_CR_RSTRX | UART_CR_RSTTX
+			| UART_CR_RXDIS | UART_CR_TXDIS;
+```
+
+
 
 
 
