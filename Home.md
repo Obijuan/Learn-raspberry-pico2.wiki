@@ -3766,5 +3766,7 @@ led_off:
 
 PERO se lee siempre 1. Al meter GND por el GPIO0 no cambia. Si se configura con un pull-down, el LED se apaga. Esto es lógico porque se lee siempre 0 y es lo que se saca por el LED. Pero NO cambia. Conclusión: El PAD está como desconectado de la entrada... no hace caso. No funciona....
 
+Se me ocurre hacer el programa en C primero para asegurarme que el setup funciona, y luego seguir con las pruebas...
+
 🚧 (DEBUG) 🚧
 
