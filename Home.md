@@ -3675,6 +3675,30 @@ Por tanto a reset se le suma el offset 0x3000
 
 Es decir, que se almacena mask en la posicion de memoria reset+0x3000
 
+En el programa en ensamblador definimos:
+
+```asm
+.equ RESET_CTRL_CLR, 0x40023000
+```
+
+Para borrar el bit de reset se haría así:
+
+```asm
+#-- Desactivar el reset
+    li t0, RESET_CTRL_CLR
+    li t1, BIT26  #-- UART0
+    sw t1, 0(t0)
+```
+
+Sin embargo tampoco se ha encendido el LED... no detectamos si se ha hecho el reset o no...
+
+Tampoco se puede descartar que esté bien este método porque no he visto en el datasheet nada de que el registro de reset_ctrl se pueda borrar de esa forma
+
+Sí he visto algo parecido con los GPIOs... así que igual es el momento de volver a encender LEDs pero de esta forma
+
+
+
+
 
 🚧 (DEBUG) 🚧
 
