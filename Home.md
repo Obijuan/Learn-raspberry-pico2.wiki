@@ -3428,6 +3428,12 @@ El carácter inicial es debido al encendido. Hay que quitar el cable de vcc y vo
 
 Este setup es la caña!! Ahora ya puedo hacer pruebas con la uart de la pico!!! De momento sólo con el transmisor
 
+# 2025-04-29
+
+## Envío de carácter
+
+El siguiente objetivo es enviar un único carácter, desde mis propias rutinas en ensamblador. Para ello tengo primero que estudiar todos registros de la UART de la pico2, conocer su funcionamiento y saber qué valores usar para configurarlos
+
 
 
 
