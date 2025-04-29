@@ -3501,14 +3501,23 @@ Por tanto para hacer el reset hay que escribir el valor 0x04000000 (Bit 26) en e
 
 Lo siguiente es el unreset, que llama a esta función:
 
-```
+```c
 static inline void unreset_block_num_wait_blocking(uint block_num) {
     invalid_params_if(HARDWARE_RESETS, block_num > NUM_RESETS);
     unreset_block_reg_mask_wait_blocking(&resets_hw->reset, &resets_hw->reset_done, 1u << block_num);
 }
 ```
 
+Esta es la función bloqueante del reset. Se quita el bit de reset (se pone a 0) y se espera un bit del registro reset_done
 
+```c
+static __force_inline void unreset_block_reg_mask_wait_blocking(io_rw_32 *reset, io_ro_32 *reset_done, uint32_t mask) {
+    hw_clear_bits(reset, mask);
+    while (~*reset_done & mask)
+        tight_loop_contents();
+}
+
+```
 
 🚧 (DEBUG) 🚧
 
