@@ -3516,8 +3516,9 @@ static __force_inline void unreset_block_reg_mask_wait_blocking(io_rw_32 *reset,
     while (~*reset_done & mask)
         tight_loop_contents();
 }
-
 ```
+
+El registro RESET_DONE se pone a 1 cuando ha finalizado el proceso de reset del periférico indicado
 
 🚧 (DEBUG) 🚧
 
