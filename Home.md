@@ -3430,7 +3430,7 @@ Este setup es la caña!! Ahora ya puedo hacer pruebas con la uart de la pico!!! 
 
 # 2025-04-29
 
-## Envío de un carácter
+## Envío de un carácter (no resuelto)
 
 El siguiente objetivo es enviar un único carácter, desde mis propias rutinas en ensamblador. Para ello tengo primero que estudiar todos registros de la UART de la pico2, conocer su funcionamiento y saber qué valores usar para configurarlos
 
@@ -3590,7 +3590,7 @@ Sin embargo, el LED NUNCA se enciende. En principio es porque el bit 26 del regi
 
 Lo primero que voy a hacer es validar el código con simulador del rars, para asegurarme 100% que la logica es la correcta
 
-La lógica está ok. Comprodo en el rars con este programa:
+La lógica está ok. Compruebo en el rars con este programa:
 
 ```asm
 .eqv RESET_DONE, 0x10010080
@@ -3697,6 +3697,13 @@ Tampoco se puede descartar que esté bien este método porque no he visto en el 
 Sí he visto algo parecido con los GPIOs... así que igual es el momento de volver a encender LEDs pero de esta forma
 
 Nada... joder... no saco nada en claro... Lo único que se me ocurre es hacer una rutina para comprobar los valores de un registro. Sabemos que por defecto el registro RESET_CTRL está a 1. Vamos a leer sus bits. 
+
+Lo que necesito es hacerme rutinas de depuración específicas. Así que voy a empezar por lo más básico. Necesito poder conectar un pulsador a la pico2 para mis acciones de depuración
+
+## Lectura del pin GPIO0
+
+En este ejemplo vamos a aprender a leer un pin de entrada de la pico. Hay que aprender a configurar el pin como entrada y leer la entrada  
+En este ejemplo vamos a conectar un pulsador
 
 
 
