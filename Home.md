@@ -3628,6 +3628,52 @@ sustituyendo los parámetros queda:
 *(io_rw_32 *) hw_clear_alias_untyped(reset) = mask;
 ```
 
+Esa macro se define como:
+
+```c
+#define hw_clear_alias_untyped(addr) ((void *)(REG_ALIAS_CLR_BITS + hw_alias_check_addr(addr)))
+```
+
+Sustituyendo queda:
+
+```c
+*(io_rw_32 *) ((void *)(REG_ALIAS_CLR_BITS + hw_alias_check_addr(reset))) = mask
+```
+
+La definición es:
+
+```c
+#define hw_alias_check_addr(addr) ((uintptr_t)(addr))
+```
+
+Sustituimos:
+
+```c
+*(io_rw_32 *) ((void *)(REG_ALIAS_CLR_BITS + (uintptr_t)(reset) )) = mask
+```
+
+```c
+#define REG_ALIAS_CLR_BITS (_u(0x3) << _u(12))
+```
+
+Donde `-u(x)` equivale a `x` (No sé el motivo de esta definición)
+
+```c
+#define REG_ALIAS_CLR_BITS (0x3 << 12)
+```
+
+Es decir:
+
+```c
+#define REG_ALIAS_CLR_BITS (0x3000)
+```
+Por tanto a reset se le suma el offset 0x3000
+
+```c
+*(reset + 0x3000) = mask
+```
+
+Es decir, que se almacena mask en la posicion de memoria reset+0x3000
 
 
 🚧 (DEBUG) 🚧
