@@ -3520,5 +3520,78 @@ static __force_inline void unreset_block_reg_mask_wait_blocking(io_rw_32 *reset,
 
 El registro RESET_DONE se pone a 1 cuando ha finalizado el proceso de reset del periférico indicado
 
+He hecho este programa de prueba para comprobar que el bit 26 de RESET_DONE se pone a 1. Si es así se enciende el led. Si es 0, se queda un bucle hasta que se ponga a 1
+
+```asm
+# -- Se debe incluir para generar una imagen válida
+.include "boot.h"
+
+.include "gpio.h"
+
+# -----------------------------------
+# -- Registro de Control del Reset 
+# -----------------------------------
+# https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf#tab-registerlist_resets
+# 
+# * Bit 26: UART0
+# -----------------------------------
+.equ RESET_CTRL, 0x40020000
+
+# -----------------------------------
+# -- Registro de Status del reset
+# -- Pone a 1 el bit correspondiente
+# -- cuando el periférico se ha reseteado 
+# -----------------------------------
+.equ RESET_DONE, 0x40020008
+
+
+.section .text
+
+# -- Punto de entrada
+.global _start
+_start:
+
+    #-- Configurar el LED
+    jal config_led    
+
+    #-- Configurar pin GPIO0 como UART0-TX
+    li t0, GPIO00_CTRL
+    li t1, FUNC_UART0_TX
+    sw t1, 0(t0)
+
+    #-- Activar el reset de la UART0
+    li t0, RESET_CTRL
+    li t1, BIT26  #-- UART0
+    sw t1, 0(t0)
+
+    #-- Desactivar el reset
+    sw zero, 0(t0)
+
+    #---------- Esperar a que el reset se complete
+    li t0, RESET_DONE
+
+wait_reset:
+    lw t1, 0(t0)  #-- Leer estado del reset
+    li t2, BIT26  #-- Mascara para lectura del reset
+    and t1, t1, t2 #-- Comprobar si el reset se ha completado
+    beq t1,zero, wait_reset
+
+    # -- Encender el LED
+    jal led_on
+
+
+    #-- ddd
+
+        #-- Fin
+inf:    j inf
+```
+
+Sin embargo, el LED NUNCA se enciende. En principio es porque el bit 26 del registro Reset_done nunca se pone a 1. Es decir, que no se completa nunca el reset. O estamos leyendo de las direcciones equivocadas. Hay un error y hay que descubrir cuál es...
+
+Lo primero que voy a hacer es validar el código con simulador del rars, para asegurarme 100% que la logica es la correcta
+
+
+
+
 🚧 (DEBUG) 🚧
 
