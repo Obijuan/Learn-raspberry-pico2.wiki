@@ -3696,7 +3696,7 @@ Tampoco se puede descartar que esté bien este método porque no he visto en el 
 
 Sí he visto algo parecido con los GPIOs... así que igual es el momento de volver a encender LEDs pero de esta forma
 
-
+Nada... joder... no saco nada en claro... Lo único que se me ocurre es hacer una rutina para comprobar los valores de un registro. Sabemos que por defecto el registro RESET_CTRL está a 1. Vamos a leer sus bits. 
 
 
 
