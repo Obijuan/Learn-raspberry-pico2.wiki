@@ -3808,7 +3808,62 @@ FUNCIONA!!!! menos mal... esta vez si...
 
 Ahora que ya tenemos el ejemplo en C funcionando, significa que el setup es correcto, y que el hardware funciona bien. Algo estoy haciendo mal con la configuración del pin como entrada...
 
+Este es el programa desensamblado. Lo voy a analizar con más detenimiento
 
+```asm
+10000184 <main>:
+10000184:	1141                	addi	sp,sp,-16
+10000186:	4565                	li	a0,25
+10000188:	c606                	sw	ra,12(sp)
+1000018a:	c422                	sw	s0,8(sp)
+1000018c:	c226                	sw	s1,4(sp)
+1000018e:	d0000437          	lui	s0,0xd0000
+10000192:	2099                	jal	100001d8 <gpio_init>
+10000194:	020004b7          	lui	s1,0x2000
+10000198:	4501                	li	a0,0
+1000019a:	dc04                	sw	s1,56(s0)
+1000019c:	2835                	jal	100001d8 <gpio_init>
+1000019e:	4585                	li	a1,1
+100001a0:	c02c                	sw	a1,64(s0)
+100001a2:	4601                	li	a2,0
+100001a4:	4501                	li	a0,0
+100001a6:	2811                	jal	100001ba <gpio_set_pulls>
+100001a8:	405c                	lw	a5,4(s0)
+100001aa:	8b85                	andi	a5,a5,1
+100001ac:	c789                	beqz	a5,100001b6 <main+0x32>
+100001ae:	cc04                	sw	s1,24(s0)
+100001b0:	405c                	lw	a5,4(s0)
+100001b2:	8b85                	andi	a5,a5,1
+100001b4:	ffed                	bnez	a5,100001ae <main+0x2a>
+100001b6:	d004                	sw	s1,32(s0)
+100001b8:	bfc5                	j	100001a8 <main+0x24>
+```
+
+Voy a quitar las cosas innecesarias. El puntero de pila no es necesario. Los 3 stores iniciales son para guardar los registros estáticos. Tampoco son necesarias. Pongo etiquetas, y quito las direcciones y el código máquina. El programa queda así:
+
+```asm
+  li	a0,25
+  lui	s0,0xd0000
+  jal	gpio_init
+  lui	s1,0x2000
+  li	a0,0
+  sw	s1,56(s0)
+  jal	gpio_init
+  li	a1,1
+  sw	a1,64(s0)
+  li	a2,0
+  li	a0,0
+  jal	gpio_set_pulls
+label:  lw a5,4(s0)
+  andi	a5,a5,1
+  beqz	a5,next
+loop:   sw s1,24(s0)
+  lw	a5,4(s0)
+  andi	a5,a5,1
+  bnez	a5,loop
+next:   sw s1,32(s0)
+  j	label
+```
 
 🚧 (DEBUG) 🚧
 
