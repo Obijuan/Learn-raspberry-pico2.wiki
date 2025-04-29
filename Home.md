@@ -3624,7 +3624,7 @@ __force_inline static void hw_clear_bits(io_rw_32 *addr, uint32_t mask) {
 
 sustituyendo los parámetros queda:
 
-```
+```c
 *(io_rw_32 *) hw_clear_alias_untyped(reset) = mask;
 ```
 
