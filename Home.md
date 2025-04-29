@@ -3459,6 +3459,11 @@ uart_unreset(uart);
 
 Vamos a analizar uart_reset():
 
+```
+static inline void uart_reset(uart_inst_t *uart) {
+    reset_block_num(uart_get_reset_num(uart));
+}
+```
 
 
 
