@@ -3495,7 +3495,7 @@ hw_set_bits() pone los bits del registro indicado (reset) a 1, según la máscar
 
 Hay más información sobre el reset en la página 502 del datasheet
 
-El registro RESET 0x40020000 se utiliza para hacer el reset de diferentes periféricos, entre ellos la UART
+El registro RESET 0x40020000 se utiliza para hacer el reset de diferentes periféricos, entre ellos la UART. El BIT 26 de este registro hace el reset de la UART!
 
 
 
