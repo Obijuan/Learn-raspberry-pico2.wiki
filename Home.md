@@ -3444,6 +3444,10 @@ Estos son los puntos a implementar:
 
 Vamos con el punto 1. Tenemos que asignar al registro de control del GPIO0 el valor correspondiente para que se seleccione el pin tx de la uart0. Ya sabemos que si asignamos el valor 5 tenemos control por software. Vamos a buscar en el datasheet el valor para usar el TX de la uart0
 
+La información la encotramos en la página 587 (Sección 9.4). Hay que asignarle la función F2, que se corresponde con UART0 TX. Por ello hay que escribir el valor 2 en el registro de control (Página 608, sección 9.11)
+
+Ahora a por el punto 2. Este es más complicado
+
 
 
 
