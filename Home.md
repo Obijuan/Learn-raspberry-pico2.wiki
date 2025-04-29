@@ -3452,20 +3452,48 @@ Esta función está definida aquí: /home/obijuan/Develop/pico/pico-sdk/src/rp2_
 
 Lo primero que hace es:
 
-```
+```c
 uart_reset(uart);
 uart_unreset(uart);
 ```
 
 Vamos a analizar uart_reset():
 
-```
+```c
 static inline void uart_reset(uart_inst_t *uart) {
     reset_block_num(uart_get_reset_num(uart));
 }
 ```
 
+/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_uart/include/hardware/uart.h
 
+```c
+static inline uint uart_get_reset_num(uart_inst_t *uart) {
+    return UART_RESET_NUM(uart);
+}
+```
+
+Esta función devuelve el valor RESET_UART0 = 26,
+
+Por ello, la función uart_reset() se implementa en realidad como:
+reset_block_num(26)
+
+/home/obijuan/Develop/pico/pico-sdk/src/rp2_common/hardware_resets/include/hardware/resets.h
+
+```c
+static inline void reset_block_num(uint32_t block_num) {
+    reset_block_reg_mask(&resets_hw->reset, 1u << block_num);
+}
+
+```c
+static __force_inline  void reset_block_reg_mask(io_rw_32 *reset, uint32_t mask) {
+    hw_set_bits(reset, mask);
+}
+```
+
+hw_set_bits() pone los bits del registro indicado (reset) a 1, según la máscara
+
+Hay más información sobre el reset en la página 502 del datasheet
 
 
 
