@@ -3497,6 +3497,7 @@ Hay más información sobre el reset en la página 502 del datasheet
 
 El registro RESET 0x40020000 se utiliza para hacer el reset de diferentes periféricos, entre ellos la UART. El BIT 26 de este registro hace el reset de la UART!
 
+Por tanto para hacer el reset hay que escribir el valor 0x04000000 (Bit 26) en el registro de RESET
 
 
 
