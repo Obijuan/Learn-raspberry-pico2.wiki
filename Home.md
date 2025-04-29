@@ -2214,6 +2214,7 @@ delay:
 Compila y se graba bien en la pico2. Se supone que debe hacer parpadear el led situado en el GPIO 15
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/raw/refs/heads/main/wiki/Log/Images/2025-04-27-pico-2-r4-pinout.svg)  
+(Pinout)
 
 Sueldo los pines, la conecto a la protoboard y le conecto un LED al GPIO15. He utilizado la placa FreeLEDs
 
