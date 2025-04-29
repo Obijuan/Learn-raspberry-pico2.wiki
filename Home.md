@@ -3499,6 +3499,15 @@ El registro RESET 0x40020000 se utiliza para hacer el reset de diferentes perif�
 
 Por tanto para hacer el reset hay que escribir el valor 0x04000000 (Bit 26) en el registro de RESET
 
+Lo siguiente es el unreset, que llama a esta función:
+
+```
+static inline void unreset_block_num_wait_blocking(uint block_num) {
+    invalid_params_if(HARDWARE_RESETS, block_num > NUM_RESETS);
+    unreset_block_reg_mask_wait_blocking(&resets_hw->reset, &resets_hw->reset_done, 1u << block_num);
+}
+```
+
 
 
 🚧 (DEBUG) 🚧
