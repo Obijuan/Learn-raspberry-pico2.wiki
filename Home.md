@@ -3706,7 +3706,65 @@ Lo que necesito es hacerme rutinas de depuración específicas. Así que voy a e
 En este ejemplo vamos a aprender a leer un pin de entrada de la pico. Hay que aprender a configurar el pin como entrada y leer la entrada  
 En este ejemplo vamos a conectar un pulsador
 
+Este es el programa... Por defecto se enciende el LED porque se ha configurado la entrada como un pull-up
 
+```asm
+# -- Se debe incluir para generar una imagen válida
+.include "boot.h"
+
+.include "gpio.h"
+
+.section .text
+
+
+# -- Punto de entrada
+.global _start
+_start:
+
+    # ----------------------------------
+    # -- Configuracion del GPIO0
+    # ----------------------------------
+    #-- Control por software
+    li t0, GPIO00_CTRL  
+    li t1, FUNC_SOFTWARE          
+    sw t1, 0(t0)
+
+    #-- Configuración del PAD: ENTRADA
+    #-- ISO | OD | IE | DRIVE | PUE | PDE | SCHMITT | SLEWFAST 
+    #--  0  | 1  | 1  | 00    | 1   | 0   |   1     | 1        
+    li t0, PAD_GPIO0 
+    li t1, 0x0CB
+    sw t1, 0(t0)
+
+     #-- Configurar el LED
+    jal config_led  
+
+
+loop:
+    #-- Direccion de los GPIOs
+    li t0, GPIO_IN
+
+    #-- Leer el GPIO0
+    lw t1, 0(t0)
+    li t2, BIT0  #-- Bit a leer
+    and t1, t1, t2
+
+    #-- Mostrar el valor en el LED
+    #-- Según el caso
+    beq t1,zero, led_off
+
+    #-- Encender el led
+    jal led_on
+    j loop
+
+    #-- Apagar el LED
+led_off:
+    jal led_off
+    j loop
+    #-- Mostrar valor en el LED
+```
+
+PERO se lee siempre 1. Al meter GND por el GPIO0 no cambia. Si se configura con un pull-down, el LED se apaga. Esto es lógico porque se lee siempre 0 y es lo que se saca por el LED. Pero NO cambia. Conclusión: El PAD está como desconectado de la entrada... no hace caso. No funciona....
 
 🚧 (DEBUG) 🚧
 
