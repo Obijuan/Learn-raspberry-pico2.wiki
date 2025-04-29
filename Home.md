@@ -3613,5 +3613,10 @@ wait_reset:
 Al depurar se queda en el bucle infinito. Si se cambia el valor de la posición de memoria del registro RESET_DONE (que en el rars la he puesto en la 0x10010080, entonces el bucle termina
 
 Otra cosa que hay que probar es el borrado del bit del RESET_CTRL, que yo lo hago escribiendo directamente un 0, pero en el programa en C hacen otra cosa diferente... lo voy a investigar...
+
+La función a rastrear es: `hw_clear_bits(reset, mask);`
+
+
+
 🚧 (DEBUG) 🚧
 
