@@ -3768,9 +3768,47 @@ PERO se lee siempre 1. Al meter GND por el GPIO0 no cambia. Si se configura con 
 
 Se me ocurre hacer el programa en C primero para asegurarme que el setup funciona, y luego seguir con las pruebas...
 
-## Lectura del pin gpio0 en C
+## Lectura del pin gpio0 en C (Funciona)
 
-https://deepbluembedded.com/raspberry-pi-pico-w-digital-inputs-outputs-c-sdk-rp2040/
+He creado el mismo ejemplo pero en C, usando cmake
+
+```c
+#include "pico/stdlib.h"
+
+// -- Pines de los recursos
+#define LED 25
+#define BTN 0
+
+int main() {
+
+  // -- Configurar LED
+  gpio_init(LED);
+  gpio_set_dir(LED, GPIO_OUT);
+
+  // -- Configurar GPIO 0 como entrada
+  gpio_init(BTN);
+  gpio_set_dir(BTN, GPIO_IN);
+  gpio_pull_up(BTN);
+  
+  //-- Mostrar el valor de GPIO0 en el LED
+  while (1) {
+    if (gpio_get(BTN)) {
+      gpio_put(LED, 1);
+    } else {
+      gpio_put(LED, 0);
+    }
+  }
+
+}
+```
+
+FUNCIONA!!!! menos mal... esta vez si...
+
+## Lectura del pin GPIO0 II
+
+Ahora que ya tenemos el ejemplo en C funcionando, significa que el setup es correcto, y que el hardware funciona bien. Algo estoy haciendo mal con la configuración del pin como entrada...
+
+
 
 🚧 (DEBUG) 🚧
 
