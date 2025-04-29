@@ -3430,9 +3430,19 @@ Este setup es la caña!! Ahora ya puedo hacer pruebas con la uart de la pico!!! 
 
 # 2025-04-29
 
-## Envío de carácter
+## Envío de un carácter
 
 El siguiente objetivo es enviar un único carácter, desde mis propias rutinas en ensamblador. Para ello tengo primero que estudiar todos registros de la UART de la pico2, conocer su funcionamiento y saber qué valores usar para configurarlos
+
+En este enlace hay información sobre la API en C de manejo de la uart: https://www.raspberrypi.com/documentation/pico-sdk/hardware.html#group_hardware_uart
+
+Estos son los puntos a implementar:
+
+1. Configurar el GPIO0 para asignárselo al pin 0 de la UART (TX)
+2. Inicializar la UART: Modos de funcionamiento y velocidad. Queremos 115200 baudios
+3. Envío de un carácter
+
+Vamos con el punto 1. Tenemos que asignar al registro de control del GPIO0 el valor correspondiente para que se seleccione el pin tx de la uart0. Ya sabemos que si asignamos el valor 5 tenemos control por software. Vamos a buscar en el datasheet el valor para usar el TX de la uart0
 
 
 
