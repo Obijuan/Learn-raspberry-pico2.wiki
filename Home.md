@@ -3701,7 +3701,7 @@ Nada... joder... no saco nada en claro... Lo único que se me ocurre es hacer un
 
 Lo que necesito es hacerme rutinas de depuración específicas. Así que voy a empezar por lo más básico. Necesito poder conectar un pulsador a la pico2 para mis acciones de depuración
 
-## Lectura del pin GPIO0
+## Lectura del pin GPIO0 (no solucionado)
 
 En este ejemplo vamos a aprender a leer un pin de entrada de la pico. Hay que aprender a configurar el pin como entrada y leer la entrada  
 En este ejemplo vamos a conectar un pulsador
@@ -3767,6 +3767,10 @@ led_off:
 PERO se lee siempre 1. Al meter GND por el GPIO0 no cambia. Si se configura con un pull-down, el LED se apaga. Esto es lógico porque se lee siempre 0 y es lo que se saca por el LED. Pero NO cambia. Conclusión: El PAD está como desconectado de la entrada... no hace caso. No funciona....
 
 Se me ocurre hacer el programa en C primero para asegurarme que el setup funciona, y luego seguir con las pruebas...
+
+## Lectura del pin gpio0 en C
+
+https://deepbluembedded.com/raspberry-pi-pico-w-digital-inputs-outputs-c-sdk-rp2040/
 
 🚧 (DEBUG) 🚧
 
