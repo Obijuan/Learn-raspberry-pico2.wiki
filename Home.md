@@ -3590,8 +3590,28 @@ Sin embargo, el LED NUNCA se enciende. En principio es porque el bit 26 del regi
 
 Lo primero que voy a hacer es validar el código con simulador del rars, para asegurarme 100% que la logica es la correcta
 
+La lógica está ok. Comprodo en el rars con este programa:
 
+```asm
+.eqv RESET_DONE, 0x10010080
+.eqv BIT26, 0x04000000
 
+.text
 
+    #---------- Esperar a que el reset se complete
+    li t0, RESET_DONE
+
+wait_reset:
+    lw t1, 0(t0)  #-- Leer estado del reset
+    li t2, BIT26  #-- Mascara para lectura del reset
+    and t1, t1, t2 #-- Comprobar si el reset se ha completado
+    beq t1,zero, wait_reset
+
+    nop
+```
+
+Al depurar se queda en el bucle infinito. Si se cambia el valor de la posición de memoria del registro RESET_DONE (que en el rars la he puesto en la 0x10010080, entonces el bucle termina
+
+Otra cosa que hay que probar es el borrado del bit del RESET_CTRL, que yo lo hago escribiendo directamente un 0, pero en el programa en C hacen otra cosa diferente... lo voy a investigar...
 🚧 (DEBUG) 🚧
 
