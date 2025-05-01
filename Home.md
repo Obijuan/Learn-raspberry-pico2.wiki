@@ -3924,6 +3924,10 @@ apagar_led:
 
 He conectado un pulsador entre GPIO0 y GND. Este es el escenario:
 
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-01-img01-setup-pico2-btn.png)  
+
+En esta **animación** se muestra el funcionamiento:
+
 
 
 🚧 (DEBUG) 🚧
