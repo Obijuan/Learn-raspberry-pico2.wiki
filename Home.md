@@ -4276,6 +4276,10 @@ El registro de reset está en la dirección 0x40020000. Al observarlo con el dep
 | RES |USBCTRL|UART1|UART0|TRNG|TIMER1|
 
 
+|23     |22   |21     |20    |19  |18  |17    |16 |
+|-------|-----|-------|------|----|----|------|---|
+| 0     | 1   | 1     | 1    | 1  | 1  | 0    | 1 |
+| TIMER0|TBMAN|SYSINFO|SYSCFG|SPI1|SPI0|SHA256|PWM|
 
 
 |31:29|28 |27 |26 |25 |24 |23 |22 |21 |20 |19 |18 |17 |16 |15 |14 |13 |12 |11 |10 |9  |8  |7  |6  |5  |4  |3  |2  |1  |0  |
