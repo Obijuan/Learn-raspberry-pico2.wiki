@@ -3928,7 +3928,7 @@ He conectado un pulsador entre GPIO0 y GND. Este es el escenario:
 
 En esta **animación** se muestra el funcionamiento:
 
-
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-01-img02-setup-pico2-btn.gif)  
 
 🚧 (DEBUG) 🚧
 
