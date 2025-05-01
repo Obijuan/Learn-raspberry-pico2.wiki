@@ -4355,8 +4355,23 @@ _start:
 ```
 
 Vamos a observar ahora el registro RESET_DONE... a ver qué tiene...
+Este es el valor en binario:
 
+```
+0000_0010_1100_0010_0000_0110_1100_0000
+```
 
+Y aquí comparamos los dos:
+
+```
+xxx0_1101 0111 1101 1111 1001 0011 1111| RESET
+xxx0_0010_1100_0010_0000_0110_1100_0000| RESET_DONE
+```
+
+Tinee bastante sentido. Salvo algún bit por
+
+El bit que nos interesa es el 26, que se corresponde con la UART0. Está en reset, y el reset_done está a 0, como era de esperar...
+Vamos ahora a poner el bit 26 a 0...
 
 🚧 (DEBUG) 🚧
 
