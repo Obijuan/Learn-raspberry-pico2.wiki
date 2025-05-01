@@ -4077,7 +4077,7 @@ loop:
 
 El programa funciona muy bien. En esta **animación** se muestra el resultado:
 
-
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-01-img03-btn0-toggle.gif)  
 
 
 🚧 (DEBUG) 🚧
