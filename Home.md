@@ -3930,5 +3930,12 @@ En esta **animación** se muestra el funcionamiento:
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-01-img02-setup-pico2-btn.gif)  
 
+## btn0-led-togle
+
+En este ejemplo se cambia el estado del LED cuando se aprieta el pulsador
+
+
+
+
 🚧 (DEBUG) 🚧
 
