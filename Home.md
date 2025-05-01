@@ -4373,5 +4373,10 @@ Tinee bastante sentido. Salvo algún bit por
 El bit que nos interesa es el 26, que se corresponde con la UART0. Está en reset, y el reset_done está a 0, como era de esperar...
 Vamos ahora a poner el bit 26 a 0...
 
+Lo ponemos a 0... PERO lo seguimos leyendo como 1...
+
+Probamos a leer el reset_done una vez puesto el reset a 1
+(TODO)  
+
 🚧 (DEBUG) 🚧
 
