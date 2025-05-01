@@ -3934,6 +3934,149 @@ En esta **animación** se muestra el funcionamiento:
 
 En este ejemplo se cambia el estado del LED cuando se aprieta el pulsador
 
+Se han hecho varias mejoras en la biblioteca `led.s`. Ahora se enciende y se apga el led sin afectar al resto de pines. Se usan los registros GPIO_OUT_SET y GPIO_OUT_CLR.  También se ha añadido una nueva función: led_toggle() que cambia el estado del led. Se usa el registro GPIO_OUT_XOR
+
+Se ha creado la nueva biblioteca `button.s` que permite configurar el GPIO0 como entrada, para conectarle un pulsador
+
+La función `button_press()` se queda esperando hasta que el usuario apriete el pulsador
+
+Este es el código completo de `button.s`:
+
+```asm
+#--------------------------------------------------
+#-- Funciones de acceso al pulsador conectado
+#-- al GPIO0
+#--------------------------------------------------
+
+#--- Funciones de interfaz
+.global button_init
+.global button_press
+
+.include "gpio.h"
+
+#-------------------------------------
+#-- Inicializacion del pulsador
+#-- Confgirar el GPIO0 como entrada
+#-- y habilitar el pull-up
+#-------------------------------------
+button_init:
+
+    #-- GPIO0: Control por software
+    li t0, GPIO00_CTRL  
+    li t1, FUNC_SOFTWARE          
+    sw t1, 0(t0)
+
+    #-- Configuración del PAD: ENTRADA
+    #--  8  |  7 |  6 |  5    |  4  |  3  |   2     |   1
+    #-- ISO | OD | IE | DRIVE | PUE | PDE | SCHMITT | SLEWFAST 
+    #--  0  | 1  | 1  | 00    | 1   | 0   |   1     | 1        
+    li t0, PAD_GPIO0 
+    li t1, 0x0CB
+    sw t1, 0(t0)
+
+    ret
+
+#------------------------------------------------
+#-- Esperar a que se apriete el pulsador
+#-- La funcion retorna cuando el pulsador se ha  
+#-- apretado
+#------------------------------------------------
+button_press:
+
+    # -- Cabecera funcion
+    addi sp,sp, -16
+    sw ra, 12(sp)   
+
+    #-- Esperar hasta que el GPIO0 está a 1
+    #-- (Boton no pulsado)
+wait_1:
+
+    li t0, GPIO_IN
+    lw t1, 0(t0)   
+    andi t1, t1, BIT0  #-- Leer pulsador del GPIO0
+
+    #-- Si está pulsado, esperar a que se suelte
+    beq t1,zero, wait_1
+
+    #---- El boton NO está apretado
+    #-- Espera antirrebotes
+    jal delay 
+
+    #-- Esperar hasta que el GOPIO0 esté a 0
+    #-- (Boton pulsado)
+wait_0:
+    li t0, GPIO_IN
+    lw t1, 0(t0)
+    andi t1, t1, BIT0  #-- Leer pulsador del GPIO0
+
+    #-- si no apretado, esperar
+    bne t1,zero, wait_0
+
+    #--- BOTON APRETADO
+    #-- Espera antirrebotes
+    jal delay
+
+    #-- Fin de la funcion
+    lw ra, 12(sp)
+    addi sp,sp, 16
+    ret
+
+# -----------------------------------------------
+# -- Delay
+# -- Realizar una pausa para eliminar los rebotes
+# -- del pulsador
+# -----------------------------------------------
+delay:
+    # -- Usar t0 como contador descendente
+    li t0, 0xFFFF
+delay_loop:
+    beq t0,zero, delay_end_loop
+    addi t0, t0, -1
+    j delay_loop
+
+    # -- Cuando el contador llega a cero
+    # -- se termina
+delay_end_loop:
+    ret
+```
+
+Este es el programa principal:
+
+```asm
+.include "boot.h"
+.include "gpio.h"
+
+.section .text
+
+# -- Punto de entrada
+.global _start
+_start:
+
+    #-- Inicializar la pila
+    la sp, _stack_top
+
+    #-- Configurar el LED
+    jal led_init  
+
+    #-- Configurar el pulsador
+    jal button_init
+
+
+    #-- Bucle principal
+loop:
+
+    #-- Esperar hasta que se apriete el pulsador
+    jal button_press
+
+    #-- Cambiar el estado del LED
+    jal led_toggle
+
+    #-- Repetir
+    j loop
+```
+
+El programa funciona muy bien. En esta **animación** se muestra el resultado:
+
 
 
 
