@@ -4292,6 +4292,66 @@ El registro de reset está en la dirección 0x40020000. Al observarlo con el dep
 |0       | 0      | 1  | 1  | 1  | 1 | 1     | 1 |
 |IO_QSPI |IO_BANK0|I2C1|I2C0|HSTX|DMA|BUSCTRL|ADC|
 
+Los valores tienen mucho sentido. Hay sistemas que NO están reseteados (a 0), porque han sido usados por el bootloader. La UART0 está reseteada
+
+El programa utilizado para visualizar el registro de reset es este:
+
+```asm
+.include "boot.h"
+.include "gpio.h"
+
+# -----------------------------------
+# -- Registro de Control del Reset 
+# -----------------------------------
+# https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf#tab-registerlist_resets
+# 
+# * Bit 26: UART0
+# -----------------------------------
+.equ RESET_CTRL,     0x40020000
+.equ RESET_CTRL_CLR, 0x40023000
+
+# -----------------------------------
+# -- Registro de Status del reset
+# -- Pone a 1 el bit correspondiente
+# -- cuando el periférico se ha reseteado 
+# -----------------------------------
+.equ RESET_DONE, 0x40020008
+
+
+.section .text
+
+# -- Punto de entrada
+.global _start
+_start:
+
+    #-- Inicializar la pila
+    la sp, _stack_top
+
+    #-- Configurar el LED
+    jal led_init  
+
+    #-- Configurar el pulsador
+    jal button_init
+
+    # --------- Configurar la UART0
+
+    #-- Configurar pin GPIO0 como UART0-TX
+    li t0, GPIO00_CTRL
+    li t1, FUNC_UART0_TX
+    sw t1, 0(t0)
+
+
+    #-- DEBUG: Observar el valor de registro de control
+    li t0, RESET_CTRL
+    lw a0, 0(t0)  #-- Leer el registro de control
+    jal debug_led1_MSB
+
+    #-- Al terminar hacer parpadear el LED rápidamente
+    jal led_blinky
+```
+
+Vamos a observar ahora el registro RESET_DONE... a ver qué tiene...
+
 
 
 🚧 (DEBUG) 🚧
