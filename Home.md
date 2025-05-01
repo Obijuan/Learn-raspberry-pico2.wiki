@@ -4261,5 +4261,12 @@ inf:
 
 Ahora ya tengo el "poder" de ver cualquier registro, que es de muchísima ayuda
 
+## txchar
+
+Volvemos a la carga con la transmisión serie. Tengo varías vías para seguir investigando. La idea principal es volver a poner en marcha el hola mundo, desensamblarlo y observar cómo se configura en ensamblador
+
+No obstante, voy a depurar con las nuevas herramientas lo que tenía hecho hasta ahora y el misterior del reset...
+
+
 🚧 (DEBUG) 🚧
 
