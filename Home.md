@@ -4079,6 +4079,11 @@ El programa funciona muy bien. En esta **animación** se muestra el resultado:
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-01-img03-btn0-toggle.gif)  
 
+## Debug-led1
+
+Necesitamos depurar para seguir avanzando. De momento lo único que tenemos es un LED, con el que podemos ver cualquier bit. La familia de funcione debug-led1 utilizan este único led para mostrar varios bits. Se utiliza el pulsador para visualizar el siguiente bit
+
+
 
 🚧 (DEBUG) 🚧
 
