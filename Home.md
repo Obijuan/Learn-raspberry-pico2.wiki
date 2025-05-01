@@ -4267,7 +4267,11 @@ Volvemos a la carga con la transmisión serie. Tengo varías vías para seguir i
 
 No obstante, voy a depurar con las nuevas herramientas lo que tenía hecho hasta ahora y el misterior del reset...
 
-El registro de reset está en la dirección 0x40020000. Al observarlo con el depurador LED obtenemos este valor:
+El registro de reset está en la dirección 0x40020000. Al observarlo con el depurador LED obtenemos este valor en binario:
+
+```
+0000_1101 0111 1101 1111 1001 0011 1111
+```
 
 
 |31:29|28     |27   |26   |25  |24     |
