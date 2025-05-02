@@ -4375,7 +4375,18 @@ Vamos ahora a poner el bit 26 a 0...
 
 Lo ponemos a 0... PERO lo seguimos leyendo como 1...
 
-Probamos a leer el reset_done una vez puesto el reset a 1
+Probamos a leer el reset_done una vez puesto el reset a 1... Nada... se queda a 0....
+
+Algo no estoy comprendiendo
+
+# 2025-05-2
+
+## txchar
+
+Paso al plan B. Primero preparamos un ejemplo hola mundo sencillo en C
+
+
+
 (TODO)  
 
 🚧 (DEBUG) 🚧
