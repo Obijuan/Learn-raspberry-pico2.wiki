@@ -4421,6 +4421,11 @@ int main() {
 Comprobamos que efectivamente funciona...
 Lo desensamblamos
 
+Llego al mismo problema que antes... la función uart_init() lo primero que hace es un reset de la uart0, activando el bit correspondiente. Y luego se queda esperando a que el bit 26 de **RESET_DONE** se ponga a 1.... PERO ESTO NUNCA SUCEDE!!!!!
+
+La conclusión es que se hace algo antes de entrar en el main.... Lo que no entiendo es PORQUÉ NO SE PUEDE HACER RESET DE LA UART0!!!!
+
+
 
 
 (TODO)  
