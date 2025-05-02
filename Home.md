@@ -4425,6 +4425,22 @@ Llego al mismo problema que antes... la función uart_init() lo primero que hace
 
 La conclusión es que se hace algo antes de entrar en el main.... Lo que no entiendo es PORQUÉ NO SE PUEDE HACER RESET DE LA UART0!!!!
 
+No queda más remedio que estudiar el código que se ejecuta antes del main... hay que estudiarlo al detalle
+
+Mirando el fichero desensamblado no me queda claro cuál es el punto de entrada. Voy a suponer que es `platform_entry`
+
+```asm
+10000086 <platform_entry>:
+10000086:	142010ef          	jal	100011c8 <runtime_init>
+1000008a:	28ed                	jal	10000184 <main>
+1000008c:	136010ef          	jal	100011c2 <exit>
+10000090:	9002                	ebreak
+10000092:	bffd                	j	10000090 <platform_entry+0xa>
+```
+
+Este código llama a `runtime_init` y luego a main... Así que la clave tiene que estar en runtime_init. Lo voy a ir incluyendo al inicio de txchar... Va a ser muy laborioso y complejo... ¡pero vamos a ello! Algo en claro sacaré... (espero)
+
+
 
 
 
