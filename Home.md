@@ -4440,7 +4440,7 @@ Mirando el fichero desensamblado no me queda claro cuál es el punto de entrada.
 
 Este código llama a `runtime_init` y luego a main... Así que la clave tiene que estar en runtime_init. Lo voy a ir incluyendo al inicio de txchar... Va a ser muy laborioso y complejo... ¡pero vamos a ello! Algo en claro sacaré... (espero)
 
-
+La memoria FLASH empieza a partir de la dirección 0x1000_0000. Es una memoria flash serie, PERO está mapeada en memoria. Es lo que se denomina XIP (Execute in place)
 
 
 
