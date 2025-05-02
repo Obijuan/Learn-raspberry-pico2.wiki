@@ -4442,7 +4442,7 @@ Este código llama a `runtime_init` y luego a main... Así que la clave tiene qu
 
 La memoria FLASH empieza a partir de la dirección 0x1000_0000. Es una memoria flash serie, PERO está mapeada en memoria. Es lo que se denomina XIP (Execute in place)
 
-
+Ya lo tengo migrado casi todo... La UART transmite algo... PERO no se muestra nada en los LEDs ni en el terminal... La velocidad no es la correcta, claramente... Al menos hace algo... A ver si mañana con más tranquilidad puedo descubrir algo... Una de las cosas que puedo probar es usar el analizador lógico... a ver qué señal sale...
 
 (TODO)  
 
