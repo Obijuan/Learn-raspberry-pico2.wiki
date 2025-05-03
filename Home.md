@@ -4476,6 +4476,23 @@ En este animación lo vemos en funcionamiento:
 
 El proyecto 08-txchar es el programa "en bruto". En 09-txchar lo vamos a ir destilando y minimizando, entiendo todas sus partes. Hay que llegar a la configuración mínima para poner la uart en marcha. Será un proceso lento, pero necesario
 
+Para la refactorización es importante conocer los alias de los registros. Se puede encontrar su definición en este fichero de pico-sdk: src/rp2350/hardware_regs/include/hardware/regs/addressmap.h
+
+```c
+// Register address offsets for atomic RMW aliases
+#define REG_ALIAS_RW_BITS  (_u(0x0) << _u(12))
+#define REG_ALIAS_XOR_BITS (_u(0x1) << _u(12))
+#define REG_ALIAS_SET_BITS (_u(0x2) << _u(12))
+#define REG_ALIAS_CLR_BITS (_u(0x3) << _u(12))
+```
+Suponiendo que REG es la dirección de un registro tenemos que:
+* REG: Es un registro de lectura/escritura. Se escribe el valor directametne en el registro
+* REG + 0x1000:  Se hace la operación XOR de los bits indicados y los del registro: Es decir, que todos los bits que estén a 1 en el valor indicado hacen que sus bits correspondientes del registro cambien
+* REG + 0x2000: Sólo activan los bits de registro indicados en el valor
+* REG + 0x3000: Desactivan los bits del registro indicados en el valor
+
+
+
 (TODO)  
 
 🚧 (DEBUG) 🚧
