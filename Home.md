@@ -4381,7 +4381,7 @@ Algo no estoy comprendiendo
 
 # 2025-05-2
 
-## txchar
+## 08-txchar-ini
 
 Paso al plan B. Primero preparamos un ejemplo hola mundo sencillo en C. Tomamos el de los ejemplo de pico-examples, y lo recortamos para que sólo envíe el carácter `A`
 
@@ -4443,6 +4443,38 @@ Este código llama a `runtime_init` y luego a main... Así que la clave tiene qu
 La memoria FLASH empieza a partir de la dirección 0x1000_0000. Es una memoria flash serie, PERO está mapeada en memoria. Es lo que se denomina XIP (Execute in place)
 
 Ya lo tengo migrado casi todo... La UART transmite algo... PERO no se muestra nada en los LEDs ni en el terminal... La velocidad no es la correcta, claramente... Al menos hace algo... A ver si mañana con más tranquilidad puedo descubrir algo... Una de las cosas que puedo probar es usar el analizador lógico... a ver qué señal sale...
+
+# 2025-05-3
+
+## 08-txchar-ini
+
+¡¡YA ESTÁ FUNCIONANDO!!!! ¡¡VAAAAMOS!!!. Por razones desconocidas, está funcionando a 9600 baudios en vez de a 115200. Esos detalles los abordaré después, ahora lo importante es consolidar el programa actual y documentarlo
+
+El programa es muy largo, por eso no lo pongo aquí. En la siguiente sección lo refactorizaremos y dejaremos sólo lo esencial
+
+Este es el escenario:
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-03-img01-serial-setup.png)  
+
+El pin GPio0 es TX y se lleva  a la Alhambra-II (cable amarillo) para sacarlo por el FTDI hacia el PC. Las masas están unidas (GND). Se usan dos cables USB: uno para la pico2 y otro para la Alhambra-II.  En el pin `RUN` de la pico2 se ha conectado un pulsador para hacer **reset**
+
+Se envían periódicamente los caracteres `A` de la pico2 al PC a una cadenacia de un segundo aproximadamente
+
+Si abrimos un terminal seria a 9600 baudios veremos el resultado
+
+```bash
+tio /dev/ttyUSB1 -b 9600
+```
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-03-img02-serial-tio.png)  
+
+En este animación lo vemos en funcionamiento:
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-03-img03-serial-tio.gif)  
+
+## 09-txchar
+
+El proyecto 08-txchar es el programa "en bruto". En 09-txchar lo vamos a ir destilando y minimizando, entiendo todas sus partes. Hay que llegar a la configuración mínima para poner la uart en marcha. Será un proceso lento, pero necesario
 
 (TODO)  
 
