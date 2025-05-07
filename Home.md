@@ -4565,6 +4565,10 @@ En el terminal vemos cómo aparecen los caracteres `A`, a una cadencia de 1 por 
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-07-img01-serial-tio.png)  
 
+## 10-btn-txchar
+
+En este ejemplo se envía un asterisco `*` cada vez que se aprieta el pulsador conectado al GPIO15
+
 (TODO)  
 
 🚧 (DEBUG) 🚧
