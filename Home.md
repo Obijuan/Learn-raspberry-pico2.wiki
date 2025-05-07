@@ -4498,7 +4498,7 @@ Suponiendo que REG es la dirección de un registro tenemos que:
 Ya por fin tengo listo el ejemplo. Me ha costado bastante. Se envía el carácter `A` a la velocidad de **115200** baudios
 Toda la inicialización está en el fichero `runtime.s`. Tengo pendiente extraer lo mínimo para poner en marcha la uart, porque en la inicialización hay más cosas. Y tengo mucho que entender todavía, pero al menos ya tengo un ejemplo funcional
 
-El programa principal ha quedado así:
+El **programa principal** ha quedado así:
 
 ```asm
 # ----------------------------------------------
