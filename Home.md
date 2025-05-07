@@ -4644,6 +4644,10 @@ Y este es el resultado:
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-07-img03-serial-tio.png)  
 
+## 11-rx-led
+
+Ejemplo de recepción de caracteres por la UART. Con cada carácter recibido se cambia el estado del LED
+
 
 
 
