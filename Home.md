@@ -4649,6 +4649,14 @@ Y este es el resultado:
 Ejemplo de recepción de caracteres por la UART. Con cada carácter recibido se cambia el estado del LED  
 En el primer intento no he conseguido hacer que funcione. Me falta algún bit de configuración... así que voy a seguir la misma técnica de las otras veces. Primero hacer el programa en C. Luego desensamblarlo y analizarlo
 
+He encontrado un fallo garrafal!!! No tengo conectado el cable de RX entre la pico2 y la Alhambra-II!!. Así es imposible que funcione ni el programa en C ni el de ensamblador... Voy a solucionar esto primero. Tengo que modificar el circuito de Icestudio para tirar un cable desde el RX de la FPGA hasta el pin de salida D12. Desde el D12 tiro un cable hasta la pata 2 (GPIO1) de la pico 2
+
+Este es el circuito de Icestudio
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-07-img04-icestudio-txrx.png)  
+
+Este es el escenario. El cable rojo es el que se ha añadido
+
 
 
 
