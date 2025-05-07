@@ -4491,7 +4491,75 @@ Suponiendo que REG es la dirección de un registro tenemos que:
 * REG + 0x2000: Sólo activan los bits de registro indicados en el valor
 * REG + 0x3000: Desactivan los bits del registro indicados en el valor
 
+# 2025-05-7
 
+## 09-txchar
+
+Ya por fin tengo listo el ejemplo. Me ha costado bastante. Se envía el carácter `A` a la velocidad de **115200** baudios
+Toda la inicialización está en el fichero `runtime.s`. Tengo pendiente extraer lo mínimo para poner en marcha la uart, porque en la inicialización hay más cosas. Y tengo mucho que entender todavía, pero al menos ya tengo un ejemplo funcional
+
+El programa principal ha quedado así:
+
+```asm
+# ----------------------------------------------
+ # -- Envío de un carácter por la UART
+ # ----------------------------------------------
+.include "boot.h"
+.include "gpio.h"
+.include "regs.h"
+
+.section .text
+
+# -- Punto de entrada
+.global _start
+_start:
+
+    #-- Inicializar la pila
+    la sp, _stack_top
+
+    #-- Inicializar el sistema
+    jal	runtime_init
+
+    #-- Configurar el LED
+    jal led_init  
+
+    #-- Inicializar la UART
+    #-- Velocidad: 115200 (con runtime actual)
+    jal uart_init 
+
+main_loop:
+
+    #-- Transmitir una 'A'
+    li a0, 'A'
+    jal putchar
+
+    #-- Cambiar de estado el LED
+    jal led_toggle
+
+    #-- Esperar!
+    jal delay
+
+    #-- Repetir
+    j main_loop
+
+
+# -----------------------------------------------
+# -- Delay
+# -- Realizar una pausa de medio segundo aprox.
+# -----------------------------------------------
+delay:
+    # -- Usar t0 como contador descendente
+    li t0, 0xFFFFFF
+delay_loop:
+    beq t0,zero, delay_end_loop
+    addi t0, t0, -1
+    j delay_loop
+
+    # -- Cuando el contador llega a cero
+    # -- se termina
+delay_end_loop:
+    ret
+```
 
 (TODO)  
 
