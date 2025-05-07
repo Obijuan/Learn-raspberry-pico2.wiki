@@ -4644,7 +4644,7 @@ Y este es el resultado:
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-07-img03-serial-tio.png)  
 
-## 11-rx-led
+## 11-rxchar
 
 Ejemplo de recepción de caracteres por la UART. Con cada carácter recibido se cambia el estado del LED  
 En el primer intento no he conseguido hacer que funcione. Me falta algún bit de configuración... así que voy a seguir la misma técnica de las otras veces. Primero hacer el programa en C. Luego desensamblarlo y analizarlo
