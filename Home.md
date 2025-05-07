@@ -4502,8 +4502,8 @@ El **programa principal** ha quedado así:
 
 ```asm
 # ----------------------------------------------
- # -- Envío de un carácter por la UART
- # ----------------------------------------------
+# -- Envío de un carácter por la UART
+# ----------------------------------------------
 .include "boot.h"
 .include "gpio.h"
 .include "regs.h"
