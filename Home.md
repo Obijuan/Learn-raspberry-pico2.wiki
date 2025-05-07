@@ -4563,7 +4563,7 @@ delay_end_loop:
 
 En el terminal vemos cómo aparecen los caracteres `A`, a una cadencia de 1 por segundo aproximadamente
 
-
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-07-img01-serial-tio.png)  
 
 (TODO)  
 
