@@ -4804,7 +4804,7 @@ Ejecutamos el terminal con estos parámetros: `tio /dev/ttyUSB1 --map ICRNL,INLC
 
 Este es el resultado:
 
-![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-07-img06-tio-rxchar.png)  
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-07-img07-tio-eco.png)  
 
 (TODO)  
 
