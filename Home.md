@@ -4646,7 +4646,10 @@ Y este es el resultado:
 
 ## 11-rx-led
 
-Ejemplo de recepción de caracteres por la UART. Con cada carácter recibido se cambia el estado del LED
+Ejemplo de recepción de caracteres por la UART. Con cada carácter recibido se cambia el estado del LED  
+En el primer intento no he conseguido hacer que funcione. Me falta algún bit de configuración... así que voy a seguir la misma técnica de las otras veces. Primero hacer el programa en C. Luego desensamblarlo y analizarlo
+
+
 
 
 
