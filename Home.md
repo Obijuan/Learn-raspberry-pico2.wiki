@@ -4561,6 +4561,10 @@ delay_end_loop:
     ret
 ```
 
+En el terminal vemos cómo aparecen los caracteres `A`, a una cadencia de 1 por segundo aproximadamente
+
+
+
 (TODO)  
 
 🚧 (DEBUG) 🚧
