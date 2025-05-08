@@ -5100,6 +5100,7 @@ Hay un elemento que llaman el AON-Timmer (Always-on Timmer). Tengo que aprender 
 
 * **Low power oscillator** (LPOSC): Apartado 8.1.1.1. Página 511 del datashet
 
+Tanto el AON-Timmer como el LPOSC están en lo que se llama el dominio **Always-on power domain**. Están siempre funcionando. Por eso es la parte con la que voy a comenzar
 
 
 (TODO)  
