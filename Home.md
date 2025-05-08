@@ -5104,6 +5104,8 @@ Tanto el AON-Timmer como el LPOSC están en lo que se llama el dominio **Always-
 
 * **Always-On Timer**: Apartado 12.10. Página 1194
 
+Por defecto el AON Timer está governado por el LPOSC que tiene una frecuencia de 32Khz, que son 31.25 µs. Si esta señal la pasamos por un divisor entre 32, obtenemos aproximadamente 1ms. Esta se supone que es el periodo del temporizador: Se incrementa cada 1ms
+
 (TODO)  
 
 🚧 (DEBUG) 🚧
