@@ -5200,6 +5200,14 @@ Este es el resultado de la ejecución:
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-08-img04-tio-ex16.png)  
 
+## 17-print_hex
+
+La depuración usando la consola hexadecimal es un gran avance, y nos ayuda mucho... sin embargo si imprimimos mucha información es difícil decodificarla. No podemos, por ejemplo, hacer que cada número se muestre en una línea separada
+
+Antes de continuar avanzando vamos a construir más rutinas de impresión, para poder mostrar números en una consola normal. Comenzamos primero con la función print_hex4, que imprime un nibble (4-bits) en hexadecimal. Un nibble se representa mediante un único carácter hexadecimal: 0-9 y de A-F. Es la primera función que vamos a construir
+
+
+
 (TODO)  
 
 
