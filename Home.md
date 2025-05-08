@@ -5092,6 +5092,12 @@ Y este es el resultado:
 
 Ahora ya sí que sí tenemos mucho poder...
 
+## Más sobre relojes
+
+Ahora que tengo el poder de inspeccionar los registros, voy a aprender más sobre los relojes de la pico2.  Según leo en el datasheet, parece que cuando arranca el core se selecciona el reloj **clk_ref**
+
+
+
 (TODO)  
 
 🚧 (DEBUG) 🚧
