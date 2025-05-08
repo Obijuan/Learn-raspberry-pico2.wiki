@@ -5102,6 +5102,7 @@ Hay un elemento que llaman el AON-Timmer (Always-on Timmer). Tengo que aprender 
 
 Tanto el AON-Timmer como el LPOSC están en lo que se llama el dominio **Always-on power domain**. Están siempre funcionando. Por eso es la parte con la que voy a comenzar
 
+* **Always-On Timer**: Apartado 12.10. Página 1194
 
 (TODO)  
 
