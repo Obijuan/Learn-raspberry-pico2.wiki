@@ -4998,7 +4998,99 @@ Esto es tremendamente útil porque ya podemos examinar el contenido de los regis
 
 Dado que el riscv de la pico2 es de 32-bits, todos los registros de los periféricos son de 32-bits. Por eso es muy util crear la funcion `print_raw32` para imprimir una **palabra** de 32-bits
 
+```asm
+# ---------------------------------------------------------
+# -- print_raw32:
+# --   Imprmir una palabra (32-bits) en la consola
+# --  Se envia en BIG ENDIAN
+# ---------------------------------------------------------
+print_raw32:
+    addi sp,sp,-16
+    sw ra, 12(sp)
+    sw s0, 8(sp)
 
+    mv s0, a0
+
+    #-- Las palabras están compuestas por 2 medias palabras
+    #-- half1 half0
+
+    #-- Imprimir half1
+    mv a0, s0
+    srl a0, s0, 16
+    jal print_raw16
+
+    #-- Imprimir half0
+    mv a0, s0
+    jal print_raw16
+
+    lw s0, 8(sp)
+    lw ra, 12(sp)
+    addi sp,sp,16
+    ret
+```
+
+Este es el programa principal:
+
+```asm
+
+.include "boot.h"
+.include "regs.h"
+
+.section .text
+
+# -- Punto de entrada
+.global _start
+_start:
+
+    #-- Inicializar la pila
+    la sp, _stack_top
+
+    #-- Inicializar el sistema
+    jal	runtime_init
+
+    #-- Configurar el LED
+    jal led_init
+
+    #-- Configurar el boton
+    jal button_init15
+
+    #-- Inicializar la UART
+    #-- Velocidad: 115200 (con runtime actual)
+    jal uart_init 
+
+    #-- Encender el LED
+    jal led_on
+
+
+loop:
+    #-- Imprimir varios numeros de 32bits
+
+    li a0, 0xcafebaca
+    jal print_raw32
+
+    li a0, 0xbebecafe
+    jal print_raw32
+
+    li a0, 0x1234567
+    jal print_raw32
+
+    li a0, 0
+    jal print_raw32
+
+    #-- Esperar a que se apriete el pulsador
+    jal button_press15
+
+    #-- Cambiar estado del led
+    jal led_toggle
+
+    j loop
+```
+
+Y este es el resultado:
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-08-img03-tio-ex15.png)  
+
+Ahora ya sí que sí tenemos mucho poder...
 
 (TODO)  
 
