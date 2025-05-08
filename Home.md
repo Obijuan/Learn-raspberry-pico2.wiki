@@ -4936,11 +4936,6 @@ print_raw16:
 El programa principal simplemente imprime 4 valores fijos de 16-bits. Si se aprieta el pulsador se vuelven a imprimir. Además se cambia el estado del led con cada pulsación
 
 ```asm
-# ----------------------------------------------
- # -- Contador de 8-bits
- # -- Se imprime en la consola hexadecimal del tio
- # -- un contador que arranca en 00
- # ----------------------------------------------
 .include "boot.h"
 .include "regs.h"
 
