@@ -5119,6 +5119,8 @@ He hecho otro intento, leyendo el registro antes de ninguna otra configuración.
 Voy a echar un vistazo a la parte de reset... no sea que este temporizador esté en modo RESET.. No encuentro nada... parece que el AON-Timer (a partir de ahora solo timer) no puede ser reseteado por software...
 
 (TODO)  
+0x40100000
+0x40108000
 
 🚧 (DEBUG) 🚧
 
