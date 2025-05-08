@@ -5098,7 +5098,7 @@ Ahora que tengo el poder de inspeccionar los registros, voy a aprender más sobr
 
 Hay un elemento que llaman el AON-Timmer (Always-on Timmer). Tengo que aprender más sobre él, porque me puede servir para comprobar los relojes. También es muy interesante el Low Power oscillater, que está dentro del chip. Creo que es el que usaré para hacer pruebas
 
-
+* **Low power oscillator** (LPOSC): Apartado 8.1.1.1. Página 511 del datashet
 
 
 
