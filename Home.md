@@ -5116,7 +5116,7 @@ He hecho el primer experimento en el que estoy leyendo los 32-bits de menor peso
 
 He hecho otro intento, leyendo el registro antes de ninguna otra configuración... pero nada... se lee 0...
 
-Voy a echar un vistazo a la parte de reset... no sea que este temporizador esté en modo RESET
+Voy a echar un vistazo a la parte de reset... no sea que este temporizador esté en modo RESET.. No encuentro nada... parece que el AON-Timer (a partir de ahora solo timer) no puede ser reseteado por software...
 
 (TODO)  
 
