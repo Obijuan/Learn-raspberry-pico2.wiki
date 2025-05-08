@@ -5478,6 +5478,227 @@ Este es el resultado (Tras apretar varias veces el pulsador):
 
 Esto se parece mucho a un volcado de memoria... y eso me da la idea de hacerlo... podría ser interesante ver partes de la memoria de la pico 2...
 
+## 19-dump16
+
+NO me he podido resistir a hacer una función de volcado: `dump16`, que muestra los bytes que hay a partir de una dirección de memoria. Como parámetros se le pasa la dirección a volcar y la cantidad de bloques de 16 bytes a mostrar (4 palabras)
+
+Esta es la función **dump16**:
+
+```asm
+# ---------------------------------------------------------------------------
+# dump16: Volcado de memoria en bloques de 16 bytes (4 palabras)
+# ---------------------------------------------------------------------------
+# ENTRADAS:
+#  -a0: Direccion donde empezar a volcar (digito de menor peso debe ser 0)
+#  -a1: Numero de bloques de 16 bytes a volcar (a1 >= 1)  
+#
+# DEVUELVE:
+#  -a0: La direccion siguiente al ultimo bloque mostrado
+#    (esto permite encadenar llamadas a dump16)
+# ---------------------------------------------------------------------------
+dump16:
+    addi sp,sp, -16
+    sw ra, 12(sp)
+    sw s0, 8(sp)
+    sw s1, 4(sp)
+
+    #-- Poner a 0 los 4 bits de menor peso de la dirección
+    #-- para que sea múltiplo de 16
+    li t0, 0xFFFFFFF0
+
+    #-- Meter en s0 la direccion inicial
+    and s0, a0, t0
+
+    #-- Meter en s1 el numero de bloques a volcar
+    mv s1, a1
+
+_dump16_loop:
+    #-- Imprimir el byte de la direccion actual
+    lb a0, 0(s0)
+    jal print_hex8
+
+    li a0, ' '
+    jal putchar
+
+    #-- Incrementar direccion
+    addi s0, s0, 1
+
+    #-- Comprobar si se han impreso 16 bytes
+    #-- correspondientes a una línea
+    #-- Ailar los 4 bits de menor peso
+    andi t1, s0, 0xF
+
+    #-- Cuando sean cero, hemos terminado la linea
+    #-- De lo contrario seguimos imprimiendo bytes
+    bne t1, zero, _dump16_loop
+
+    #-- Hemos llegado a 16 bytes (linea completa)
+    #-- Imprimir un salto de linea
+    li a0, '\n'
+    jal putchar 
+
+    li a0, '\r'
+    jal putchar
+
+    #-- Se ha completado un bloque. Queda uno menos
+    addi s1, s1, -1
+
+    #-- Si quedan todavia bloques por volcar, repetir
+    bne s1, zero, _dump16_loop
+
+    #-- No quedan bloques... hemos terminado
+    #-- Devolver la siguiente direccion
+    mv a0, s0
+
+    lw s1, 4(sp)
+    lw s0, 8(sp)
+    lw ra, 12(sp)
+    addi sp,sp, 16
+    ret
+```
+
+Este es el programa principal. Realiza un volcado de 4 bloques. Cada vez que se recibe un carácter se vuelcan los siguientes 4 bloques
+
+```asm
+.include "boot.h"
+.include "regs.h"
+
+.section .text
+
+# -- Punto de entrada
+.global _start
+_start:
+
+    #-- Inicializar la pila
+    la sp, _stack_top
+
+    #-- Inicializar el sistema
+    jal	runtime_init
+
+    #-- Configurar el LED
+    jal led_init
+
+    #-- Inicializar la UART
+    #-- Velocidad: 115200 (con runtime actual)
+    jal uart_init 
+
+    #-- Encender el LED
+    jal led_on
+
+    #-- Direccion de volcado
+    li s0, 0x10000000
+
+loop:
+
+    #-- Realizar volcado
+    mv a0, s0  #-- Dirección
+    li a1, 4   #-- Número de bloques
+    jal dump16
+
+    #-- s0: Siguiente direccion
+    mv s0, a0
+
+    #-- Esperar a que se reciba un caracter
+    jal getchar
+
+    #-- Cambiar estado del led
+    jal led_toggle
+
+    j loop
+```
+
+El volcado se hace de la dirección 0x10000000 que es donde comienza la memoria FLASH, y es por tanto ahí donde se guarda nuestro programa binario
+
+Este es el resultado:
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-08-img07-tio-ex19.png)  
+
+Este es el volcado en modo texto:
+
+```
+D3 DE FF FF 42 01 01 11 44 03 00 00 20 00 00 10 
+00 10 00 20 FF 04 00 00 00 00 00 00 79 35 12 AB 
+17 11 00 10 13 01 01 FE EF 00 C0 0D EF 00 C0 45 
+EF 00 00 6C EF 00 00 49 37 04 00 10 13 05 04 00 
+93 05 40 00 EF 00 90 07 13 04 05 00 EF 00 40 77 
+EF 00 C0 49 6F F0 9F FE 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+```
+
+Vamos a hacer un experimento. Vamos a desensamblar el fichero, ver su código máquina y comprobar qué es lo que hay guardado en la flash
+
+```bash
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/19-dump16$ ./dasm.sh
+```
+
+Se genera el fichero main.dasm:
+
+```asm
+main.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+10000000 <image_def>:
+10000000:	ffffded3          	.insn	4, 0xffffded3
+10000004:	0142                	.insn	2, 0x0142
+10000006:	1101                	.insn	2, 0x1101
+10000008:	0344                	.insn	2, 0x0344
+1000000a:	0000                	.insn	2, 0x
+1000000c:	0020                	.insn	2, 0x0020
+1000000e:	1000                	.insn	2, 0x1000
+10000010:	1000                	.insn	2, 0x1000
+10000012:	2000                	.insn	2, 0x2000
+10000014:	04ff 0000 0000 0000 	.insn	10, 0x357900000000000004ff
+1000001c:	3579 
+1000001e:	ab12                	.insn	2, 0xab12
+
+10000020 <_start>:
+10000020:	10001117          	auipc	sp,0x10001
+10000024:	fe010113          	addi	sp,sp,-32 # 20001000 <_stack_top>
+10000028:	0dc000ef          	jal	10000104 <runtime_init>
+1000002c:	45c000ef          	jal	10000488 <led_init>
+10000030:	6c0000ef          	jal	100006f0 <uart_init>
+10000034:	490000ef          	jal	100004c4 <led_on>
+10000038:	10000437          	lui	s0,0x10000
+
+1000003c <loop>:
+1000003c:	00040513          	mv	a0,s0
+10000040:	00400593          	li	a1,4
+10000044:	079000ef          	jal	100008bc <dump16>
+10000048:	00050413          	mv	s0,a0
+1000004c:	774000ef          	jal	100007c0 <getchar>
+10000050:	49c000ef          	jal	100004ec <led_toggle>
+10000054:	fe9ff06f          	j	1000003c <loop>
+	...
+
+10000104 <runtime_init>:
+10000104:	ff010113          	addi	sp,sp,-16
+10000108:	00112623          	sw	ra,12(sp)
+1000010c:	400102b7          	lui	t0,0x40010
+[...]
+```
+
+Nos fijamos que lo primero que hay es **la firma**. Es lo que hemos puesto en el boot.h. Y efectivamente esos bytes los vemos en el volcado, en las dos primeras filas (la firma ocupa 8 palabras). Esto nos da la certeza de que el volcado está bien
+
+Para hacer mejor la comparación pasamos el fichero **main.elf** a **main.bin** y lo hexaminamos con la herramienta **hd**:
+
+```bash
+PICO_TOOLCHAIN_PATH=/home/obijuan/Develop/pico/corev-openhw-gcc-ubuntu2204-20240530/bin
+$PICO_TOOLCHAIN_PATH/riscv32-corev-elf-objcopy -O binary main.elf main.bin
+hd main.bin
+00000000  d3 de ff ff 42 01 01 11  44 03 00 00 20 00 00 10  |....B...D... ...|
+00000010  00 10 00 20 ff 04 00 00  00 00 00 00 79 35 12 ab  |... ........y5..|
+00000020  17 11 00 10 13 01 01 fe  ef 00 c0 0d ef 00 c0 45  |...............E|
+00000030  ef 00 00 6c ef 00 00 49  37 04 00 10 13 05 04 00  |...l...I7.......|
+00000040  93 05 40 00 ef 00 90 07  13 04 05 00 ef 00 40 77  |..@...........@w|
+00000050  ef 00 c0 49 6f f0 9f fe  00 00 00 00 00 00 00 00  |...Io...........|
+00000060  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
+*
+00000100  00 00 00 00 13 01 01 ff  23 26 11 00 b7 02 01 40  |........#&.....@|
+```
+
 (TODO)  
 
 
