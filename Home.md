@@ -5122,3 +5122,6 @@ Voy a echar un vistazo a la parte de reset... no sea que este temporizador esté
 
 🚧 (DEBUG) 🚧
 
+# Enlaces
+* Understanding the Raspberry-pi-pico memory layout: https://petewarden.com/2024/01/16/understanding-the-raspberry-pi-picos-memory-layout/
+* 
