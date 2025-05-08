@@ -5476,6 +5476,8 @@ Este es el resultado (Tras apretar varias veces el pulsador):
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-08-img06-tio-ex18.png)  
 
+Esto se parece mucho a un volcado de memoria... y eso me da la idea de hacerlo... podría ser interesante ver partes de la memoria de la pico 2...
+
 (TODO)  
 
 
