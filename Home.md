@@ -5110,7 +5110,7 @@ Vamos a comenzar con el primer experimento: Lectura del temporizador. Tiene un v
 
 La dirección base es:  0x40100000 (POWMAN_BASE)
 
-## 16-timer-read
+## 16-LPOSC-readfreq
 
 He hecho el primer experimento en el que estoy leyendo los 32-bits de menor peso del temporizador... pero se lee todo 0s. Puede ser porque esté haciendo algo mal, o bien porque el temporizador esté deshabilitado o algo así....
 
@@ -5124,11 +5124,84 @@ Voy a empezar por el principio. El oscilador que quiero es el LPOSC, cuya frecue
 
 Ok. Lo puedo leer perfectamente: Obtengo 0x20, que es el valor esperado
 
+En realidad la frecuencia del oscilador es de 32.768Khz. La parte entera está en el registro LPOSC_FREQ_KHZ_INT. La fraccional está en el registro LPOSC_FREQ_KHZ_FRAC. El valor leido es: 0xc49c, que es efectivamente lo que tiene que ser
 
+Como recordatorio, vamos a recordar que efectivamente 0xc49c es 0.768.  El numero en binario es este:
+
+```python
+#-- consola ipython
+In [21]: bin(0xc49c)
+Out[21]: '0b1100010010011100'
+```
+Que como se corresponde con la parte fraccional en realidad es `0.1100010010011100`
+
+Desde python lo convertimos a decimal aplicando las exponenciales negativas de 2, sólo en los términos con 1
+
+```python
+In [2]: 2**-1 + 2**-2 + 2**-6 + 2**-9 + 2**-12 + 2**-13 + 2**-14
+Out[2]: 0.76800537109375
+```
+
+Si nos quedamos con los 3 primeros decimales vemos que efectivamente es el número `0.768`
+
+Este es el programa que lee ambos registros y los imprime en la consola hexadecimal:
+
+```asm
+
+.include "boot.h"
+.include "regs.h"
+
+.section .text
+
+# -- Punto de entrada
+.global _start
+_start:
+
+    #-- Inicializar la pila
+    la sp, _stack_top
+
+    #-- Inicializar el sistema
+    jal	runtime_init
+
+    #-- Configurar el LED
+    jal led_init
+
+    #-- Configurar el boton
+    jal button_init15
+
+    #-- Inicializar la UART
+    #-- Velocidad: 115200 (con runtime actual)
+    jal uart_init 
+
+    #-- Encender el LED
+    jal led_on
+
+
+loop:
+   
+    li t0, LPOSC_FREQ_KHZ_INT
+    lw a0, 0(t0)
+    jal print_raw32
+
+    li t0, LPOSC_FREQ_KHZ_FRAC
+    lw a0, 0(t0)
+    jal print_raw32
+
+    #-- Esperar a que se apriete el pulsador
+    jal button_press15
+
+    #-- Cambiar estado del led
+    jal led_toggle
+
+    j loop
+```
+
+Este es el resultado de la ejecución: 
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-08-img04-tio-ex16.png)  
 
 (TODO)  
-0x40100000
-0x40108000
+
 
 🚧 (DEBUG) 🚧
 
