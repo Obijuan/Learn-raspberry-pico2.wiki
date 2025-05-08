@@ -5096,7 +5096,9 @@ Ahora ya sí que sí tenemos mucho poder...
 
 Ahora que tengo el poder de inspeccionar los registros, voy a aprender más sobre los relojes de la pico2.  Según leo en el datasheet, parece que cuando arranca el core se selecciona el reloj **clk_ref**
 
-Hay un elemento que llaman el AON-Timmer (Always-on Timmer). Tengo que aprender más sobre él, porque me puede servir para comprobar los relojes
+Hay un elemento que llaman el AON-Timmer (Always-on Timmer). Tengo que aprender más sobre él, porque me puede servir para comprobar los relojes. También es muy interesante el Low Power oscillater, que está dentro del chip. Creo que es el que usaré para hacer pruebas
+
+
 
 
 
