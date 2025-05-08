@@ -5112,7 +5112,9 @@ La dirección base es:  0x40100000 (POWMAN_BASE)
 
 ## 16-timer-read
 
+He hecho el primer experimento en el que estoy leyendo los 32-bits de menor peso del temporizador... pero se lee todo 0s. Puede ser porque esté haciendo algo mal, o bien porque el temporizador esté deshabilitado o algo así....
 
+He hecho otro intento, leyendo el registro antes de ninguna otra configuración... pero nada... se lee 0...
 
 (TODO)  
 
