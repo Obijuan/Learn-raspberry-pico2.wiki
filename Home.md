@@ -5116,6 +5116,8 @@ He hecho el primer experimento en el que estoy leyendo los 32-bits de menor peso
 
 He hecho otro intento, leyendo el registro antes de ninguna otra configuración... pero nada... se lee 0...
 
+Voy a echar un vistazo a la parte de reset... no sea que este temporizador esté en modo RESET
+
 (TODO)  
 
 🚧 (DEBUG) 🚧
