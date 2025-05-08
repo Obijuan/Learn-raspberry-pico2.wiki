@@ -5200,12 +5200,170 @@ Este es el resultado de la ejecución:
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-08-img04-tio-ex16.png)  
 
-## 17-print_hex
+## 17-print_hex4
 
 La depuración usando la consola hexadecimal es un gran avance, y nos ayuda mucho... sin embargo si imprimimos mucha información es difícil decodificarla. No podemos, por ejemplo, hacer que cada número se muestre en una línea separada
 
 Antes de continuar avanzando vamos a construir más rutinas de impresión, para poder mostrar números en una consola normal. Comenzamos primero con la función print_hex4, que imprime un nibble (4-bits) en hexadecimal. Un nibble se representa mediante un único carácter hexadecimal: 0-9 y de A-F. Es la primera función que vamos a construir
 
+Esta es la funcion:
+
+```asm
+# ------------------------------------------------
+# -- Print_hex4
+# -- Imprimir un numero de 4 bits en hexadecimal  
+# ------------------------------------------------
+# -- ENTRADAS:
+# -- a0: Numero a imprimir (nibble)
+# ------------------------------------------------
+print_hex4:
+    addi sp, sp, -16
+    sw ra, 12(sp)
+
+    #-- Eliminamos todos los bits de mayor peso,
+    #-- para aislar el nibble
+    andi a0, a0, 0xF
+
+    #-- Comprobar si el numero está entre 0 - 9
+    li t0, 9
+    bgt a0, t0, _range_a_f
+
+    #-- El numero está en el rango [0,9]
+    #-- Para imprimirlo hay que sumar '0'
+    addi a0, a0, '0'
+
+    #-- Imprimr el digito!
+    j _print
+
+_range_a_f:
+    #-- El caracter esta en el rango a - f
+    #-- Hay que sumarle 'A'
+    addi a0, a0, ('A'-10)
+
+_print:
+    #-- Imprimir el digito
+    jal putchar
+
+    lw ra, 12(sp)
+    addi sp, sp, 16
+    ret
+```
+
+El programa principal imprime los nibbles desde el 0 hasta el 15, en una línea, separados por un espacio. Al llegar al último se realiza un salto de línea. Cada vez que apretemos el pulsador se imprime la línea de nuevo
+
+```asm
+# ------------------------------------------------
+# -- Print_hex4
+# -- Imprimir un numero de 4 bits en hexadecimal  
+# ------------------------------------------------
+# -- ENTRADAS:
+# -- a0: Numero a imprimir (nibble)
+# ------------------------------------------------
+print_hex4:
+    addi sp, sp, -16
+    sw ra, 12(sp)
+
+    #-- Eliminamos todos los bits de mayor peso,
+    #-- para aislar el nibble
+    andi a0, a0, 0xF
+
+    #-- Comprobar si el numero está entre 0 - 9
+    li t0, 9
+    bgt a0, t0, _range_a_f
+
+    #-- El numero está en el rango [0,9]
+    #-- Para imprimirlo hay que sumar '0'
+    addi a0, a0, '0'
+
+    #-- Imprimr el digito!
+    j _print
+
+_range_a_f:
+    #-- El caracter esta en el rango a - f
+    #-- Hay que sumarle 'A'
+    addi a0, a0, ('A'-10)
+
+_print:
+    #-- Imprimir el digito
+    jal putchar
+
+    lw ra, 12(sp)
+    addi sp, sp, 16
+    ret
+```
+
+Esta es la ventaja de utilizar la consola de texto: ahora podemos formatear la información como queramos. Este es el programa principal:
+
+```asm
+
+.include "boot.h"
+.include "regs.h"
+
+.section .text
+
+# -- Punto de entrada
+.global _start
+_start:
+
+    #-- Inicializar la pila
+    la sp, _stack_top
+
+    #-- Inicializar el sistema
+    jal	runtime_init
+
+    #-- Configurar el LED
+    jal led_init
+
+    #-- Configurar el boton
+    jal button_init15
+
+    #-- Inicializar la UART
+    #-- Velocidad: 115200 (con runtime actual)
+    jal uart_init 
+
+    #-- Encender el LED
+    jal led_on
+
+
+    #-- Inicializar contador
+    li s0, 0
+loop:
+
+    mv a0, s0
+    jal print_hex4
+
+    li a0, ' '
+    jal putchar
+
+    #-- Incrementar contador
+    addi s0, s0, 1
+
+    li t0, 16
+    blt s0, t0, loop
+
+    #-- Hemos llegado a F
+    #-- Imprimir un salto de linea
+    li a0, '\n'
+    jal putchar 
+
+    li a0, '\r'
+    jal putchar
+
+    #-- Cambiar estado del led
+    jal led_toggle
+
+    #-- Reiniciar contador
+    li s0, 0
+
+    #-- Esperar a que se apriete el pulsador
+    jal button_press15
+
+    j loop
+```
+
+Y este es el resultado:
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-08-img05-tio-ex17.png)  
 
 
 (TODO)  
