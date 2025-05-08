@@ -5700,7 +5700,9 @@ hd main.bin
 ```
 
 (TODO)  
-
+* Ejemplo de manejo de variables, para acceder a memoria
+* Rutina print!!
+* Rutina de debug mejorada... ¿incluimos los offset y la direccion?, ¿Y el ascii?
 
 🚧 (DEBUG) 🚧
 
