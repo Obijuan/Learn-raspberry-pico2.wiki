@@ -4895,6 +4895,110 @@ Este es el resultado. Si apretamos el pulsador de reset empieza la cuenta de nue
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-08-img01-tio-counter.png)  
 
+## 14-print-raw16
+
+Vamos a hacer la rutina `print_raw16` para imprimir una media palabra (16-bits) en la consola hexadecimal. La impresión se hace en BIG ENDIAN. Es decir, primero se imprime el byte de mayor peso y luego el de menor
+
+Así es como queda la funcion `print_raw16`:
+
+```asm
+# ---------------------------------------------------------
+# -- print_raw16:
+# --   Imprmir una media palabra (16-bits) en la consola
+# --  Se envia en BIG ENDIAN
+# ---------------------------------------------------------
+print_raw16:
+    addi sp,sp,-16
+    sw ra, 12(sp)
+    sw s0, 8(sp)
+
+    mv s0, a0
+
+    #-- La media palabra está computa de 2 bytes: byte1 byte0
+    #-- El byte1 es el de mayor peso
+
+    #----- Print byte1:
+    #-- Desplazar valor 8 bits a la derecha
+    #-- para obtener byte1
+    srli a0, s0, 8
+    jal print_raw8
+
+    #-- Print byte0
+    mv a0, s0
+    jal print_raw8
+
+    lw s0, 8(sp)
+    lw ra, 12(sp)
+    addi sp,sp,16
+    ret
+```
+
+El programa principal simplemente imprime 4 valores fijos de 16-bits. Si se aprieta el pulsador se vuelven a imprimir. Además se cambia el estado del led con cada pulsación
+
+```asm
+# ----------------------------------------------
+ # -- Contador de 8-bits
+ # -- Se imprime en la consola hexadecimal del tio
+ # -- un contador que arranca en 00
+ # ----------------------------------------------
+.include "boot.h"
+.include "regs.h"
+
+.section .text
+
+# -- Punto de entrada
+.global _start
+_start:
+
+    #-- Inicializar la pila
+    la sp, _stack_top
+
+    #-- Inicializar el sistema
+    jal	runtime_init
+
+    #-- Configurar el LED
+    jal led_init
+
+    #-- Configurar el boton
+    jal button_init15
+
+    #-- Inicializar la UART
+    #-- Velocidad: 115200 (con runtime actual)
+    jal uart_init 
+
+    #-- Encender el LED
+    jal led_on
+
+
+loop:
+    #-- Imprimir varios numeros de 16bits
+    li a0, 0x1234
+    jal print_raw16
+
+    li a0, 0xABCD
+    jal print_raw16
+
+    li a0, 0xBACA
+    jal print_raw16
+
+    li a0, 0x0
+    jal print_raw16
+
+    #-- Esperar a que se apriete el pulsador
+    jal button_press15
+
+    #-- Cambiar estado del led
+    jal led_toggle
+
+    j loop
+```
+
+Este es el resultado:
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-08-img02-tio-ex14.png)  
+
+Esto es tremendamente útil porque ya podemos examinar el contenido de los registros!!! Nos será de mucha ayuda para aprender el funcionamiento de los periféricos, y depurar más fácilmente
+
 (TODO)  
 
 🚧 (DEBUG) 🚧
