@@ -5365,6 +5365,116 @@ Y este es el resultado:
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-08-img05-tio-ex17.png)  
 
+## 18-print_hex8
+
+Lo siguiente es imprimir un byte. Lo hacemos con la funcion `print_hex8`. Esta es la implementación:
+
+```asm
+# ------------------------------------------------
+# -- Print_hex8
+# -- Imprimir un numero de 8 bits en hexadecimal  
+# ------------------------------------------------
+# -- ENTRADAS:
+# -- a0: Numero a imprimir (byte)
+# ------------------------------------------------
+print_hex8:
+    addi sp, sp, -16
+    sw ra, 12(sp)
+    sw s0, 8(sp)
+
+    #-- Guardar el numero original
+    mv s0, a0
+
+    #------ Imprimir el nibble1
+    # -- Imprimir a0 >> 4
+    srli a0,a0,4
+    jal print_hex4
+    
+    #-- Imprimir el nibble0
+    mv a0, s0
+    jal print_hex4
+
+    lw s0, 8(sp)
+    lw ra, 12(sp)
+    addi sp, sp, 16
+    ret
+```
+
+Este es el programa principal, que imprime una línea de 16 bytes, separados por un espacio. Al apretar el botón se imprime la siguiente línea. Lo que se imprime es el valor de un contador que comienza en 0 y se incrementa de 1 en 1
+
+```asm 
+.include "boot.h"
+.include "regs.h"
+
+.section .text
+
+# -- Punto de entrada
+.global _start
+_start:
+
+    #-- Inicializar la pila
+    la sp, _stack_top
+
+    #-- Inicializar el sistema
+    jal	runtime_init
+
+    #-- Configurar el LED
+    jal led_init
+
+    #-- Configurar el boton
+    jal button_init15
+
+    #-- Inicializar la UART
+    #-- Velocidad: 115200 (con runtime actual)
+    jal uart_init 
+
+    #-- Encender el LED
+    jal led_on
+
+    #-- Inicializar contador
+    li s0, 0
+
+loop:
+
+    #-- Imprimir el byte
+    mv a0, s0
+    jal print_hex8
+
+    li a0, ' '
+    jal putchar
+
+    #-- Incrementar contador
+    addi s0, s0, 1
+
+    #-- Comprobar si se han impreso 16 bytes
+    #-- correspondientes a una línea
+    #-- Ailar los 4 bits de menor peso
+    andi t1, s0, 0xF
+
+    #-- Cuando sean cero, hemos terminado la linea
+    #-- De lo contrario seguimos imprimiendo bytes
+    bne t1, zero, loop
+
+    #-- Hemos llegado a 16 bytes (linea completa)
+    #-- Imprimir un salto de linea
+    li a0, '\n'
+    jal putchar 
+
+    li a0, '\r'
+    jal putchar
+
+    #-- Esperar a que se apriete el pulsador
+    jal button_press15
+
+    #-- Cambiar estado del led
+    jal led_toggle
+
+    j loop
+```
+
+Este es el resultado (Tras apretar varias veces el pulsador):
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-08-img06-tio-ex18.png)  
 
 (TODO)  
 
