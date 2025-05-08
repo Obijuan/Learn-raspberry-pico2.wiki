@@ -5122,6 +5122,8 @@ Voy a leer el capítulo entero del Timer. He visto que hay un registro llamado T
 
 Voy a empezar por el principio. El oscilador que quiero es el LPOSC, cuya frecuencia es de 32Khz. Esta frecuencia se puede configurar. Por defecto vale 32. Se lee de este registro: LPOSC_FREQ_KHZ_INT. Voy a hacer un programa para leerlo, a ver qué tiene...
 
+Ok. Lo puedo leer perfectamente: Obtengo 0x20, que es el valor esperado
+
 
 
 (TODO)  
