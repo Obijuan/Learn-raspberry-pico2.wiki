@@ -5106,6 +5106,14 @@ Tanto el AON-Timmer como el LPOSC están en lo que se llama el dominio **Always-
 
 Por defecto el AON Timer está governado por el LPOSC que tiene una frecuencia de 32Khz, que son 31.25 µs. Si esta señal la pasamos por un divisor entre 32, obtenemos aproximadamente 1ms. Esta se supone que es el periodo del temporizador: Se incrementa cada 1ms
 
+Vamos a comenzar con el primer experimento: Lectura del temporizador. Tiene un valor de 64-bits, divididos en la parte alta y baja. De momento despreciamos la parte alta. Se accede a través del registro READ_TIME_LOWER (que inicialmente vale 0). Tiene un offset de 0x74
+
+La dirección base es:  0x40100000 (POWMAN_BASE)
+
+## 16-timer-read
+
+
+
 (TODO)  
 
 🚧 (DEBUG) 🚧
