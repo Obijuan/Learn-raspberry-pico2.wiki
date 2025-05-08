@@ -5127,3 +5127,4 @@ Voy a echar un vistazo a la parte de reset... no sea que este temporizador esté
 * Uros Popovic: Bare metal printf - C standard libray without OS: https://popovicu.com/posts/bare-metal-printf/
   * Este tío cosas MUY buenas en su github: https://github.com/popovicu
 * Proyecto Bare metal para la pico2, en c: https://github.com/Chalandi/Blinky_Pico2_dual_core_nosdk/tree/master
+* Bare Metal Raspberry PI Pico 2: https://github.com/dougsummerville/Bare-Metal-Raspberry-Pi-Pico-2
