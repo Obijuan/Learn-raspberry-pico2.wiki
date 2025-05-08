@@ -4999,6 +4999,12 @@ Este es el resultado:
 
 Esto es tremendamente útil porque ya podemos examinar el contenido de los registros!!! Nos será de mucha ayuda para aprender el funcionamiento de los periféricos, y depurar más fácilmente
 
+## 15-print-raw32
+
+Dado que el riscv de la pico2 es de 32-bits, todos los registros de los periféricos son de 32-bits. Por eso es muy util crear la funcion `print_raw32` para imprimir una **palabra** de 32-bits
+
+
+
 (TODO)  
 
 🚧 (DEBUG) 🚧
