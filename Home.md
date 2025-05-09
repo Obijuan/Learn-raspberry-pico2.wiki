@@ -6071,7 +6071,53 @@ Nuestro programa, lo primero que tiene que hacer es **copiar** los valores inici
 
 Voy a tomar como modelo este el script de linkado definido aquí: https://github.com/dougsummerville/Bare-Metal-Raspberry-Pi-Pico-2/tree/dot
 
+Lo reproduzco aquí entero:
 
+```
+MEMORY
+{
+  FLASH (rx)  : ORIGIN = 0x10000000,  LENGTH = 4M 
+  RAM   (rwx) : ORIGIN = 0x20000000,  LENGTH = 520K
+}
+
+/*Map sections to memory*/
+SECTIONS
+{
+	.boot : {
+		KEEP(_flash_init.o(.vector_table))
+		KEEP(_flash_init.o(.start_block))
+		KEEP(_flash_init.o(.init))
+	} > FLASH
+
+	TEXT : {
+		*(.text*)
+		*(.rodata*)
+		__etext = .;
+	} > FLASH
+
+	DATA : {
+		__data_lma = LOADADDR(DATA);
+		__data = .;
+		*(.data)
+		*(.data*)
+		__edata = .;
+	} > RAM AT> FLASH
+
+	BSS  : {
+		__bss = .;
+		*(.bss*)
+	} > RAM
+	__ebss = .;
+	__end = .;
+
+    __stack_top = ORIGIN(RAM) + LENGTH(RAM);
+    
+}
+```
+
+Le he preguntado a chatgpt que me explique la parte del segmento lógico DATA. Esta sección está situada EN LA FLASH (Comando `AT> FLASH`), PERO en tiempo de ejecución los valores se copian a la RAM. Por tanto las direcciones hacen referencia a la RAM
+
+Lo voy a probar con un ejemplo sencillo...
 
 (TODO)  
 * Ejemplo de manejo de variables, para acceder a memoria
