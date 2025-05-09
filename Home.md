@@ -6269,8 +6269,114 @@ OUTPUT_ARCH(riscv)
 
 Y ya por fin vamos a construir la rutina de print, para imprimir **cadenas**. Esto nos permite incluir mensajes de depuración mucho más elaborados, así como mejorar la calidad de los programas
 
+Esta es la rutina de print:
+
+```asm
+# ---------------------------------------------
+# -- Print: Imprimir una cadena en la consola 
+# ---------------------------------------------
+# -- ENTRADAS:
+# --   a0: Direccion de la cadena a imprimir
+# ---------------------------------------------
+print:
+    addi sp,sp, -16
+    sw ra, 12(sp)
+    sw s0, 8(sp)
+
+    #-- PUntero a la cadena
+    mv s0, a0
+
+_print_loop:
+    #-- Leer caracter actual
+    lb a0, 0(s0)
+
+    #-- Si es 0, hemos terminado
+    beq a0, zero, _print_end
+
+    #-- Imprimir el caracter
+    jal putchar
+
+    #-- Apuntar al siguiente byte
+    addi s0, s0, 1
+
+    #-- Repetir
+    j _print_loop
+
+
+_print_end:
+    lw s0, 8(sp)
+    lw ra, 12(sp)
+    addi sp,sp, 16
+    ret
+```
+
+Este es el programa principal, que simplemente escribe "Hola Mundo!" en el terminal
+
+```asm
+
+.include "boot.h"
+.include "regs.h"
+
+.section .data
+msg:   .string "Hola Mundo!!!!\n"
+
+.section .text
+
+# -- Punto de entrada
+.global _start
+_start:
+
+    #-- Inicializar la pila
+    la sp, _stack_top
+
+    #-- Inicializar el sistema
+    jal	runtime_init
+
+    #-- Inicializar las variables
+    jal runtime_init_vars
+
+    #-- Configurar el LED
+    jal led_init
+
+    #-- Inicializar la UART
+    #-- Velocidad: 115200 (con runtime actual)
+    jal uart_init 
+
+    #-- Encender el LED
+    jal led_on
+
+main: 
+    #-- Imprimir cadena!
+    la a0, msg
+    jal print
+
+    #-- Esperar a que se reciba un caracter
+    jal getchar
+
+    #-- Cambiar estado del led
+    jal led_toggle
+
+    j main
+```
+
+Este es el resultado:
+
+```bash
+obijuan@JANEL:~$ tio /dev/ttyUSB1 --map ICRNL,INLCRNL
+[11:41:17.426] tio v3.9
+[11:41:17.426] Press ctrl-t q to quit
+[11:41:17.426] Connected to /dev/ttyUSB1
+Hola Mundo!!!!
+Hola Mundo!!!!
+Hola Mundo!!!!
+Hola Mundo!!!!
+Hola Mundo!!!!
+Hola Mundo!!!!
+```
+
+El terminal tio hay que arrancarlo con este comando: `tio /dev/ttyUSB1 --map ICRNL,INLCRNL` para que el caracter `\n` produzca un salto de linea y un retorno de carro, y se comporte como los terminales típicos
+
 (TODO)  
-* Rutina print!!
 * Rutina de debug mejorada... ¿incluimos los offset y la direccion?, ¿Y el ascii?
 
 🚧 (DEBUG) 🚧
