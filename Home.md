@@ -6063,6 +6063,16 @@ CAFEBACA
 CAFEBACA
 ```
 
+## 24-vars-data
+
+Entonces... ¿Cómo puedo meter variables de lectura/escritura con un valor inicial?. Estas variables se definen dentro del segmento .data. Pero hay que indicarle al linker que aunque estas variables residen en la RAM, sus valores iniciales están en la Flash. El linker se encarga de generar las etiquetas con las direcciones de comienzo de los datos en la flash, y las direcciones destino en la RAM
+
+Nuestro programa, lo primero que tiene que hacer es **copiar** los valores iniciales desde la FLASH a la ram...
+
+Voy a tomar como modelo este el script de linkado definido aquí: https://github.com/dougsummerville/Bare-Metal-Raspberry-Pi-Pico-2/tree/dot
+
+
+
 (TODO)  
 * Ejemplo de manejo de variables, para acceder a memoria
 * Rutina print!!
