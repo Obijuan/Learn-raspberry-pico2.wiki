@@ -5699,6 +5699,129 @@ hd main.bin
 00000100  00 00 00 00 13 01 01 ff  23 26 11 00 b7 02 01 40  |........#&.....@|
 ```
 
+# 2025-05-9
+
+## 20-print_hex16
+
+Rutina para imprimir medias palabras en la consola: `print_hex16`
+
+```asm
+# ------------------------------------------------
+# -- Print_hex16
+# -- Imprimir un numero de 16 bits en hexadecimal  
+# ------------------------------------------------
+# -- ENTRADAS:
+# -- a0: Numero a imprimir (media palabra)
+# ------------------------------------------------
+print_hex16:
+    addi sp, sp, -16
+    sw ra, 12(sp)
+    sw s0, 8(sp)
+
+    #-- Guardar el numero original
+    mv s0, a0
+
+    #---- Una palabra está formada por dos bytes: byte 1 | byte 0
+    #------ Imprimir el byte1
+    # -- Imprimir a0 >> 8
+    srli a0,a0,8
+    jal print_hex8
+    
+    #-- Imprimir el byte1
+    mv a0, s0
+    jal print_hex8
+
+    lw s0, 8(sp)
+    lw ra, 12(sp)
+    addi sp, sp, 16
+    ret
+```
+
+El programa principal imprime en la consola los valores 0xCAFE, 0xBACA, 0x1234
+
+```asm
+
+.include "boot.h"
+.include "regs.h"
+
+.section .text
+
+# -- Punto de entrada
+.global _start
+_start:
+
+    #-- Inicializar la pila
+    la sp, _stack_top
+
+    #-- Inicializar el sistema
+    jal	runtime_init
+
+    #-- Configurar el LED
+    jal led_init
+
+    #-- Inicializar la UART
+    #-- Velocidad: 115200 (con runtime actual)
+    jal uart_init 
+
+    #-- Encender el LED
+    jal led_on
+
+    #-- Direccion de volcado
+    li s0, 0x10000000
+
+loop:
+
+    #--- Imprimir medias palabras
+    li a0, 0xCAFE
+    jal print_hex16
+
+    li a0, ','
+    jal putchar
+
+    li a0, ' '
+    jal putchar
+
+    li a0, 0xBACA
+    jal print_hex16
+
+    li a0, ','
+    jal putchar
+
+    li a0, ' '
+    jal putchar
+
+    li a0, 0x1234
+    jal print_hex16
+   
+    #--- Salto de linea
+    li a0, '\n'
+    jal putchar
+
+    li a0, '\r'
+    jal putchar
+
+    #-- Esperar a que se reciba un caracter
+    jal getchar
+
+    #-- Cambiar estado del led
+    jal led_toggle
+
+    j loop
+```
+
+Este es el resultado:
+
+```
+obijuan@JANEL:~$ tio /dev/ttyUSB1
+[07:40:37.522] tio v3.9
+[07:40:37.522] Press ctrl-t q to quit
+[07:40:37.523] Connected to /dev/ttyUSB1
+CAFE, BACA, 1234
+CAFE, BACA, 1234
+CAFE, BACA, 1234
+CAFE, BACA, 1234
+```
+
 (TODO)  
 * Ejemplo de manejo de variables, para acceder a memoria
 * Rutina print!!
