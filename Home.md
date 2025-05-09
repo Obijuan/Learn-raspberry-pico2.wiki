@@ -5822,6 +5822,26 @@ CAFE, BACA, 1234
 CAFE, BACA, 1234
 ```
 
+## 21-print_hex32
+
+Ya tengo la rutina para imprimir palabras en la consola. Esta es la que utilizaremos para ver el contenido de los registros de los perifericos de la pico2. Las depuraciones y pruebas serán ahora mucho más fáciles
+
+No pongo el código porque es similar a los anteriores. De hecho, todas las funciones print_hexn tienen la misma estructura y se pueden generalizar en una nueva rutina a la que se le pase como parámetro el tamaño del elemento a imprimir (4,8,16,32). De momento no lo hago porque no hace falta optimizar: tenemos espacio de sobra. Prefiero avanzar en otros frentes. Pero se deja para el futuro
+
+El resultado de la ejecución de este ejemplo es:
+
+```asm
+obijuan@JANEL:~$ tio /dev/ttyUSB1
+[07:42:00.625] tio v3.9
+[07:42:00.625] Press ctrl-t q to quit
+[07:42:00.625] Connected to /dev/ttyUSB1
+CAFEBACA, BEBECAFE, 12345678
+CAFEBACA, BEBECAFE, 12345678
+CAFEBACA, BEBECAFE, 12345678
+CAFEBACA, BEBECAFE, 12345678
+CAFEBACA, BEBECAFE, 12345678
+```
+
 (TODO)  
 * Ejemplo de manejo de variables, para acceder a memoria
 * Rutina print!!
