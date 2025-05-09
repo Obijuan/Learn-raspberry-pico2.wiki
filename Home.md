@@ -5842,6 +5842,155 @@ CAFEBACA, BEBECAFE, 12345678
 CAFEBACA, BEBECAFE, 12345678
 ```
 
+## 22-vars-rodata
+
+Es el momento de acceder a variables. Tiene su complicación, porque hay que tener claro de qué variables se trata...
+
+Si hacemos un programa hola mundo que simplemente defina una palabra como variable, con un valor asignado (0xCAFEBACA) y la imprimimos... hay que tener cuidado. Debemos saber EN QUE SEGMENTO meter esa variable
+
+Vamos a verlo con este ejemplo, donde definimos la variable v1 en la sección **.data**
+
+```asm
+
+.include "boot.h"
+.include "regs.h"
+
+.section .data
+v1:  .word 0xBEBECAFE 
+
+.section .text
+
+# -- Punto de entrada
+.global _start
+_start:
+
+    #-- Inicializar la pila
+    la sp, _stack_top
+
+    #-- Inicializar el sistema
+    jal	runtime_init
+
+    #-- Configurar el LED
+    jal led_init
+
+    #-- Inicializar la UART
+    #-- Velocidad: 115200 (con runtime actual)
+    jal uart_init 
+
+    #-- Encender el LED
+    jal led_on
+
+loop:
+    #--- Imprimir variable v1 (Palabra)
+    la t0, v1
+    lw a0, 0(t0)
+    jal print_hex32
+
+    #--- Salto de linea
+    jal print_nl
+
+    #-- Esperar a que se reciba un caracter
+    jal getchar
+
+    #-- Cambiar estado del led
+    jal led_toggle
+
+    j loop
+```
+
+El comportamiento esperado de este programa es que lea la variable y la imprima en la consola. Como es una variable, situadada en el segmento **.data**, se debe situar en la memoria RAM. PERO lo que nosotros estamos haciendo hasta ahora es grabar el programa en la memoria **FLASH**. Por tanto, en la RAM hay **porquería**. El código hace referencia a una variable en RAM, PERO que tiene un valor aleatorio
+
+Si ensamblamos el programa, nos aparece este mensaje de **ERROR**:
+
+```
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/sandbox$ ./build.sh 
+RP2350-E10: Adding absolute block to UF2 targeting 0x10ffff00
+ERROR: ELF contains memory contents for uninitialized memory at 0x20000000
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/sandbox$
+```
+
+Los ficheros main.elf y main.uf2 se han generado, PERO el error está indicando que el código accede a variables de memoria NO INICIALIZADAS
+
+Si cargamos el programa en la pico2, el **bootloader** se da cuenta del problema y NO graba nada en la flash. El dispositivo pen-drive pico2 no se desmonta. Sigue estando porque no ha podido grabar ni ejecutar nada
+
+Como el fichero main.elf sí que está generado, lo podemos desensamblar para ver lo que está ocurriendo:
+
+```asm
+[...]
+10000038 <loop>:
+10000038:	10000297          	auipc	t0,0x10000
+1000003c:	fc828293          	addi	t0,t0,-56 # 20000000 <SRAM_BASE>
+10000040:	0002a503          	lw	a0,0(t0)
+10000044:	091000ef          	jal	100008d4 <print_hex32>
+10000048:	0bd000ef          	jal	10000904 <print_nl>
+1000004c:	774000ef          	jal	100007c0 <getchar>
+10000050:	49c000ef          	jal	100004ec <led_toggle>
+10000054:	fe5ff06f          	j	10000038 <loop>
+[...]
+```
+
+Vemos que efectivamente estamos leyendo la variable de la dirección 0x20000000, es decir, de la RAM. Pero el bootloader sólo ha guardado cosas en la flash
+
+¿Cómo lo solucionamos?
+
+Vamos paso a paso... Lo primero es determinar el tipo de variable. En este caso queremos usar una VARIABLE DE SOLO LECTURA. Porque no la estamos modificando. Por ello la definimos dentro de la sección  **.rodata**. Así es como queda modificado el programa:
+
+```asm
+[...]
+.section .rodata
+v1:  .word 0xBEBECAFE 
+[...]
+```
+
+Al linker hay que decirle que sitúe la sección .rodata en la flash:
+
+```
+  OUTPUT_ARCH(riscv)
+    ENTRY(_start)
+
+    MEMORY {
+        FLASH (rx)  : ORIGIN = 0x10000000, LENGTH = 2M
+        RAM   (rwx) : ORIGIN = 0x20000000, LENGTH = 256K
+    }
+
+    SECTIONS {
+        .text : {
+            *(.text*)
+        } > FLASH
+
+        .rodata : {
+            *(.rodata*)
+        } >  FLASH
+
+        .data : {
+            *(.data*)
+        } > RAM
+
+        .bss : {
+            *(.bss*)
+        } > RAM
+
+        .stack (NOLOAD) : {
+            . = ALIGN(8);
+            _stack_top = . + 4K; /* 4KB stack */
+        } > RAM
+    }
+```
+
+Este programa ya sí que se ensambla sin errores, y lo podemos cargar en la pico2
+
+El resultado es que vemos el valor 0xBEBECAFE
+
+```bash
+obijuan@JANEL:~$ tio /dev/ttyUSB1
+[08:54:29.526] tio v3.9
+[08:54:29.526] Press ctrl-t q to quit
+[08:54:29.527] Connected to /dev/ttyUSB1
+BEBECAFE
+BEBECAFE
+```
+
+
 (TODO)  
 * Ejemplo de manejo de variables, para acceder a memoria
 * Rutina print!!
