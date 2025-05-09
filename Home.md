@@ -6118,9 +6118,154 @@ SECTIONS
 Le he preguntado a chatgpt que me explique la parte del segmento lógico DATA. Esta sección está situada EN LA FLASH (Comando `AT> FLASH`), PERO en tiempo de ejecución los valores se copian a la RAM. Por tanto las direcciones hacen referencia a la RAM
 
 Lo voy a probar con un ejemplo sencillo...
+ok.. ya lo tengo funcionando... Ya, por fin, estoy entendiendo cómo funciona el linker script, y todo el tema de las secciones... 
+Este es el programa simplemente imprime el valor de una variable inicializada situada en .data
+
+```asm
+
+.include "boot.h"
+.include "regs.h"
+
+.section .data
+v1:  .word 0xCACABACA
+
+.section .text
+
+# -- Punto de entrada
+.global _start
+_start:
+
+    #-- Inicializar la pila
+    la sp, _stack_top
+
+    #-- Inicializar el sistema
+    jal	runtime_init
+
+    #-- Copiar los valores iniciales
+    #-- de las variables
+
+    #-- Configurar el LED
+    jal led_init
+
+    #-- Inicializar la UART
+    #-- Velocidad: 115200 (con runtime actual)
+    jal uart_init 
+
+    #-- Encender el LED
+    jal led_on
+
+    la s0, __data_flash_ini
+    la s1, __data_ram_ini
+    la s2, __data_ram_end
+
+    mv a0, s0
+    jal print_hex32
+    jal print_nl
+
+    mv a0, s1
+    jal print_hex32
+    jal print_nl
+
+    mv a0, s2
+    la a0, __data_ram_end
+    jal print_hex32
+    jal print_nl
+
+    #-- Inicializar las variables
+init_vars:
+    #-- Comprobar si la direccion actual destino ha alcanzado el limite
+    #-- Si es asi hemos terminado
+    beq s1, s2, main
+
+    #-- Leer palabra de la flash
+    lw t3, 0(s0)
+
+    #-- Copiarla en la RAM
+    sw t3, 0(s1)
+
+    #-- Incrementar las direcciones
+    addi s0, s0, 4
+    addi s1, s1, 4
+
+    #-- Repetir
+    j init_vars
+
+
+main: 
+    #--- Imprimir variable v1 (Palabra)
+    la t0, v1
+    lw a0, 0(t0)     #-- Leer variable
+    jal print_hex32  #-- Imprimir
+
+    #--- Salto de linea
+    jal print_nl
+
+    #-- Esperar a que se reciba un caracter
+    jal getchar
+
+    #-- Cambiar estado del led
+    jal led_toggle
+
+    j main
+```
+
+La variable v1 está guardada en flash, pero para utilizarla tiene que estar en RAM. Las direcciones correspondientes se obtienen del linker script. El programa lo primero que tiene que hacer es copiar los valores de las inicializaciones de la flash a la ram... y luego ya se ejecuta el programa principal que hace el bucle de siempre: Imprime la variable v1 y espera a que se pulse una tecla (para repetir el proceso)
+
+Para depurar primero se imprime la dirección inicial de la flash donde están las variables, luego la dirección inicial de ram y por último la dirección final de la ram. Tras esto se imprime la veriable v1. Esto es lo que se obtiene:
+
+```bash
+obijuan@JANEL:~$ tio /dev/ttyUSB1
+[10:53:38.652] tio v3.9
+[10:53:38.652] Press ctrl-t q to quit
+[10:53:38.653] Connected to /dev/ttyUSB1
+100009A8
+20000000
+20000004
+CACABACA
+CACABACA
+CACABACA
+```
+
+Este es el linker script, que en los ejemplos sucesivos lo iremos mejorando y refinando
+
+```ld
+OUTPUT_ARCH(riscv)
+    ENTRY(_start)
+
+    MEMORY {
+        FLASH (rx)  : ORIGIN = 0x10000000, LENGTH = 2M
+        RAM   (rwx) : ORIGIN = 0x20000000, LENGTH = 256K
+    }
+
+    SECTIONS {
+        .text : {
+            *(.text*)
+        } > FLASH
+
+        .rodata : {
+            *(.rodata*)
+        } >  FLASH
+
+        DATA : {
+		    __data_flash_ini = LOADADDR(DATA);
+		    __data_ram_ini = .;
+		    *(.data)
+		    __data_ram_end = .;
+	    } > RAM AT> FLASH
+
+
+        .bss : {
+            *(.bss*)
+        } > RAM
+
+        .stack (NOLOAD) : {
+            . = ALIGN(8);
+            _stack_top = . + 4K; /* 4KB stack */
+        } > RAM
+    }
+```
 
 (TODO)  
-* Ejemplo de manejo de variables, para acceder a memoria
 * Rutina print!!
 * Rutina de debug mejorada... ¿incluimos los offset y la direccion?, ¿Y el ascii?
 
