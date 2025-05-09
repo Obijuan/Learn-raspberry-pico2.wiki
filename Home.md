@@ -6479,6 +6479,7 @@ Esta es la primera versión del programa monitor-v  (0.1). Esto es lo que se obt
 
 
 (TODO)  
+* Documentar la version de monitor-v 0.2. Cosas nuevas: incluye colores
 * Frikear con las macros de GNU-as
 * Rutina de dump mejorada... ¿incluimos los offset y la direccion?, ¿Y el ascii?
 
