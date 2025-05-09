@@ -6265,6 +6265,10 @@ OUTPUT_ARCH(riscv)
     }
 ```
 
+## 25-print
+
+Y ya por fin vamos a construir la rutina de print, para imprimir **cadenas**. Esto nos permite incluir mensajes de depuración mucho más elaborados, así como mejorar la calidad de los programas
+
 (TODO)  
 * Rutina print!!
 * Rutina de debug mejorada... ¿incluimos los offset y la direccion?, ¿Y el ascii?
