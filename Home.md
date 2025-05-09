@@ -5990,6 +5990,78 @@ BEBECAFE
 BEBECAFE
 ```
 
+## 23-vars-bss
+
+Si lo que queremos es definir una variable para escribirla, hay que declararla en la **sección .bss**. PERO NO PUEDE TENER UN VALOR asignado. Es decir, son variables NO INICIALIZADAS. Por tanto es nuestro programa el que las debe inicializar
+
+```asm
+.include "boot.h"
+.include "regs.h"
+
+#---------------------------------------
+#-- VARIABLES NO INICIALIZADAS
+#---------------------------------------
+    .section .bss
+    .align 2  #-- Alinear a palabra
+v1: .space 4
+
+
+    .section .text
+
+# -- Punto de entrada
+.global _start
+_start:
+
+    #-- Inicializar la pila
+    la sp, _stack_top
+
+    #-- Inicializar el sistema
+    jal	runtime_init
+
+    #-- Configurar el LED
+    jal led_init
+
+    #-- Inicializar la UART
+    #-- Velocidad: 115200 (con runtime actual)
+    jal uart_init 
+
+    #-- Encender el LED
+    jal led_on
+
+    #-- Inicializar variable v1
+    la s0, v1
+    li t1, 0xCAFEBACA
+    sw t1, 0(s0)
+
+loop:
+    #--- Imprimir variable v1 (Palabra)
+    lw a0, 0(s0)
+    jal print_hex32
+
+    #--- Salto de linea
+    jal print_nl
+
+    #-- Esperar a que se reciba un caracter
+    jal getchar
+
+    #-- Cambiar estado del led
+    jal led_toggle
+
+    j loop
+```
+
+Este código lo primero que hace es inicializar la variable v1 con el valor 0xCAFEBACA. Luego se lee esta variable y se imprime. Podemos realizar lecturas y escrituras sobre ella, sin ningún problema. PERO no puede contener un valor inicial (se lo tenemos que asignar nosotros en el programa)
+
+El resultado de la ejecución es este:
+
+```asm
+obijuan@JANEL:~$ tio /dev/ttyUSB1
+[09:30:09.834] tio v3.9
+[09:30:09.834] Press ctrl-t q to quit
+[09:30:09.834] Connected to /dev/ttyUSB1
+CAFEBACA
+CAFEBACA
+```
 
 (TODO)  
 * Ejemplo de manejo de variables, para acceder a memoria
