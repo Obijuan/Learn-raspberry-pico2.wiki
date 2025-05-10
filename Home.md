@@ -6479,8 +6479,9 @@ Esta es la primera versión del programa monitor-v  (0.1). Esto es lo que se obt
 
 
 (TODO)  
-* Documentar la version de monitor-v 0.2. Cosas nuevas: incluye colores
-* Frikear con las macros de GNU-as
+* Documentar la version de monitor-v 0.2. Cosas nuevas: incluye colores, macros
+* Llevar la Firma a la seccion .boot (cambiar boot.h y linker.ld)
+* Crear mas macros
 * Rutina de dump mejorada... ¿incluimos los offset y la direccion?, ¿Y el ascii?
 
 🚧 (DEBUG) 🚧
