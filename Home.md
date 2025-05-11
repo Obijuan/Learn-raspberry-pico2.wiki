@@ -6488,12 +6488,15 @@ Este es el resultado:
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-11-img01-tio-monitor-V-0.2.png)  
 
+Se ejecuta en el tio, con este comando:
 
+```bash
+https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-11-img01-tio-monitor-V-0.2.png
+```
+
+El monitor lo primero que hace es un CLS, por eso no se ven los mensajes del tio
 
 (TODO)  
-* Documentar la version de monitor-v 0.2. Cosas nuevas: incluye colores, macros
-* Llevar la Firma a la seccion .boot (cambiar boot.h y linker.ld)
-* Crear mas macros
 * Rutina de dump mejorada... ¿incluimos los offset y la direccion?, ¿Y el ascii?
 
 🚧 (DEBUG) 🚧
