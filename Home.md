@@ -6512,6 +6512,11 @@ Y este el volcado de las variables de solo lectura
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-11-img04-tio-monitor-V-0.3-3.png)  
 
+## Ejemplo 29: Monitor-V 0.4-LPOSC
+
+Voy a retomar donde lo había dejado en el ejemplo **16-LPOSC-readfreq**. He añadido una nueva opción en el monitor para leer los registros de la frecuencia del oscilador
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-11-img05-tio-monitor-V-0.4.png)  
 
 (TODO)  
 
