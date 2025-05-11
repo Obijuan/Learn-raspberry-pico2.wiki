@@ -6478,6 +6478,18 @@ Esta es la primera versión del programa monitor-v  (0.1). Esto es lo que se obt
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-09-img01-tio-monitor-V-0.1.png)  
 
 
+# 2025-05-11
+
+## Ejemplo 27: Monitor-V 0.2
+
+En esta version del monitor-v se incluyen colores. Se han implementando mediante secuencias ANSI. También he aprovechado para crear macros y hacer que la programación sea más concisa, sobre todo a la hora de llamar a las funciones de impresión. Otra de las mejoras ha sido crear una sección nueva: **.boot** donde está almacenada la firma del programa. El linker script la sitúa en la primera posición de memoria
+
+Este es el resultado:
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-11-img01-tio-monitor-V-0.2.png)  
+
+
+
 (TODO)  
 * Documentar la version de monitor-v 0.2. Cosas nuevas: incluye colores, macros
 * Llevar la Firma a la seccion .boot (cambiar boot.h y linker.ld)
