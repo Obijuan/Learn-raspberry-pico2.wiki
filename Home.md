@@ -6522,7 +6522,21 @@ Voy a seguir investigando sobre el temporizador AON_TIMER. El registro principal
 
 Estoy configurando el timer, pero no consigo escribir ningún valor en los bits... Escribo, y luego leo, pero no ha cambiado nada. No puedo tampoco arrancar el timer... hay algo que se me escapa... tal vez sea por algo de la seguridad... o vete tu a saber... Tengo que leer el datasheet con más detenimiento...
 
+ok... Ya lo he encontrado! Para escribir en los registros hay que poner el **valor 0x5afe** en los 16 bits de mayor peso. Si ahora se arranca el Timer poniendo a 1 el BIT1, podemos leer su valor. Ya funciona!!. Al pararlo el valor actual queda "congelado". Al arrancarlo empieza de nuevo desde 0... Con esto ya puedo rutinas de temporización más precisas
+
+Así es como queda la versión 0.4 de monitor. Primero leemos el temporizador. Está a 0. Activamos el temporizador y lo volvemos a leer
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-11-img06-tio-monitor-V-0.4-2.png)  
+
+Ahora lo paramos:
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-11-img07-tio-monitor-V-0.4-3.png)  
+
+Al estar parado se lee siempre el mismo valor
+
 (TODO)  
+* Hacer la funcion delay_ms(n)
+
 
 🚧 (DEBUG) 🚧
 
