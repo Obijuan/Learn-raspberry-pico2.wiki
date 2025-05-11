@@ -6496,8 +6496,24 @@ https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-
 
 El monitor lo primero que hace es un CLS, por eso no se ven los mensajes del tio
 
+## Ejemplo 28: Monitor-V 0.3
+
+En esta nueva versión se ha incluido un menu de opciones. Esto será muy útil más adelante para hacer pruebas fácilmente
+
+Este es el aspecto que tiene nada más arrancar. Al apretar la tecla `1` se muestran las direcciones relevantes
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-11-img02-tio-monitor-V-0.3-1.png)  
+
+Este es el volcado de la flash:
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-11-img03-tio-monitor-V-0.3-2.png)  
+
+Y este el volcado de las variables de solo lectura
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-11-img04-tio-monitor-V-0.3-3.png)  
+
+
 (TODO)  
-* Rutina de dump mejorada... ¿incluimos los offset y la direccion?, ¿Y el ascii?
 
 🚧 (DEBUG) 🚧
 
