@@ -6520,7 +6520,7 @@ Voy a retomar donde lo había dejado en el ejemplo **16-LPOSC-readfreq**. He añ
 
 Voy a seguir investigando sobre el temporizador AON_TIMER. El registro principal para configurar es el POWMAN_TIMER (offset 0x88). Con el Monitor-V-0.4 lo estoy leyendo, y se lee todo 0s
 
-Estoy configurando el timer, pero no consigo escribir ningún valor en los bits... Escribo, y luego leo, pero no ha cambiado nada. No puedo tampoco arrancar el timer... hay algo que se me escapa... tal vez sea por algo de la seguridad... o vete tu a saber...
+Estoy configurando el timer, pero no consigo escribir ningún valor en los bits... Escribo, y luego leo, pero no ha cambiado nada. No puedo tampoco arrancar el timer... hay algo que se me escapa... tal vez sea por algo de la seguridad... o vete tu a saber... Tengo que leer el datasheet con más detenimiento...
 
 (TODO)  
 
