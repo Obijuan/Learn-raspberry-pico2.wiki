@@ -6857,11 +6857,159 @@ MIE: 0x00000008  (Interrupt Enable)
   MSIE:  1 (Software interrupt enable)
 ```
 
+Tengo un programa cambia el vector de interrupción y habilita las interrupciones... PERO no funciona
 
-    #-- mip.msip and mstatus.mie 
+```asm
+#---------------------------
+#-- Funciones de interfaz
+#---------------------------
+.global _start   #-- Punto de entrada
 
+.include "riscv.h"
+.include "regs.h"
+.include "delay.h"
+.include "uart.h"
+.include "ansi.h"
 
+.section .text
 
+# -- Punto de entrada
+_start:
+
+    #-- Acciones de arranque
+    la sp, __stack_top
+    jal runtime_init
+
+main:
+    #-- Configurar perifericos
+    jal led_init
+    jal uart_init
+
+    CLS
+
+    #--------- ESTABLECER VECTOR DE INTERRUPCION
+    #------- MTVEC
+    #-- Antes
+    jal print_mtvec
+
+    la t0, trap_handle
+    csrrw zero, mtvec, t0
+
+    #-- Despues
+    jal print_mtvec
+
+    #--------- ACTIVAR LAS INTERRUPCIONES
+    #------- MIE.SIE=1
+    #-- Antes
+    jal print_mie
+
+    #-- mie.msie = 1
+    li t0, BIT3  #-- 0x08
+    csrrw zero, mie, t0
+
+    #-- Despues
+    jal print_mie
+    NL
+
+    #------- MSTATUS.MIE=1
+    #-- Antes
+    jal print_mstatus
+
+    li t0, 0x1808
+    csrrw zero, mstatus, t0
+
+    #-- Despues
+    jal print_mstatus
+
+    #-------- MIP.MSIP=1
+    #-- Antes
+    jal print_mip
+
+    li t0, BIT3
+    csrrw zero, mip, t0
+
+    jal print_mip
+
+    #--- GENERAR INTERRUPCION!!
+    li t0, 1
+    lw t1, 0(t0)  #-- TRAP! Lectura de una direccion NO alineada
+    ecall
+
+loop: 
+
+    #-- Esperar
+    DELAY_MS 200
+
+    #-- Cambiar de estado el LED
+    jal led_toggle
+
+    j loop
+    
+trap_handle:
+    #-- Encender el LED
+    li t0, GPIO_OUT_SET
+    li t1, BIT25    #-- Activar el bit 25
+    sw t1, 0(t0)
+    j .
+
+```
+
+La idea es que el LED parpadea cuando NO hay interrupciones. Esto funciona. Activamos los bits para habilitar las interrupciones y cambiamos el vector de interrupción... Esto se hace.  Salvo en el caso de MIP, que en principio lo activa el propio riscv al producirse la interrupción, pero que por si acaso lo activo yo
+
+Esto es lo que se obteiene:
+
+```asm
+MTVEC: 0x000075A0  (Trap handler base address)
+  BASE:  0x000075A0 (Trap vector address)
+  MODE:  00 (Trap mode)
+MTVEC: 0x100000A4  (Trap handler base address)
+  BASE:  0x100000A4 (Trap vector address)
+  MODE:  00 (Trap mode)
+MIE: 0x00000000  (Interrupt Enable)
+  MEIE:  0 (External interrupt enable)
+  MTIE:  0 (Timer interrupt enable)
+  MSIE:  0 (Software interrupt enable)
+MIE: 0x00000008  (Interrupt Enable)
+  MEIE:  0 (External interrupt enable)
+  MTIE:  0 (Timer interrupt enable)
+  MSIE:  1 (Software interrupt enable)
+
+MSTATUS: 0x00001800
+  TW:   0  (Timeout Wait)
+  MPRV: 0  (Modify PRiVilegde)
+  MPP:  11 (Previous Privilegde level)
+  MPIE: 0  (Previous Interrupt Enable)
+  MIE:  0  (Interrupt enable)
+MSTATUS: 0x00001808
+  TW:   0  (Timeout Wait)
+  MPRV: 0  (Modify PRiVilegde)
+  MPP:  11 (Previous Privilegde level)
+  MPIE: 0  (Previous Interrupt Enable)
+  MIE:  1  (Interrupt enable)
+MEIP: 0x00000000  (External interrupt pending)
+  MEIE:  0 (External interrupt enable)
+  MTIP:  0 (Timer interrupt pending)
+  MSIP:  0 (Software interrupt pending)
+MEIP: 0x00000000  (External interrupt pending)
+  MEIE:  0 (External interrupt enable)
+  MTIP:  0 (Timer interrupt pending)
+  MSIP:  0 (Software interrupt pending)
+```
+
+Provocamos una interrupción accediendo a una dirección NO alineada... La rutina de captura de la interrupción debería encender el LED, pero no es así...  NO tengo claro qué es lo que está pasando. NO ignora la interrupción. La hace (porque el LED deja de parpadear), pero ni idea de qué está ejecutando... Desensamblado vemos que la dirección que se mete como vector de interrupción es correcto
+
+```asm
+[...]
+100000a4 <trap_handle>:
+100000a4:	d00002b7          	lui	t0,0xd0000
+100000a8:	01828293          	addi	t0,t0,24 # d0000018 <GPIO_OUT_SET>
+100000ac:	02000337          	lui	t1,0x2000
+100000b0:	0062a023          	sw	t1,0(t0)
+100000b4:	0000006f          	j	100000b4 <trap_handle+0x10>
+[...]
+```
+
+La dirección guardada en el vector de interrupción es correcta... ¿Qué está pasando? ¿Cómo lo depuro?
 
 
 (TODO)  
