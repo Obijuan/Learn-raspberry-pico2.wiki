@@ -6534,8 +6534,108 @@ Ahora lo paramos:
 
 Al estar parado se lee siempre el mismo valor
 
+# 2025-05-12
+
+## Ejemplo 30: Delay_ms()
+
+Es el momento de hacer una rutina de delay con más exactitud. Vamos a usar el AON-Timer
+Ya tengo la rutina funcionando
+
+Esta es la función **delay_ms()**:
+
+```asm
+.include "regs.h"
+
+.section .text
+
+#---------------------------------------
+#-- delay_ms: Funcion de retardo, en ms
+#---------------------------------------
+#-- ENTRADAS:
+#--  a0: ms a esperar (>=1)
+#---------------------------------------
+delay_ms:
+
+    #-- Encender el AON-Timer
+    li t0, POWMAN_TIMER_SET
+    li t1, RUN
+    sw t1, 0(t0)
+
+    #-- Esperar hasta que transcurra el tiempo
+    #-- establecido
+
+_timer_wait:
+    
+    #-- Leer temporizador (en ms)
+    li t0, READ_TIME_LOWER
+    lw t1, 0(t0) 
+
+    #-- Ha transcurrido el tiempo?
+    bltu t1, a0, _timer_wait
+
+    #-- Ha pasado el tiempo indicado
+
+    #-- Apagar temporizador
+    li t0, POWMAN_TIMER_CLR
+    li t1, RUN
+    sw t1, 0(t0)
+
+    ret
+```
+
+Para utilizarla de manera más fácil se ha definido esta MACRO:
+
+```
+#---------------
+#-- MACROS
+#---------------
+
+.macro DELAY_MS ms
+    li a0, \ms
+    jal delay_ms
+.endm
+```
+
+Este es el programa principal que hace parpadear un LED
+
+```asm
+#---------------------------
+#-- Funciones de interfaz
+#---------------------------
+.global _start   #-- Punto de entrada
+
+.include "delay.h"
+
+.section .text
+
+# -- Punto de entrada
+_start:
+
+    #-- Acciones de arranque
+    la sp, __stack_top
+
+main:
+    #-- Configurar perifericos
+    jal led_init
+
+    #-- Encender el LED
+    jal led_on
+
+loop: 
+
+    #-- Esperar
+    DELAY_MS 200
+
+    #-- Cambiar de estado el LED
+    jal led_toggle
+
+    j loop
+```
+
+Este es el programa mínimo. No se inicializa el runtime. El timer está funcionando con el oscilador interno de bajo consumo. El código no tengo claro con qué oscilador está funcionando...
+
+
 (TODO)  
-* Hacer la funcion delay_ms(n)
 
 
 🚧 (DEBUG) 🚧
