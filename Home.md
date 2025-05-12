@@ -6642,6 +6642,11 @@ Voy a leer el datasheet: "3.8. Hazard3 Processor. Página 233"
 
 En esta web: https://five-embeddev.com/  hay mucha información, y muy buena, sobre RISC-V
 
+Este es el enlace de la arquitectura privilegiada del RISC-V:
+
+https://five-embeddev.com/riscv-priv-isa-manual/Priv-v1.12/priv-intro.html#introduction
+
+
 
 (TODO)  
 * Modo maquina (M). Familiarizarme con las instrucciones csr
