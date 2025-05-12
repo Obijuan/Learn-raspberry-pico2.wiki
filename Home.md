@@ -7013,6 +7013,10 @@ La dirección guardada en el vector de interrupción es correcta... ¿Qué está
 
 joder... no encuentro nada... sólo se me ocurre intentar activar alguna interrupción...  a ver qué pasa....
 
+Voy a probar a pasar al modo usuario, y ejecutar un ecall desde ahí... No consigo entrar en el modo usuario... la instrucción mret tampoco parece funcionar... joder
+
+
+
 (TODO)  
 * Lectura del temporizador del riscv
 * Forzar una excepción: instruccion invalida, error alineamiento... Comprobar que el programa deja de ejecutarse
