@@ -7032,3 +7032,4 @@ La dirección guardada en el vector de interrupción es correcta... ¿Qué está
 * Proyecto Bare metal para la pico2, en c: https://github.com/Chalandi/Blinky_Pico2_dual_core_nosdk/tree/master
 * 👍Bare Metal Raspberry PI Pico 2: https://github.com/dougsummerville/Bare-Metal-Raspberry-Pi-Pico-2
 * 👍 Recursos sobre RISC-V y sistemas empotrados: https://five-embeddev.com/  
+* 👍RISC-V Bare metal programming. It's a Trap!: https://www.vociferousvoid.org/index.php/2019/12/10/risc-v-bare-metal-programming-chapter-5-its-a-trap/
