@@ -7019,6 +7019,22 @@ Lo único que se me ocurre es poner en marcha un programa en C con interrupcione
 
 Sigo sin verlo claro. He analizado el programa uart-advanced.c que usa interrupciones. En el desensamblado he visto que se utiliza una tabla de vectores de interrupcion, PERO SE SITUA EN MEMORIA RAM! Yo tengo el programa en la Flash... no debería influir... pero ... quien sabe... habrá que probarlo...
 
+En el runtime init se llama a esta una función que activa las interrupciones. Es la única que configura el registro mie
+
+```asm
+1000146a <runtime_init_per_core_h3_irq_registers>:
+1000146a:	450d                	li	a0,3
+1000146c:	be251073          	csrw	0xbe2,a0
+10001470:	157d                	addi	a0,a0,-1
+10001472:	fe055de3          	bgez	a0,1000146c <runtime_init_per_core_h3_irq_registers+0x2>
+10001476:	6505                	lui	a0,0x1
+10001478:	80050513          	addi	a0,a0,-2048 # 800 <HeapSize>
+1000147c:	30451073          	csrw	mie,a0
+10001480:	30046073          	csrsi	mstatus,8
+10001484:	34001073          	csrw	mscratch,zero
+10001488:	8082                	ret
+```
+
 (TODO)  
 * Lectura del temporizador del riscv
 * Forzar una excepción: instruccion invalida, error alineamiento... Comprobar que el programa deja de ejecutarse
