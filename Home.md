@@ -7035,6 +7035,8 @@ En el runtime init se llama a esta una función que activa las interrupciones. E
 10001488:	8082                	ret
 ```
 
+Post a analizar: https://forums.raspberrypi.com/viewtopic.php?t=382741
+
 (TODO)  
 * Lectura del temporizador del riscv
 * Forzar una excepción: instruccion invalida, error alineamiento... Comprobar que el programa deja de ejecutarse
