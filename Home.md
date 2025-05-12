@@ -6842,6 +6842,9 @@ Este es el resultado:
 
 ## Ejemplo 32-trap
 
+Es el momento de empezar con las interrupciones. Lo primero es documentarse
+
+
 
 
 (TODO)  
