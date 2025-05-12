@@ -6766,9 +6766,85 @@ Vamos a analizar su lectura:
 0000000000__0___000____0___0000__11___000___0___000___0____000  
 ```
 
+## Ejemplo 31-csr
+
+En este ejemplo se imprimen y procesan los registros mstatus, misa, print_mie y print_mtvec
+
+Este es el programa principal:
+
+```asm
+#---------------------------
+#-- Funciones de interfaz
+#---------------------------
+.global _start   #-- Punto de entrada
+
+.include "riscv.h"
+.include "delay.h"
+.include "uart.h"
+.include "ansi.h"
+
+.section .text
+
+# -- Punto de entrada
+_start:
+
+    #-- Acciones de arranque
+    la sp, __stack_top
+    jal runtime_init
+
+main:
+    #-- Configurar perifericos
+    jal led_init
+    jal uart_init
+
+    #-- Encender el LED
+    jal led_on
+
+    #-- Imprimir los registros privilegiados
+    CLS
+    jal print_mstatus
+    NL
+    jal print_misa
+    NL
+    jal print_mie
+    NL
+    jal print_mtvec
+    NL
+
+    #-- Registros CSR a tener en cuenta
+    #-- MCOUNTINHIBIT 
+    #-- MEPC (Machine exception program counter.)
+    #-- MCAUSE Register
+    #-- MIP (Machine interrupt pending)
+    #-- MCYCLE 
+    #-- MCYCLEH Register
+    #-- MVENDORID (no me deja leerlo...)
+    #-- MARCHID (Architecture ID)  
+    #-- MIMPID (Implementation ID. On RP2350 this reads as 0x86fc4e3f,
+      #-- which is release v1.0-rc1 of Hazard3.
+    #-- MHARTID 
+
+
+loop: 
+
+    #-- Esperar
+    DELAY_MS 200
+
+    #-- Cambiar de estado el LED
+    jal led_toggle
+
+    j loop
+```
+
+Este es el resultado:
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-12-img01-tio-csr.png)  
+
+## Ejemplo 32-trap
+
+
 
 (TODO)  
-* Modo maquina (M). Familiarizarme con las instrucciones csr
 * Lectura del temporizador del riscv
 * Forzar una excepción: instruccion invalida, error alineamiento... Comprobar que el programa deja de ejecutarse
 * Estudiar los registros para activar las excepciones y el gestor de excepciones
