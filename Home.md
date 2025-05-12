@@ -6640,6 +6640,7 @@ Es el momento de profundizar en la programación privilegiada del Risc-V. Hasta 
 
 Voy a leer el datasheet: "3.8. Hazard3 Processor. Página 233"
 
+En esta web: https://five-embeddev.com/  hay mucha información, y muy buena, sobre RISC-V
 
 
 (TODO)  
@@ -6662,3 +6663,4 @@ Voy a leer el datasheet: "3.8. Hazard3 Processor. Página 233"
   * Este tío cosas MUY buenas en su github: https://github.com/popovicu
 * Proyecto Bare metal para la pico2, en c: https://github.com/Chalandi/Blinky_Pico2_dual_core_nosdk/tree/master
 * 👍Bare Metal Raspberry PI Pico 2: https://github.com/dougsummerville/Bare-Metal-Raspberry-Pi-Pico-2
+* 👍 Recursos sobre RISC-V y sistemas empotrados: https://five-embeddev.com/  
