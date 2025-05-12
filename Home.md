@@ -6646,6 +6646,7 @@ Este es el enlace de la arquitectura privilegiada del RISC-V:
 
 https://five-embeddev.com/riscv-priv-isa-manual/Priv-v1.12/priv-intro.html#introduction
 
+El modo privilegiado se llama M-Mode y se condifica como `11`. 
 
 
 (TODO)  
