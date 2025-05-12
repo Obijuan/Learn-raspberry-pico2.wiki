@@ -7015,7 +7015,7 @@ joder... no encuentro nada... sólo se me ocurre intentar activar alguna interru
 
 Voy a probar a pasar al modo usuario, y ejecutar un ecall desde ahí... No consigo entrar en el modo usuario... la instrucción mret tampoco parece funcionar... joder
 
-
+Lo único que se me ocurre es poner en marcha un programa en C con interrupciones, y desensamblarlo, hasta dar con la tecla...
 
 (TODO)  
 * Lectura del temporizador del riscv
