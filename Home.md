@@ -7017,6 +7017,8 @@ Voy a probar a pasar al modo usuario, y ejecutar un ecall desde ahí... No consi
 
 Lo único que se me ocurre es poner en marcha un programa en C con interrupciones, y desensamblarlo, hasta dar con la tecla...
 
+Sigo sin verlo claro. He analizado el programa uart-advanced.c que usa interrupciones. En el desensamblado he visto que se utiliza una tabla de vectores de interrupcion, PERO SE SITUA EN MEMORIA RAM! Yo tengo el programa en la Flash... no debería influir... pero ... quien sabe... habrá que probarlo...
+
 (TODO)  
 * Lectura del temporizador del riscv
 * Forzar una excepción: instruccion invalida, error alineamiento... Comprobar que el programa deja de ejecutarse
