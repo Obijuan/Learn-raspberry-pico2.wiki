@@ -7011,6 +7011,7 @@ Provocamos una interrupción accediendo a una dirección NO alineada... La rutin
 
 La dirección guardada en el vector de interrupción es correcta... ¿Qué está pasando? ¿Cómo lo depuro?
 
+joder... no encuentro nada... sólo se me ocurre intentar activar alguna interrupción...  a ver qué pasa....
 
 (TODO)  
 * Lectura del temporizador del riscv
