@@ -6634,6 +6634,13 @@ loop:
 
 Este es el programa mínimo. No se inicializa el runtime. El timer está funcionando con el oscilador interno de bajo consumo. El código no tengo claro con qué oscilador está funcionando...
 
+## Modo privilegiado
+
+Es el momento de profundizar en la programación privilegiada del Risc-V. Hasta ahora lo hemos estado haciendo en un RV32I. La extensión que soporta el modo privilegiado es zicsr
+
+Voy a leer el datasheet: "3.8. Hazard3 Processor. Página 233"
+
+
 
 (TODO)  
 * Modo maquina (M). Familiarizarme con las instrucciones csr
