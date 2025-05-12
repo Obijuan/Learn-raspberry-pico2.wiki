@@ -6842,7 +6842,12 @@ Este es el resultado:
 
 ## Ejemplo 32-trap
 
-Es el momento de empezar con las interrupciones. Lo primero es documentarse
+Es el momento de empezar con las interrupciones. Lo primero es documentarse. Vamos a comenzar con las interrupciones software. Lo primero es activar el bit msie del registro mie a 1:  mie.msie = 1
+
+
+
+    #-- mie.msie, mip.msip and mstatus.mie 
+
 
 
 
