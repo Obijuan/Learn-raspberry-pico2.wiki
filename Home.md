@@ -6647,7 +6647,14 @@ Este es el enlace de la arquitectura privilegiada del RISC-V:
 https://five-embeddev.com/riscv-priv-isa-manual/Priv-v1.12/priv-intro.html#introduction
 
 El modo privilegiado se llama M-Mode y se condifica como `11`. 
+La extension del modo privilegiado es Zicsr. La Z significa que es una extensión estándar. Y la i que se trata de instrucciones
 
+El risc-v de la pico2 (hazard) tiene 2 modos: M y U (Machine, User)
+
+La instrucción que usamos para leer los CSR es **csrrw**. 
+Hay que seleccionar un registro para hacer pruebas.
+Voy a probar primero con el MVENDORID, con offset 0xF11
+Según la documentación el valor de este registro debe ser: 100_1001_0011 = 0x493
 
 (TODO)  
 * Modo maquina (M). Familiarizarme con las instrucciones csr
