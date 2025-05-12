@@ -7036,6 +7036,7 @@ En el runtime init se llama a esta una función que activa las interrupciones. E
 ```
 
 Post a analizar: https://forums.raspberrypi.com/viewtopic.php?t=382741
+Analizar este ejemplo también: https://github.com/raspberrypi/pico-examples/blob/master/gpio/hello_gpio_irq/hello_gpio_irq.c
 
 (TODO)  
 * Lectura del temporizador del riscv
