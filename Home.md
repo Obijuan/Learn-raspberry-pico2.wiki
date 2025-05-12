@@ -6656,6 +6656,117 @@ Hay que seleccionar un registro para hacer pruebas.
 Voy a probar primero con el MVENDORID, con offset 0xF11
 Según la documentación el valor de este registro debe ser: 100_1001_0011 = 0x493
 
+Parto del programa que hace parpadear un LED (ejemplo anterior). Si leemos el registro mvendorid, peta:
+
+```asm
+#---------------------------
+#-- Funciones de interfaz
+#---------------------------
+.global _start   #-- Punto de entrada
+
+.include "delay.h"
+
+.section .text
+
+# -- Punto de entrada
+_start:
+
+    #-- Acciones de arranque
+    la sp, __stack_top
+
+main:
+    #-- Configurar perifericos
+    jal led_init
+
+    #-- Encender el LED
+    jal led_on
+
+    #-- Leer el registro MVENDORID
+    csrrw a0, 0xF11, zero
+    
+
+
+loop: 
+
+    #-- Esperar
+    DELAY_MS 200
+
+    #-- Cambiar de estado el LED
+    jal led_toggle
+
+    j loop
+```
+
+Sabemos que peta porque el led NO parpadea. Si se comenta la instrucción csrrw entonces sí funciona... ummmmm. Voy a probar a leer otros registros...
+
+ok... el registro mstatus (0x300) sí que se puede leer. Este es el programa que usamos:
+
+```asm
+#---------------------------
+#-- Funciones de interfaz
+#---------------------------
+.global _start   #-- Punto de entrada
+
+.include "delay.h"
+.include "uart.h"
+.include "ansi.h"
+
+.section .text
+
+# -- Punto de entrada
+_start:
+
+    #-- Acciones de arranque
+    la sp, __stack_top
+    jal runtime_init
+
+main:
+    #-- Configurar perifericos
+    jal led_init
+    jal uart_init
+
+    #-- Encender el LED
+    jal led_on
+
+    CLS
+    PRINT "READY\n"
+
+    PRINT "mstatus: "
+
+    #-- Leer el registro MVENDORID
+    csrrw a0, 0x300, zero
+    jal print_0x_hex32
+    NL    
+
+
+loop: 
+
+    #-- Esperar
+    DELAY_MS 200
+
+    #-- Cambiar de estado el LED
+    jal led_toggle
+
+    j loop
+```
+
+Este es el resultado en el terminal:
+
+```bash
+READY
+mstatus: 0x00001800
+```
+
+Vamos a analizar su lectura: 
+
+0    0    0    0    1    8    0    0
+0000 0000 0000 0000 0001 1000 0000 0000
+
+  Res      TW  Res  MPRV  Res   MPP  Res  MPIE Res  MIE   Res
+0000000000__0___000____0___0000__11___000___0___000___0____000
+
+
+
 (TODO)  
 * Modo maquina (M). Familiarizarme con las instrucciones csr
 * Lectura del temporizador del riscv
