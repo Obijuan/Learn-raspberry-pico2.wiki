@@ -6844,9 +6844,21 @@ Este es el resultado:
 
 Es el momento de empezar con las interrupciones. Lo primero es documentarse. Vamos a comenzar con las interrupciones software. Lo primero es activar el bit msie del registro mie a 1:  mie.msie = 1
 
+OK. Esto lo tenemos:
+
+```asm
+MIE: 0x00000000  (Interrupt Enable)
+  MEIE:  0 (External interrupt enable)
+  MTIE:  0 (Timer interrupt enable)
+  MSIE:  0 (Software interrupt enable)
+MIE: 0x00000008  (Interrupt Enable)
+  MEIE:  0 (External interrupt enable)
+  MTIE:  0 (Timer interrupt enable)
+  MSIE:  1 (Software interrupt enable)
+```
 
 
-    #-- mie.msie, mip.msip and mstatus.mie 
+    #-- mip.msip and mstatus.mie 
 
 
 
