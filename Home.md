@@ -7231,6 +7231,9 @@ jal startup_init  #-- Seguir inicializando cosas
 
 La inicialización del core1 es similar. LA TABLA DE VECTORES DE INTERRUPCIÓN ES LA MISMA!
 
+Después el core0 llama a startup_init (y NUNCA vuelve de ahí, porque se llama a main y se queda en el bucle principal)
+Startup init realiza todas las inicializaciones necesarias y llama a main
+
 ```asm
 10000918 <Startup_Init>:
 10000918:	ff010113          	addi	sp,sp,-16
@@ -7245,6 +7248,8 @@ La inicialización del core1 es similar. LA TABLA DE VECTORES DE INTERRUPCIÓN E
 1000093c:	01010113          	addi	sp,sp,16
 10000940:	00008067          	ret
 ```
+
+Voy a echar un vistazo a estas inicializaciones
 
 (TODO)  
 
