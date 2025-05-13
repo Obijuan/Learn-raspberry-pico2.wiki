@@ -7382,6 +7382,12 @@ void Isr_MachineTimerInterrupt(void)
 
 La idea ahora es ver el ensamblador y aislarlo tal cual, sin documentar ni simplificar...
 
+En este fichero está la inicialización directamente en ensamblador. Está guay porque se entiende muy bien: 
+
+/home/obijuan/Develop/Blinky_Pico2_dual_core_nosdk/Code/Startup/Core/RISC-V/boot.s
+
+
+
 (TODO)  
 
 Post a analizar: https://forums.raspberrypi.com/viewtopic.php?t=382741  
