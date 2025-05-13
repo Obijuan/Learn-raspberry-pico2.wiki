@@ -7231,7 +7231,20 @@ jal startup_init  #-- Seguir inicializando cosas
 
 La inicialización del core1 es similar. LA TABLA DE VECTORES DE INTERRUPCIÓN ES LA MISMA!
 
-
+```asm
+10000918 <Startup_Init>:
+10000918:	ff010113          	addi	sp,sp,-16
+1000091c:	00112623          	sw	ra,12(sp)
+10000920:	2f4000ef          	jal	10000c14 <Startup_InitCore>
+10000924:	2d4000ef          	jal	10000bf8 <Startup_InitSystemClock>
+10000928:	01c000ef          	jal	10000944 <Startup_InitRam>
+1000092c:	230000ef          	jal	10000b5c <Startup_InitCtors>
+10000930:	294000ef          	jal	10000bc4 <Startup_RunApplication>
+10000934:	00000013          	nop
+10000938:	00c12083          	lw	ra,12(sp)
+1000093c:	01010113          	addi	sp,sp,16
+10000940:	00008067          	ret
+```
 
 (TODO)  
 
