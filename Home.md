@@ -7199,6 +7199,38 @@ Ahora analizamos la "Firma". Las 3 primeras palabras son el preámbulo. El punto
 10000040:	ded3 ffff 0142 1101 0344 0000 0c30 1000     ....B...D...0...
 10000050:	0810 2000 04ff 0000 0000 0000 3579 ab12     ... ........y5..
 ```
+El punto de entrada del core0 (c0) es este:
+
+```asm
+10000c30 <_start_c0>:
+10000c30:	ff700293          	li	t0,-9
+10000c34:	3002b073          	csrc	mstatus,t0
+10000c38:	30401073          	csrw	mie,zero
+10000c3c:	10000117          	auipc	sp,0x10000
+10000c40:	bd410113          	addi	sp,sp,-1068 # 20000810 <__CORE0_STACK_TOP>
+10000c44:	fffff297          	auipc	t0,0xfffff
+10000c48:	3bc28293          	addi	t0,t0,956 # 10000000 <_VectoredInterruptVectorTable>
+10000c4c:	00128293          	addi	t0,t0,1
+10000c50:	30529073          	csrw	mtvec,t0
+10000c54:	cc5ff0ef          	jal	10000918 <Startup_Init>
+10000c58:	00000013          	nop
+10000c5c:	00000013          	nop
+```
+
+Las primeras instrucciones son:
+
+```asm
+li t0, 0xfffffff7
+csrc mstatus, t0  #-- Poner a 0 todos los bits, excepto MIE, que se deja como estaba
+csrw mie,zero     #-- Parece que se inhiben todas las interrupciones
+li sp, 0x20000810 #-- Inicializar la pila del core 0
+li t0, 0x10000001 
+csrw mtvec, t0    #-- Configurar el vector de interrupciones del core0
+jal startup_init  #-- Seguir inicializando cosas
+```
+
+
+
 
 (TODO)  
 
