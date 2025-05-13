@@ -7192,6 +7192,14 @@ Lo que viene a continuación es muy interesante. Son los vectores de interrupci�
 10000038:	1010 2000 0c60 1000
 ```
 
+Ahora analizamos la "Firma". Las 3 primeras palabras son el preámbulo. El punto de entrada está en la dirección 0x1000_0c30 y la pila en 0x2000_0810. Justo esos mismos valores son los que están almacenados en el vector de interrupción del Core0. Interesante. Aplicando esta idea deducimos el el punto de entrada para el core1 es 0x1000_0c60 y su pila en 0x2000_1010
+
+```bash
+10000040 <image_definition_Block>:
+10000040:	ded3 ffff 0142 1101 0344 0000 0c30 1000     ....B...D...0...
+10000050:	0810 2000 04ff 0000 0000 0000 3579 ab12     ... ........y5..
+```
+
 (TODO)  
 
 Post a analizar: https://forums.raspberrypi.com/viewtopic.php?t=382741  
