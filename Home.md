@@ -7164,7 +7164,7 @@ void Isr_MachineTimerInterrupt(void)
 }
 ```
 
-Voy a ir poco a poco entendiendo el código ensamblador
+Voy a ir poco a poco entendiendo el código ensamblador. Lo he compilado sin la extensión C, y ha funcionado. Voy a eliminar algunas extensiones más, para no encontrar instrucciones "raras"
 
 (TODO)  
 
