@@ -7330,6 +7330,8 @@ Y esta es la rutina de atencion a la interrupción
 
 Es curioso porque la rutina de atención a la interrupción NO usa ningún csr...
 
+Ahora voy a intentar reducir el programa a lo mínimo, sobre todo... a ver si consigo que la interrupción sea sólo del core0
+
 (TODO)  
 
 Post a analizar: https://forums.raspberrypi.com/viewtopic.php?t=382741  
