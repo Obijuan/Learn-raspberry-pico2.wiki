@@ -7252,6 +7252,11 @@ Startup init realiza todas las inicializaciones necesarias y llama a main
 Voy a echar un vistazo a estas inicializaciones
 
 <Startup_InitCore> --> Llama a RP2350_InitCore y retorna
+* RP2350_InitCore: Hace muchas cosas... pero NADA relacionado con los registros csr
+* <Startup_InitSystemClock> --> Llama a RP2350_ClockInit --> Tampoco hace nada con los registros csr
+* <Startup_InitRam>: Copia cosas (es larga...)
+* <Startup_InitCtors> --> Nada de csr..
+* <Startup_RunApplication> --> Llama a main
 
 
 
