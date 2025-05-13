@@ -7069,7 +7069,102 @@ Lo primero es cargarlo en la pico, ver qué ocurre
 
 OK... he conseguido cargarlo y que funcione. El LED parpadea. Y se supone que mediante interrupciones... PERO por alguna razón que desconozco, no siempre arranca. Le doy al reset y NO arranca siempre... esto es complicado de gestionar.... Me da poca confianza la verdad
 
+Este programa funciona. Usa los dos cores. El core1 es el que ejecuta las interrupciones. Antes de empezar a simplificarlo y cambiar cosas, voy a estudiar su código ensamblador
 
+```c
+#include "Platform_Types.h"
+#include "Cpu.h"
+#include "Gpio.h"
+#include "SysTickTimer.h"
+
+void main_Core0(void);
+void main_Core1(void);
+void BlockingDelay(uint32 delay);
+
+int main(void)
+{
+  main_Core0();
+
+  /* Synchronize with core 1 */
+  RP2350_MulticoreSync((uint32_t)HW_PER_SIO->CPUID.reg);
+
+  /* endless loop on the core 0 */
+  for(;;);
+
+  /* never reached */
+  return(0);
+}
+
+void main_Core0(void)
+{
+
+  /* Output disable on pin 25 */
+  LED_GREEN_CFG();
+
+
+  /* Start the Core 1 and turn on the led to be sure that we passed successfully the core 1 initiaization */
+  if(TRUE == RP2350_StartCore1())
+  {
+    LED_GREEN_ON();
+  }
+  else
+  {
+    /* Loop forever in case of error */
+    while(1)
+    {
+      __asm volatile("NOP");
+    }
+  }
+
+}
+
+
+volatile uint64_t* pMTIMECMP = (volatile uint64_t*)&(HW_PER_SIO->MTIMECMP.reg);
+volatile uint64_t* pMTIME    = (volatile uint64_t*)&(HW_PER_SIO->MTIME.reg);
+
+void main_Core1(void)
+{
+
+  /* Note: Core 1 is started with interrupt enabled by the BootRom */
+  /* Clear the stiky bits of the FIFO_ST on core 1 */
+  HW_PER_SIO->FIFO_ST.reg = 0xFFu;
+
+  /* Synchronize with core 0 */
+  RP2350_MulticoreSync((uint32_t)HW_PER_SIO->CPUID.reg);
+
+  /* configure the machine timer for 1Hz interrupt window */
+  #include "riscv.h"
+
+  /* enable machine timer interrupt */
+  riscv_set_csr(RVCSR_MIE_OFFSET, 0x80ul);
+
+  /* enable global interrupt */
+  riscv_set_csr(RVCSR_MSTATUS_OFFSET, 0x08ul);
+
+  /* configure machine timer to use 150 MHz */
+  HW_PER_SIO->MTIME_CTRL.bit.FULLSPEED = 1;
+
+  /* set next timeout (machine timer is enabled by default) */
+  *pMTIMECMP = *pMTIME + 150000000ul; //1s
+
+  while(1)
+  {
+    __asm("nop");
+  }
+}
+
+
+__attribute__((interrupt)) void Isr_MachineTimerInterrupt(void);
+  
+void Isr_MachineTimerInterrupt(void)
+{
+  *pMTIMECMP = *pMTIME + 150000000ul;
+  
+  LED_GREEN_TOGGLE();
+}
+```
+
+Voy a ir poco a poco entendiendo el código ensamblador
 
 (TODO)  
 
