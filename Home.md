@@ -7043,6 +7043,30 @@ No tengo claro como seguir. Así que voy a decantarme por buscar un ejemplo en C
 
 Voy a estudiar este enlace: https://github.com/Chalandi/Blinky_Pico2_dual_core_nosdk/tree/master
 
+He clonado el proyecto. He modificado el makefile añadiendo esta línea:
+
+```
+TOOLCHAIN=/home/obijuan/Develop/pico/corev-openhw-gcc-ubuntu2204-20240530/bin/riscv32-corev-elf
+```
+
+Compilo con esta línea
+
+```bash
+obijuan@JANEL:~/Develop/Blinky_Pico2_dual_core_nosdk/Build$ ./Rebuild.sh RISC-V
+```
+
+Los ejecutables están el directorio Output:
+
+```bash
+obijuan@JANEL:~/Develop/Blinky_Pico2_dual_core_nosdk/Output$ ls
+riscv_baremetal_pico2_dual_core_nosdk.bin  riscv_baremetal_pico2_dual_core_nosdk.hex      riscv_baremetal_pico2_dual_core_nosdk.sym
+riscv_baremetal_pico2_dual_core_nosdk.dis  riscv_baremetal_pico2_dual_core_nosdk.map      riscv_baremetal_pico2_dual_core_nosdk.uf2
+riscv_baremetal_pico2_dual_core_nosdk.elf  riscv_baremetal_pico2_dual_core_nosdk.readelf  riscv_obj
+obijuan@JANEL:~/Develop/Blinky_Pico2_dual_core_nosdk/Output$ 
+```
+
+Lo primero es cargarlo en la pico, ver qué ocurre
+
 
 
 (TODO)  
