@@ -7251,6 +7251,10 @@ Startup init realiza todas las inicializaciones necesarias y llama a main
 
 Voy a echar un vistazo a estas inicializaciones
 
+<Startup_InitCore> --> Llama a RP2350_InitCore y retorna
+
+
+
 (TODO)  
 
 Post a analizar: https://forums.raspberrypi.com/viewtopic.php?t=382741  
