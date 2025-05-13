@@ -7332,6 +7332,56 @@ Es curioso porque la rutina de atención a la interrupción NO usa ningún csr..
 
 Ahora voy a intentar reducir el programa a lo mínimo, sobre todo... a ver si consigo que la interrupción sea sólo del core0
 
+Esta es la versión reducida, que funciona, y que genera interrupciones sólo con el core0:
+
+```c
+#include "Platform_Types.h"
+#include "Cpu.h"
+#include "Gpio.h"
+#include "riscv.h"
+
+void main_Core1(void);
+__attribute__((interrupt)) void Isr_MachineTimerInterrupt(void);
+
+volatile uint64_t* pMTIMECMP = (volatile uint64_t*)&(HW_PER_SIO->MTIMECMP.reg);
+volatile uint64_t* pMTIME    = (volatile uint64_t*)&(HW_PER_SIO->MTIME.reg);
+
+int main(void)
+{
+  LED_GREEN_CFG();
+
+  /* enable machine timer interrupt */
+  riscv_set_csr(RVCSR_MIE_OFFSET, 0x80ul);
+
+  /* enable global interrupt */
+  riscv_set_csr(RVCSR_MSTATUS_OFFSET, 0x08ul);
+
+  /* configure machine timer to use 150 MHz */
+  HW_PER_SIO->MTIME_CTRL.bit.FULLSPEED = 1;
+
+  /* set next timeout (machine timer is enabled by default) */
+  *pMTIMECMP = *pMTIME + 150000000ul; //1s
+
+  for(;;);
+  return(0);
+}
+
+void main_Core1(void)
+{
+  for(;;);
+}
+
+  
+void Isr_MachineTimerInterrupt(void)
+{
+  *pMTIMECMP = *pMTIME + 150000000ul;
+  
+  LED_GREEN_TOGGLE();
+}
+```
+
+La idea ahora es ver el ensamblador y aislarlo tal cual, sin documentar ni simplificar...
+
 (TODO)  
 
 Post a analizar: https://forums.raspberrypi.com/viewtopic.php?t=382741  
