@@ -7258,6 +7258,24 @@ Voy a echar un vistazo a estas inicializaciones
 * <Startup_InitCtors> --> Nada de csr..
 * <Startup_RunApplication> --> Llama a main
 
+En el core1, que es donde se usan las interrupciones, veo cosas intereantes:
+
+```asm
+10000138 <main_Core1>:
+[...]
+1000015c:	    08000793          	li	a5,128
+10000160:	    3047a073          	csrs	mie,a5
+10000164:	    30046073          	csrsi	mstatus,8
+[...]
+```
+
+Esto es lo que hace el codigo:
+
+```asm
+li a5,0x80
+csrs mie,a5      #--- Set MTIE: Timer interrupt enable
+csrsi mstatus,8  #--- Activar bit MPIE: Previous interrupt enable
+```
 
 
 (TODO)  
