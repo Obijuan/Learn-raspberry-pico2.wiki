@@ -7386,7 +7386,11 @@ En este fichero está la inicialización directamente en ensamblador. Está guay
 
 /home/obijuan/Develop/Blinky_Pico2_dual_core_nosdk/Code/Startup/Core/RISC-V/boot.s
 
+Las dependencias son las siguientes:
 
+```
+boot.s --> Startup.c --> main.c
+```
 
 (TODO)  
 
