@@ -6840,7 +6840,7 @@ Este es el resultado:
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-12-img01-tio-csr.png)  
 
-## Ejemplo 32-trap
+## Ejemplo 32-trap (No resuelto) 
 
 Es el momento de empezar con las interrupciones. Lo primero es documentarse. Vamos a comenzar con las interrupciones software. Lo primero es activar el bit msie del registro mie a 1:  mie.msie = 1
 
@@ -7035,9 +7035,21 @@ En el runtime init se llama a esta una función que activa las interrupciones. E
 10001488:	8082                	ret
 ```
 
-Post a analizar: https://forums.raspberrypi.com/viewtopic.php?t=382741
-Analizar este ejemplo también: https://github.com/raspberrypi/pico-examples/blob/master/gpio/hello_gpio_irq/hello_gpio_irq.c
-Estudiar esto: https://github.com/Chalandi/Blinky_Pico2_dual_core_nosdk/blob/master/Code/Startup/Core/RISC-V/boot.s
+# 2025-05-13
+
+## 31-Trap
+
+No tengo claro como seguir. Así que voy a decantarme por buscar un ejemplo en C de interrupciones, desensamblarlo y estudiarlo. 
+
+Voy a estudiar este enlace: https://github.com/Chalandi/Blinky_Pico2_dual_core_nosdk/tree/master
+
+
+
+(TODO)  
+
+Post a analizar: https://forums.raspberrypi.com/viewtopic.php?t=382741  
+Analizar este ejemplo también: https://github.com/raspberrypi/pico-examples/blob/master/gpio/hello_gpio_irq/hello_gpio_irq.c  
+
 
 (TODO)  
 * Lectura del temporizador del riscv
@@ -7060,3 +7072,5 @@ Estudiar esto: https://github.com/Chalandi/Blinky_Pico2_dual_core_nosdk/blob/mas
 * 👍Bare Metal Raspberry PI Pico 2: https://github.com/dougsummerville/Bare-Metal-Raspberry-Pi-Pico-2
 * 👍 Recursos sobre RISC-V y sistemas empotrados: https://five-embeddev.com/  
 * 👍RISC-V Bare metal programming. It's a Trap!: https://www.vociferousvoid.org/index.php/2019/12/10/risc-v-bare-metal-programming-chapter-5-its-a-trap/
+* Bare-metal programming on RP2350 dual-core ARM Cortex-m33/RISC-V Hazard3 (non-SDK): https://github.com/Chalandi/Blinky_Pico2_dual_core_nosdk/tree/master
+
