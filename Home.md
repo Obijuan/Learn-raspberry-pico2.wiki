@@ -7277,6 +7277,58 @@ csrs mie,a5      #--- Set MTIE: Timer interrupt enable
 csrsi mstatus,8  #--- Activar bit MPIE: Previous interrupt enable
 ```
 
+Y esta es la rutina de atencion a la interrupción
+
+```asm
+100001cc <Isr_MachineTimerInterrupt>:
+100001cc:	fe010113          	addi	sp,sp,-32
+100001d0:	00a12e23          	sw	a0,28(sp)
+100001d4:	00b12c23          	sw	a1,24(sp)
+100001d8:	00c12a23          	sw	a2,20(sp)
+100001dc:	00d12823          	sw	a3,16(sp)
+100001e0:	00e12623          	sw	a4,12(sp)
+100001e4:	00f12423          	sw	a5,8(sp)
+100001e8:	01012223          	sw	a6,4(sp)
+100001ec:	01112023          	sw	a7,0(sp)
+100001f0:	200007b7          	lui	a5,0x20000
+100001f4:	0047a783          	lw	a5,4(a5) # 20000004 <pMTIME>
+100001f8:	0007a703          	lw	a4,0(a5)
+100001fc:	0047a783          	lw	a5,4(a5)
+10000200:	200006b7          	lui	a3,0x20000
+10000204:	0006a803          	lw	a6,0(a3) # 20000000 <pMTIMECMP>
+10000208:	08f0d537          	lui	a0,0x8f0d
+1000020c:	18050513          	addi	a0,a0,384 # 8f0d180 <__STACK_SIZE_CORE0+0x8f0c980>
+10000210:	00000593          	li	a1,0
+10000214:	00a70633          	add	a2,a4,a0
+10000218:	00060893          	mv	a7,a2
+1000021c:	00e8b8b3          	sltu	a7,a7,a4
+10000220:	00b786b3          	add	a3,a5,a1
+10000224:	00d887b3          	add	a5,a7,a3
+10000228:	00078693          	mv	a3,a5
+1000022c:	00060713          	mv	a4,a2
+10000230:	00068793          	mv	a5,a3
+10000234:	00e82023          	sw	a4,0(a6)
+10000238:	00f82223          	sw	a5,4(a6)
+1000023c:	d00007b7          	lui	a5,0xd0000
+10000240:	0287a683          	lw	a3,40(a5) # d0000028 <__CORE1_STACK_TOP+0xaffff018>
+10000244:	d00007b7          	lui	a5,0xd0000
+10000248:	02000737          	lui	a4,0x2000
+1000024c:	00e6e733          	or	a4,a3,a4
+10000250:	02e7a423          	sw	a4,40(a5) # d0000028 <__CORE1_STACK_TOP+0xaffff018>
+10000254:	00000013          	nop
+10000258:	01c12503          	lw	a0,28(sp)
+1000025c:	01812583          	lw	a1,24(sp)
+10000260:	01412603          	lw	a2,20(sp)
+10000264:	01012683          	lw	a3,16(sp)
+10000268:	00c12703          	lw	a4,12(sp)
+1000026c:	00812783          	lw	a5,8(sp)
+10000270:	00412803          	lw	a6,4(sp)
+10000274:	00012883          	lw	a7,0(sp)
+10000278:	02010113          	addi	sp,sp,32
+1000027c:	30200073          	mret
+```
+
+Es curioso porque la rutina de atención a la interrupción NO usa ningún csr...
 
 (TODO)  
 
