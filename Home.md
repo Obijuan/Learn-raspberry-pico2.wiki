@@ -7067,6 +7067,8 @@ obijuan@JANEL:~/Develop/Blinky_Pico2_dual_core_nosdk/Output$
 
 Lo primero es cargarlo en la pico, ver qué ocurre
 
+OK... he conseguido cargarlo y que funcione. El LED parpadea. Y se supone que mediante interrupciones... PERO por alguna razón que desconozco, no siempre arranca. Le doy al reset y NO arranca siempre... esto es complicado de gestionar.... Me da poca confianza la verdad
+
 
 
 (TODO)  
