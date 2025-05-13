@@ -7037,7 +7037,7 @@ En el runtime init se llama a esta una función que activa las interrupciones. E
 
 # 2025-05-13
 
-## 31-Trap
+## 32-Traps
 
 No tengo claro como seguir. Así que voy a decantarme por buscar un ejemplo en C de interrupciones, desensamblarlo y estudiarlo. 
 
