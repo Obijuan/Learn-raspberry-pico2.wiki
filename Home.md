@@ -7166,6 +7166,32 @@ void Isr_MachineTimerInterrupt(void)
 
 Voy a ir poco a poco entendiendo el código ensamblador. Lo he compilado sin la extensión C, y ha funcionado. Voy a eliminar algunas extensiones más, para no encontrar instrucciones "raras"
 
+Lo primero que vemos es que la tabla de vectores de interrupción está en la primera dirección de la FLASH. El primero está en la dirección 0, el siguiente en la 0xC, luego en la 0x1C y por último 0x2C. El primer vector es de las excepciones. El siguiente no está definido (yo creo que es el de las interrupciones software). Luego el del Timer y por último el de las interrupciones externas. 4 en total. Cada parte de la tabla ocupa 16 bytes
+
+```asm
+10000000 <_VectoredInterruptVectorTable>:
+10000000:	4a10006f          	j	10000ca0 <AllExceptionsHandler>
+10000004:	48d0006f          	j	10000c90 <Isr_UndefinedHandler>
+10000008:	4890006f          	j	10000c90 <Isr_UndefinedHandler>
+1000000c:	4a10006f          	j	10000cac <UndefinedHandler>
+10000010:	4810006f          	j	10000c90 <Isr_UndefinedHandler>
+10000014:	47d0006f          	j	10000c90 <Isr_UndefinedHandler>
+10000018:	4790006f          	j	10000c90 <Isr_UndefinedHandler>
+1000001c:	1b00006f          	j	100001cc <Isr_MachineTimerInterrupt>
+10000020:	4710006f          	j	10000c90 <Isr_UndefinedHandler>
+10000024:	46d0006f          	j	10000c90 <Isr_UndefinedHandler>
+10000028:	4690006f          	j	10000c90 <Isr_UndefinedHandler>
+1000002c:	4890006f          	j	10000cb4 <Isr_MachineExternalInterrupt>
+
+Lo que viene a continuación es muy interesante. Son los vectores de interrupción del core0 y del core1! Esto no tengo ni idea de lo que es... Hay almacenadas 2 direcciones. Una en la flash y otra en la ram...
+
+10000030 <__INTVECT_Core0>:
+10000030:	0810 2000 0c30 1000                         ... 0...
+
+10000038 <__INTVECT_Core1>:
+10000038:	1010 2000 0c60 1000
+```
+
 (TODO)  
 
 Post a analizar: https://forums.raspberrypi.com/viewtopic.php?t=382741  
