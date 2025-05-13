@@ -7229,6 +7229,7 @@ csrw mtvec, t0    #-- Configurar el vector de interrupciones del core0
 jal startup_init  #-- Seguir inicializando cosas
 ```
 
+La inicialización del core1 es similar. LA TABLA DE VECTORES DE INTERRUPCIÓN ES LA MISMA!
 
 
 
