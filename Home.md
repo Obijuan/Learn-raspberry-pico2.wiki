@@ -7396,6 +7396,7 @@ boot.s --> Startup.c --> main.c
 
 ## 32-Traps 
 
+Sigo con el plan... mierda... estoy en el peor escenario posible... Ya tengo el programa entero en ensamblador. Lo ensamblo, lo cargo y nada... no consigo que funcione.....
 
 
 
