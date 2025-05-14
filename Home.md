@@ -7400,6 +7400,8 @@ Sigo con el plan... mierda... estoy en el peor escenario posible... Ya tengo el 
 
 Estoy encendiendo el LED desde el comienzo, para ver en qué parte PETA... de momento parece que tras la función Startup_InitSystemClock ya empieza a hacer cosas raras...
 
+Tras muchas horas de depuración... HE LLEGADO A ALGO!! Por motivos que desconozco, el programa actual (sandbox) ejecuta una rutina de atención a las interrupciones que hace parpadear un led (dentro de ella). Ahora bien, no sé si es una interrupción, o una excepción o que. Parece que al darle al reset o arrancar se genera una trap... Al cargar desde el bootloader se ejecuta el programa principal, pero al darle al reset salta la interrupción... Tengo que investigar más....
+
 -------
 
 (TODO)  
