@@ -7398,7 +7398,7 @@ boot.s --> Startup.c --> main.c
 
 Sigo con el plan... mierda... estoy en el peor escenario posible... Ya tengo el programa entero en ensamblador. Lo ensamblo, lo cargo y nada... no consigo que funcione.....
 
-
+Estoy encendiendo el LED desde el comienzo, para ver en qué parte PETA... de momento parece que tras la función Startup_InitSystemClock ya empieza a hacer cosas raras...
 
 -------
 
