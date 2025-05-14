@@ -7037,7 +7037,7 @@ En el runtime init se llama a esta una función que activa las interrupciones. E
 
 # 2025-05-13
 
-## 32-Traps
+## 32-Traps (No resuelto)
 
 No tengo claro como seguir. Así que voy a decantarme por buscar un ejemplo en C de interrupciones, desensamblarlo y estudiarlo. 
 
@@ -7391,6 +7391,15 @@ Las dependencias son las siguientes:
 ```
 boot.s --> Startup.c --> main.c
 ```
+
+# 2025-05-14
+
+## 32-Traps 
+
+
+
+
+-------
 
 (TODO)  
 
