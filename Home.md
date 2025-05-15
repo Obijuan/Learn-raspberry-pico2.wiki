@@ -7588,6 +7588,16 @@ El registro fuente se puede sustituir por un valor inmediato de 5 bits. Se tiene
 * **READ, SET IMM**, `csrrs rd, reg, imm`
 * **READ, CLEAR IMM**, `csrrc rd, reg, imm`
 
+Las operaciones de Lectura, Escritura, Set y Clr se pueden realizar de manera independiente usando pseudoinstrucciones
+
+* **READ**, `csrr rd, reg`: Lectura de un registro
+* **WRITE**, `csrw reg, rs`: Escritura
+* **WRITE IMM**, `csrwi reg, imm`: Escritura inmediata
+* **SET**, `csrs reg, rs`: Poner bits a 1 (los indicados por el registro rs)
+* **SET IMM**, `csrsi reg, imm`: Poner bits a 1 (los indicados por el numero imm de 5 bits)
+* **CLR**, `csrc reg, rs`: Poner bits a 0 (los indicados por el registro rs)
+* **CLR IMM**, `csrci reg, imm`: Poner bits a 0 (los indicados por el numero imm de 5 bits)
+
 En este ejemplo se muestra el funcionamiento:
 
 ```asm
@@ -7668,6 +7678,38 @@ main:
     csrrs zero, mscratch, t0
     PRINT_MSCRATCH
 
+    #-------------- PseudoInstrucciones
+    #---- WRITE IMM
+    csrwi mscratch, 0x5
+
+    #---- READ
+    csrr a0, mscratch
+    jal print_0x_hex32
+    NL
+
+    #--- WRITE
+    li t0, 0xCAFEBACA
+    csrw mscratch, t0 
+    PRINT_MSCRATCH
+
+    #-- SET IMM
+    csrsi mscratch, 0x5
+    PRINT_MSCRATCH
+
+    #-- SET
+    li t0, 0x30000000
+    csrs mscratch, t0
+    PRINT_MSCRATCH
+
+    #-- CLEAR IMM
+    csrci mscratch, 0x5
+    PRINT_MSCRATCH
+
+    #-- CLEAR
+    li t0, 0x30000000
+    csrc mscratch, t0
+    PRINT_MSCRATCH
+
 #-- HALT!
 halt:    j .
 ```
@@ -7682,7 +7724,15 @@ Esta es la salida en la consola:
 0xFFFFFFFF
 0x0FFFFFF0
 0xCFFFFFF0
+0x00000005
+0xCAFEBACA
+0xCAFEBACF
+0xFAFEBACF
+0xFAFEBACA
+0xCAFEBACA
 ```
+
+## 35-traps
 
 -------
 
