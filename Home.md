@@ -7455,6 +7455,20 @@ isr:
 
 Las excepciones se producen cuando se ejecuta una instrucción ilegal, se accede a una dirección no alineada o se ejecuta un ecall. Son cosas que no se pueden enmascarar. Se producen aunque las interrupciones estén deshabilitadas. Lo único que hay que hacer para que funcionen es establecer el vector de interrupción en el registro **mtvec**
 
+HE ENCONTRADO EL FALLO!!! Madre mía... no me lo puedo creer... la propia rutina print_mtvec ESTA MODIFICANDO EL REGISTROS!!!  Al leerlo lo estoy modificando!!! Y Claro, se lee y se imprime correctamente. Y pienso que tiene ese valor... pero en realidad lo ha modificado. Se comprueba fácilmente llamando a la rutina dos veces... y se obteiene esto:
+
+```bash
+MTVEC: 0x1000005C  (Trap handler base address)
+  BASE:  0x1000005C (Trap vector address)
+  MODE:  00 (Trap mode)
+MTVEC: 0x00000000  (Trap handler base address)
+  BASE:  0x00000000 (Trap vector address)
+  MODE:  00 (Trap mode)
+```
+
+La segunda vez tiene 0!!!!!!
+
+
 
 -------
 
