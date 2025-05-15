@@ -8061,4 +8061,4 @@ Analizar este ejemplo también: https://github.com/raspberrypi/pico-examples/blo
 * 👍 Recursos sobre RISC-V y sistemas empotrados: https://five-embeddev.com/  
 * 👍RISC-V Bare metal programming. It's a Trap!: https://www.vociferousvoid.org/index.php/2019/12/10/risc-v-bare-metal-programming-chapter-5-its-a-trap/
 * Bare-metal programming on RP2350 dual-core ARM Cortex-m33/RISC-V Hazard3 (non-SDK): https://github.com/Chalandi/Blinky_Pico2_dual_core_nosdk/tree/master
-
+* The Adventures of OS: Making a RISC-V Operating System using Rust: https://osblog.stephenmarz.com/index.html
