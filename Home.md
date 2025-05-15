@@ -7468,6 +7468,7 @@ MTVEC: 0x00000000  (Trap handler base address)
 
 La segunda vez tiene 0!!!!!!
 
+El problema de raiz es que no se manejar todavía las instrucciones csr... Creo que debería primero practicar con ellas...
 
 
 -------
