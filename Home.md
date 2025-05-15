@@ -7570,7 +7570,119 @@ trap_handle:
 
 ## 34-csr
 
+Voy a leer más sobre las instrucciones para manejo de los csr. Tengo que entenderlas perfectamente
 
+Todas estas instrucciones SON ATOMICAS. Realizan dos operaciones a la vez sobre un registro de control. La lectura se realiza sobre un registro destino (rd), que puede ser `zero`. En ese caso la lectura se ignora: es decir, no se hace lectura, solo se hace la otra operación
+
+* **READ + WRITE**: `csrrw rd, reg, rs`:  Se hacen estas transferencias: 
+  rd = reg
+  reg = rs
+  La forma que tengo de entender mejor esta instrucción es dibujarla así:   rd <-- reg <-- rs  (como si fuesen registro de desplazamiento a la izquierda)
+
+* **READ + SET**: `csrrs rd, reg, rs`: En este caso el registro fuente hace de máscara. Los bits indicados en rs se ponen a 1 en reg
+* **READ + CLR**: `csrrc rd, reg, rs`: Los bits indicados en rs se ponen a 0
+
+El registro fuente se puede sustituir por un valor inmediato de 5 bits. Se tienen las siguientes 3 instrucciones:
+
+* **READ, WRITE INMM**, `csrrw rd, reg, imm`
+* **READ, SET IMM**, `csrrs rd, reg, imm`
+* **READ, CLEAR IMM**, `csrrc rd, reg, imm`
+
+En este ejemplo se muestra el funcionamiento:
+
+```asm
+#---------------------------
+#-- Funciones de interfaz
+#---------------------------
+.global _start   #-- Punto de entrada
+
+.include "riscv.h"
+.include "regs.h"
+.include "delay.h"
+.include "uart.h"
+.include "ansi.h"
+
+.macro PRINT_MSCRATCH
+    csrrs a0, mscratch, zero
+    jal print_0x_hex32
+    NL
+.endm
+
+.section .text
+
+# -- Punto de entrada
+_start:
+
+    #-- Acciones de arranque
+    la sp, __stack_top
+    jal runtime_init
+
+main:
+    #-- Configurar perifericos
+    jal led_init
+    jal uart_init
+
+    CLS
+
+    #---------- Instrucciones CSR con valores inmediatos
+
+    #-- Escribir un valor inmediato en el 
+    #-- registro scratch (registro temporal)
+    #-- Solo se pueden escribir valores inmediatos
+    #-- de 5 bits
+    csrrwi zero, mscratch, 0x1F
+
+    #-- Leer el registro scratch y mostrarlo
+    #-- Se usa READ-SET, pero como el registro fuente
+    #-- es zero, no se modifica scratch
+    csrrs a0, mscratch, zero
+    jal print_0x_hex32
+    NL
+
+    #-- Borrar el bit 0
+    csrrci zero, mscratch, 1
+    PRINT_MSCRATCH
+
+    #-- Borrar bits 1 y 2
+    csrrci zero, mscratch, BIT1 | BIT2
+    PRINT_MSCRATCH
+
+    #-- Activar bits 0, 1 y 2
+    csrrsi zero, mscratch, BIT0 | BIT1 | BIT2
+    PRINT_MSCRATCH
+
+    #---------- Instrucciones CSR con registro fuente
+
+    #-- Escribir el valor 0xFFFFFFFF
+    li t0, -1
+    csrrw zero, mscratch, t0
+    PRINT_MSCRATCH
+
+    #-- Borrar bits
+    li t0, BIT31 | BIT30 | BIT29 | BIT28 | BIT3 | BIT2 | BIT1 | BIT0
+    csrrc zero, mscratch, t0
+    PRINT_MSCRATCH
+
+    #-- Activar bits
+    li t0, BIT31 | BIT30
+    csrrs zero, mscratch, t0
+    PRINT_MSCRATCH
+
+#-- HALT!
+halt:    j .
+```
+
+Esta es la salida en la consola:
+
+```
+0x0000001F
+0x0000001E
+0x00000018
+0x0000001F
+0xFFFFFFFF
+0x0FFFFFF0
+0xCFFFFFF0
+```
 
 -------
 
