@@ -7455,6 +7455,8 @@ isr:
 
 Las excepciones se producen cuando se ejecuta una instrucción ilegal, se accede a una dirección no alineada o se ejecuta un ecall. Son cosas que no se pueden enmascarar. Se producen aunque las interrupciones estén deshabilitadas. Lo único que hay que hacer para que funcionen es establecer el vector de interrupción en el registro **mtvec**
 
+## 33-Traps
+
 HE ENCONTRADO EL FALLO!!! Madre mía... no me lo puedo creer... la propia rutina print_mtvec ESTA MODIFICANDO EL REGISTROS!!!  Al leerlo lo estoy modificando!!! Y Claro, se lee y se imprime correctamente. Y pienso que tiene ese valor... pero en realidad lo ha modificado. Se comprueba fácilmente llamando a la rutina dos veces... y se obteiene esto:
 
 ```bash
@@ -7469,6 +7471,105 @@ MTVEC: 0x00000000  (Trap handler base address)
 La segunda vez tiene 0!!!!!!
 
 El problema de raiz es que no se manejar todavía las instrucciones csr... Creo que debería primero practicar con ellas...
+
+Este es el programa original, ya arreglado. Así que puedo continuar por donde lo había dejado
+
+```asm
+#---------------------------
+#-- Funciones de interfaz
+#---------------------------
+.global _start   #-- Punto de entrada
+
+.include "riscv.h"
+.include "regs.h"
+.include "delay.h"
+.include "uart.h"
+.include "ansi.h"
+
+.section .text
+
+# -- Punto de entrada
+_start:
+
+    #-- Acciones de arranque
+    la sp, __stack_top
+    jal runtime_init
+
+main:
+    #-- Configurar perifericos
+    jal led_init
+    jal uart_init
+
+    CLS
+
+    #--------- ESTABLECER VECTOR DE INTERRUPCION
+    #------- MTVEC
+    #-- Antes
+    jal print_mtvec
+
+    la t0, trap_handle
+    csrrw zero, mtvec, t0
+
+    #-- Despues
+    jal print_mtvec
+
+    #--------- ACTIVAR LAS INTERRUPCIONES
+    #------- MIE.SIE=1
+    #-- Antes
+    jal print_mie
+
+    #-- mie.msie = 1
+    li t0, BIT3  #-- 0x08
+    csrrw zero, mie, t0
+
+    #-- Despues
+    jal print_mie
+    NL
+
+    #------- MSTATUS.MIE=1
+    #-- Antes
+    jal print_mstatus
+
+    li t0, 0x1808
+    csrrw zero, mstatus, t0
+
+    #-- Despues
+    jal print_mstatus
+
+    #-------- MIP.MSIP=1
+    #-- Antes
+    jal print_mip
+
+    li t0, BIT3
+    csrrw zero, mip, t0
+
+    jal print_mip
+
+    #--- GENERAR INTERRUPCION!!
+    li t0, 1
+    lw t1, 0(t0)  #-- TRAP! Lectura de una direccion NO alineada
+    ecall
+
+loop: 
+
+    #-- Esperar
+    DELAY_MS 200
+
+    #-- Cambiar de estado el LED
+    jal led_toggle
+
+    j loop
+    
+trap_handle:
+    #-- Encender el LED
+    li t0, GPIO_OUT_SET
+    li t1, BIT25    #-- Activar el bit 25
+    sw t1, 0(t0)
+    j .
+```
+
+## 34-csr
+
 
 
 -------
