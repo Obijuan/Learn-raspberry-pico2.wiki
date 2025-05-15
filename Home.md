@@ -7402,6 +7402,11 @@ Estoy encendiendo el LED desde el comienzo, para ver en qué parte PETA... de mo
 
 Tras muchas horas de depuración... HE LLEGADO A ALGO!! Por motivos que desconozco, el programa actual (sandbox) ejecuta una rutina de atención a las interrupciones que hace parpadear un led (dentro de ella). Ahora bien, no sé si es una interrupción, o una excepción o que. Parece que al darle al reset o arrancar se genera una trap... Al cargar desde el bootloader se ejecuta el programa principal, pero al darle al reset salta la interrupción... Tengo que investigar más....
 
+# 2025-05-14
+
+## 32-Traps
+
+
 -------
 
 (TODO)  
