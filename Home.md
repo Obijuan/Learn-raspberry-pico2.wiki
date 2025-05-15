@@ -8044,11 +8044,8 @@ Analizar este ejemplo también: https://github.com/raspberrypi/pico-examples/blo
 
 (TODO)  
 * Lectura del temporizador del riscv
-* Estudiar los registros para activar las excepciones y el gestor de excepciones
 * Objetivo: Programa normal que parpadea led. Se fuerza excepcion. El gestor parpadea led a mayor frecuencia
 * Conexion de 2 leds. Un led parpadea. Cuando el timer genera una interrupcion, se cambia el estado del otro led
-* Implementar llamas al sistema (ecall)
-* Implementar puntos ruptura (ebreak)
 * Kernel de multiplexacion de 2 threads: Cada uno parpadea un led. Cada thread parpadea el led un ratito y llama al servicio de cambio de contexto, que activa el siguiente thread. Este parpadea su led y devuelve control al thread 1
 * Kernel de multiplexacion de 2 threads: Lo mismo, pero ahora el cambio se hace con las interrupciones del temporizador del riscv. Se conmuta de un thread a otro
 
