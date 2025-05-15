@@ -7453,6 +7453,7 @@ isr:
     jal led_blinky2
 ```
 
+Las excepciones se producen cuando se ejecuta una instrucción ilegal, se accede a una dirección no alineada o se ejecuta un ecall. Son cosas que no se pueden enmascarar. Se producen aunque las interrupciones estén deshabilitadas. Lo único que hay que hacer para que funcionen es establecer el vector de interrupción en el registro **mtvec**
 
 
 -------
@@ -7465,7 +7466,6 @@ Analizar este ejemplo también: https://github.com/raspberrypi/pico-examples/blo
 
 (TODO)  
 * Lectura del temporizador del riscv
-* Forzar una excepción: instruccion invalida, error alineamiento... Comprobar que el programa deja de ejecutarse
 * Estudiar los registros para activar las excepciones y el gestor de excepciones
 * Objetivo: Programa normal que parpadea led. Se fuerza excepcion. El gestor parpadea led a mayor frecuencia
 * Conexion de 2 leds. Un led parpadea. Cuando el timer genera una interrupcion, se cambia el estado del otro led
