@@ -8322,7 +8322,9 @@ Quiero dar acceso RWX a una región que empiece en 0x1000_0000 y llegue al menos
 
 Voy a leer este artículo: https://incoresemi.com/risc-v-memory-protection-diving-deep-into-the-complexities/
 
+Le he preguntado a chatgpt, me dice que hay que meter el valor 0x05FFFFFF en el registro de address0, y 0x1F en el de configuración
 
+Voy a hacer la prueba...
 
 
 
