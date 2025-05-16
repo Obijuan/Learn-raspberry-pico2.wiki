@@ -8169,6 +8169,10 @@ Leyendo la documentación de este apartado: "3.8.3.3. Accesses Spanning Multiple
 
 PMP = Physical Memory Protection
 
+Lo que se me ocurre es encontrar los registros de configuración de las regiones e imprimirlos, a ver qué valores tienen, a ver si saco algo en claro
+
+En la causa de la excepción en modo usuario (1), la documentación de la pico2 dice: "INSTR_FAULT: Instruction access fault. Instruction fetch failed a PMP check, or encountered a downstream bus fault, and then passed the point of
+no speculation.". Me quedo con la primera parte: La captura de la instrucción no pasó la comprobación de protección de memoria física... Por ello tengo que ver el valor de estos registros
 
 
 -------
