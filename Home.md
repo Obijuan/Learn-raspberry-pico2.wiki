@@ -8177,6 +8177,94 @@ no speculation.". Me quedo con la primera parte: La captura de la instrucción n
 Voy a leer sobre la protección de memoria, en el datasheet: "3.8.3. Memory Protection" (Pag. 279).   
 Estos son algunos de los registros: PMPADDR0 y PMPCFG0. Voy a imprimir su valor a ver si saco algo en claro
 
+Lo primero es ver los registros de configuración. Se muestran con estes programa:
+
+```asm
+#---------------------------
+#-- Funciones de interfaz
+#---------------------------
+.global _start   #-- Punto de entrada
+
+.include "riscv.h"
+.include "regs.h"
+.include "delay.h"
+.include "uart.h"
+.include "ansi.h"
+
+.section .text
+
+# -- Punto de entrada
+_start:
+
+    #-- Acciones de arranque
+    la sp, __stack_top
+    jal runtime_init
+
+main:
+    #-- Configurar perifericos
+    jal led_init
+    jal uart_init
+
+    CLS
+
+    #---- Mostrar registro PMPADDR0
+    PRINT "PMPADDR0: "
+    csrr a0, pmpaddr0
+    jal print_0x_hex32
+    NL
+
+    #---- Mostrar registro PMPCFG0
+    PRINT "PMPCFG0:  "
+    csrr a0, pmpcfg0
+    jal print_0x_hex32
+    NL
+
+    #---- Mostrar registro PMPCFG1
+    PRINT "PMPCFG1:  "
+    csrr a0, pmpcfg1
+    jal print_0x_hex32
+    NL
+
+    #---- Mostrar registro PMPCFG2
+    PRINT "PMPCFG2:  "
+    csrr a0, pmpcfg2
+    jal print_0x_hex32
+    NL
+
+    #---- Mostrar registro PMPCFG3
+    PRINT "PMPCFG3:  "
+    csrr a0, pmpcfg3
+    jal print_0x_hex32
+    NL
+
+    j .
+```
+
+Este es el resultado:
+
+```bash
+PMPADDR0: 0x00000003
+PMPCFG0:  0x00000000
+PMPCFG1:  0x00000000
+PMPCFG2:  0x001F1F1F
+PMPCFG3:  0x00000000
+```
+
+Los registros de configuración 0,1 y 3 están a 0. Esto significa que la protección NO está habilitada  
+PERO Sí para el registro de configuración 2. Se definen las regiones de la 8 a la 11
+Analizamos los bits:
+
+L Res A  R W X L Res  A R W X L  Res A  R W X L  Res   A  R W X
+0_00__00_0_0_0_0_00__11_1_1_1_0__00__11_1_1_1_0___00___11_1_1_1
+
+Las 4 regiones tienen todas permisos de Ejecución, Lectura y Escritura
+
+R8_A: 11. Modo NAPOT: Naturally aligned power-of-two (8 bytes to 4 GiB)
+R8_R: 1. Permiso de lectura
+R8_W: 1. Permiso de escritura
+R8_X: 1. Permiso de ejecución. Región 8
+
+
 
 -------
 
