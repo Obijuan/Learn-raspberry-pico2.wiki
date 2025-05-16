@@ -8308,7 +8308,21 @@ PMPADDR11: 0x00000000
 ```
 
 Ahora hay que saber a qué direcciones se corresponden esos valores
+Según leo en la documentación, la región 8 se corresponde con las direcciones de la ROM:  0x00000000 through 0x0fffffff, justo antes de la flash. Hay más información en la página 322
 
+La región 9 da acceso a los periféricos: 0x40000000 through 0x5fffffff
+
+La región 10 da acceso a este rango: 0xd0000000 through 0xdfffffff  (Sio)
+
+La región 11 NO está implementada
+
+Así que, el modo usuario tiene permisos para acceder a la rom, periféricos y sio. La pregunta es... qué pasa por defecto? Se tiene acceso o no?. Lo que tendría que intentar configurar es dar acceso explícito rwx a la flash... ¿Cómo lo hago?
+
+
+
+
+
+ ACCESSCTRL
 -------
 
 (TODO)  
