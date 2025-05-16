@@ -8174,6 +8174,9 @@ Lo que se me ocurre es encontrar los registros de configuración de las regiones
 En la causa de la excepción en modo usuario (1), la documentación de la pico2 dice: "INSTR_FAULT: Instruction access fault. Instruction fetch failed a PMP check, or encountered a downstream bus fault, and then passed the point of
 no speculation.". Me quedo con la primera parte: La captura de la instrucción no pasó la comprobación de protección de memoria física... Por ello tengo que ver el valor de estos registros
 
+Voy a leer sobre la protección de memoria, en el datasheet: "3.8.3. Memory Protection" (Pag. 279).   
+Estos son algunos de los registros: PMPADDR0 y PMPCFG0. Voy a imprimir su valor a ver si saco algo en claro
+
 
 -------
 
