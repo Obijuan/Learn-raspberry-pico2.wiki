@@ -8033,6 +8033,15 @@ TIPO: Excepcion
 FALLO EN INSTRUCCION
 0x10000148
 ```
+# 2025-05-16
+
+## Modo usuario (no resuelto)
+
+El paso al modo usuario no lo tengo resuelto. Como hemos visto, al ejecutar el mret para empezar a ejecutar en modo usaurio, se produce una excepción... No tengo claro lo que hes... pero tengo una hipótesis: Tal vez en modo usuario NO SE PUEDE EJECUTAR DE LA FLASH. Esto tiene sentido. Para comprobar si esta hiṕotesis es correcta hay habría que especificar una de mepc que esté en la RAM
+
+Para hacerlo fácil, se me ocurre guardar la palabra correspondiente halt (j .) en la ram, y hacer que mepc contenga esta dirección, y comprobar si se produce la excepción o no. Si se produce la excepción, hay que seguir invetigando. Si no se produce entonces ya estaría resuelto el problema
+
+
 
 -------
 
