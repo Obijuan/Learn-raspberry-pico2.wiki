@@ -8105,6 +8105,67 @@ Ahora lo modificamos para ejecutar el código en RAM (Dir. 0x20000000)
 
 El código máquina de halt es: 0x0000006f
 
+Este es el programa:
+
+```asm
+#---------------------------
+#-- Funciones de interfaz
+#---------------------------
+.global _start   #-- Punto de entrada
+
+.include "riscv.h"
+.include "regs.h"
+.include "delay.h"
+.include "uart.h"
+.include "ansi.h"
+
+.section .text
+
+# -- Punto de entrada
+_start:
+
+    #-- Acciones de arranque
+    la sp, __stack_top
+    jal runtime_init
+
+    #-- Establecer el vector de interrupcion
+    la t0, isr
+    csrw mtvec, t0
+
+main:
+    #-- Configurar perifericos
+    jal led_init
+    jal uart_init
+
+    #-- Almacenar "j ." en la dirección de la RAM (0x2000_0000)
+    li t0, 0x20000000
+    li t1, 0x0000006f  #-- Instruccion j .
+    sw t1, 0(t0)
+
+    # Configurar el valor del registro mepc: dirección de entrada del modo usuario
+    csrw mepc, t0
+
+    # Limpiar y establecer el bit MPP en mstatus para seleccionar modo usuario (00)
+    csrr t1, mstatus   # Leer mstatus
+    li t2, ~0x1800     # MPP está en bits 11:12 (0b11 << 11 = 0x1800)
+
+    and t1, t1, t2      # Limpiar los bits MPP (establecerlos a 00 = U-mode)
+    csrw mstatus, t1    # Escribir de nuevo en mstatus
+
+    # Saltar al modo usuario
+    mret                     # Retorno desde modo máquina → salta a mepc en modo usuario
+
+#------------------------------------------
+#-- Rutina de atencion a la interrupcion 
+#------------------------------------------
+#-- En caso de excepcion el LED parpadea rapidamente
+isr:
+    jal led_blinky3
+```
+
+Al ejecutarlo se activa también la excepción.... En principio entonces el problema NO es debido a esto... así que nada... hay que leer más documentación....
+
+
 -------
 
 (TODO)  
