@@ -8257,12 +8257,12 @@ Analizamos los bits:
 L Res A  R W X L Res  A R W X L  Res A  R W X L  Res   A  R W X
 0_00__00_0_0_0_0_00__11_1_1_1_0__00__11_1_1_1_0___00___11_1_1_1
 
-Las 4 regiones tienen todas permisos de Ejecución, Lectura y Escritura
+Las 4 regiones tienen todas permisos de Ejecución, Lectura y Escritura  
 
-R8_A: 11. Modo NAPOT: Naturally aligned power-of-two (8 bytes to 4 GiB)
-R8_R: 1. Permiso de lectura
-R8_W: 1. Permiso de escritura
-R8_X: 1. Permiso de ejecución. Región 8
+R8_A: 11. Modo NAPOT: Naturally aligned power-of-two (8 bytes to 4 GiB)  
+R8_R: 1. Permiso de lectura  
+R8_W: 1. Permiso de escritura  
+R8_X: 1. Permiso de ejecución. Región 8  
 
 
 
