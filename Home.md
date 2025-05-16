@@ -8577,7 +8577,7 @@ Pero ahora se ha abierto otro problema: ¿Cómo encender el LED desde el modo de
 
 ## 38-led-u-mode
 
-¡Ya he conseguido encender el led en el modo usuario! He tenido que activar los permisos en un registro de la zona ACCESSCTRL_UART0
+¡Ya he conseguido encender el led en el modo usuario! He tenido que activar los permisos en un registro de la zona ACCESSCTRL
 
 Este es el código:
 
