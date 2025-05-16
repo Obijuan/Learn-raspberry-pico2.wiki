@@ -8436,6 +8436,22 @@ user_mode_entry:
 
 Sin embargo el LED NO SE ENCIENDE!! ¿Qué cojones se está ejecutando?. En la excepción no entra... He estado probando y probando y no consigo encontrar nada...
 
+La sensación que tengo es que sí que estoy en modo usuario y que por la razon que sea, el LED no se enciende. Tal vez porque tampoco tenga permisos para encender... aunque si fuese por eso debería saltar una excepción por intentar acceder a algo que no se puede acceder
+
+En cualquier caso, si añado una instrucción privilegiada desde este "modo usuario"... sí que salta la excepción
+
+```asm
+# Código en modo usuario
+user_mode_entry:
+    jal led_on
+    csrw mtvec, zero
+    j .
+```
+
+Y además lo he puesto tras el led... por lo que parece que sí ejecuta las instrucciones del LED pero no se enciende. Luego ejecuta la instrucción privilegiada y salta la excepción
+
+Se ocurre que dentro de la excepción voy a imprimir el registro mstatus, para ver sus campos
+
 TODO....
 
 
