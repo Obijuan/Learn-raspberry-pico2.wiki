@@ -8200,3 +8200,4 @@ Analizar este ejemplo también: https://github.com/raspberrypi/pico-examples/blo
 * Bare-metal programming on RP2350 dual-core ARM Cortex-m33/RISC-V Hazard3 (non-SDK): https://github.com/Chalandi/Blinky_Pico2_dual_core_nosdk/tree/master
 * The Adventures of OS: Making a RISC-V Operating System using Rust: https://osblog.stephenmarz.com/index.html
 * run Linux on the RISC-V cores of the Raspberry Pi Pico 2’s RP2350: https://www.xda-developers.com/linux-risc-v-cores-raspberry-pi-pico-2-rp2350/
+* RISC-V Memory Protection: Diving Deep into the Complexities: https://incoresemi.com/risc-v-memory-protection-diving-deep-into-the-complexities/
