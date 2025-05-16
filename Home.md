@@ -8328,6 +8328,11 @@ Le he preguntado a chatgpt, me dice que hay que meter el valor 0x05FFFFFF en el 
 
 Voy a hacer la prueba...
 
+## 37-u-mode
+
+TODO....
+
+
 
 
  ACCESSCTRL
