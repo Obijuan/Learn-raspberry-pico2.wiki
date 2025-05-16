@@ -8254,8 +8254,10 @@ Los registros de configuración 0,1 y 3 están a 0. Esto significa que la protec
 PERO Sí para el registro de configuración 2. Se definen las regiones de la 8 a la 11
 Analizamos los bits:
 
+```
 L Res A  R W X L Res  A R W X L  Res A  R W X L  Res   A  R W X
 0_00__00_0_0_0_0_00__11_1_1_1_0__00__11_1_1_1_0___00___11_1_1_1
+```
 
 Las 4 regiones tienen todas permisos de Ejecución, Lectura y Escritura  
 
@@ -8264,7 +8266,48 @@ R8_R: 1. Permiso de lectura
 R8_W: 1. Permiso de escritura  
 R8_X: 1. Permiso de ejecución. Región 8  
 
+Leemos las direcciones de las regiones 8 a 11, añadiendo estas instrucciones:
 
+```asm
+   #---- Mostrar registro PMPADDR8
+    PRINT "PMPADDR8: "
+    csrr a0, pmpaddr8
+    jal print_0x_hex32
+    NL
+
+    #---- Mostrar registro PMPADDR9
+    PRINT "PMPADDR9: "
+    csrr a0, pmpaddr9
+    jal print_0x_hex32
+    NL
+
+    #---- Mostrar registro PMPADDR10
+    PRINT "PMPADDR10: "
+    csrr a0, pmpaddr10
+    jal print_0x_hex32
+    NL
+
+    #---- Mostrar registro PMPADDR11
+    PRINT "PMPADDR11: "
+    csrr a0, pmpaddr11
+    jal print_0x_hex32
+    NL
+```
+
+Este es el resultado:
+
+```asm
+PMPCFG0:  0x00000000
+PMPCFG1:  0x00000000
+PMPCFG2:  0x001F1F1F
+PMPCFG3:  0x00000000
+PMPADDR8: 0x01FFFFFF
+PMPADDR9: 0x13FFFFFF
+PMPADDR10: 0x35FFFFFF
+PMPADDR11: 0x00000000
+```
+
+Ahora hay que saber a qué direcciones se corresponden esos valores
 
 -------
 
