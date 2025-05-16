@@ -8463,6 +8463,11 @@ MSTATUS: 0x00000000
   MIE:  0  (Interrupt enable)
 ```
 
+Efectivamente venimos del modo usuario!! Estábamos en modo usuario!!
+
+Se me ocurren más pruebas... Desde el modo usuario podría intentar escribir valores en la memoria ram. Y luego desde la excepción hacer un volcado de esa parte de la ram... a ver si están los valores...
+
+
 
 
 TODO....
