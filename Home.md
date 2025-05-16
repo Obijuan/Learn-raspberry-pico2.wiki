@@ -8318,6 +8318,7 @@ La región 11 NO está implementada
 
 Así que, el modo usuario tiene permisos para acceder a la rom, periféricos y sio. La pregunta es... qué pasa por defecto? Se tiene acceso o no?. Lo que tendría que intentar configurar es dar acceso explícito rwx a la flash... ¿Cómo lo hago?
 
+Quiero dar acceso RWX a una región que empiece en 0x1000_0000 y llegue al menos a 0x1000_20fe
 
 
 
