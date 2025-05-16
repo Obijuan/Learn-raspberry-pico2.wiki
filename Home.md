@@ -8575,14 +8575,96 @@ isr:
 
 Pero ahora se ha abierto otro problema: ¿Cómo encender el LED desde el modo de usuario?
 
-## Encendiendo el LED desde modo USUARIO
+## 38-led-u-mode
+
+¡Ya he conseguido encender el led en el modo usuario! He tenido que activar los permisos en un registro de la zona ACCESSCTRL_UART0
+
+Este es el código:
+
+```asm
+#---------------------------
+#-- Funciones de interfaz
+#---------------------------
+.global _start   #-- Punto de entrada
+
+.include "riscv.h"
+.include "regs.h"
+.include "delay.h"
+.include "uart.h"
+.include "ansi.h"
+
+.section .text
+
+# -- Punto de entrada
+_start:
+
+    #-- Acciones de arranque
+    la sp, __stack_top
+    jal runtime_init
+
+    #-- Establecer el vector de interrupcion
+    la t0, isr
+    csrw mtvec, t0
+
+main:
+    #-- Configurar perifericos
+    jal led_init
+    jal uart_init
+
+    CLS
+
+    #-- Establecer permisos para acceder al LED
+    #-- desde el modo usuario
+    li t0, ACCESSCTRL_GPIO_NSMASK0
+    li t1, BIT25
+    sw t1, 0(t0) 
+
+    #-- Configurar los permisos de acceso a la flash
+    li t0, 0x5FFFFFFF
+    csrw pmpaddr0, t0
+
+    li t1, 0x1F
+    csrw pmpcfg0, t1
+
+    #------- PASAR A MODO USUARIO
+
+    #-- Poner a 0 bits del campo MPP
+    #-- Para que el modo de privilegio sea de usuario
+    csrw mstatus, zero
+
+    #-- Meter en mepc la direccion de retorno
+    la t0, user_mode_entry
+    csrw mepc, t0
+
+    #-- Saltar a modo usuario
+    mret 
+
+
+#------------------------------
+# Código en modo usuario
+#------------------------------
+user_mode_entry:
+
+    #-- Encender el LED desde 
+    #-- el modo usuario
+    jal led_on
+    j .
+
+#------------------------------------------
+#-- Rutina de atencion a la interrupcion 
+#------------------------------------------
+isr:
+    jal print_mstatus
+    jal print_mcause
+
+    jal led_blinky3
+```
 
 TODO....
 
 
 
 
- ACCESSCTRL
 -------
 
 (TODO)  
@@ -8592,7 +8674,7 @@ Analizar este ejemplo también: https://github.com/raspberrypi/pico-examples/blo
 
 
 (TODO)  
-* Averiguar cómo pasar a modo usuario...
+* Acceso a la UART desde el modo usuario
 * Lectura del temporizador del riscv
 * Objetivo: Programa normal que parpadea led. Se fuerza excepcion. El gestor parpadea led a mayor frecuencia
 * Conexion de 2 leds. Un led parpadea. Cuando el timer genera una interrupcion, se cambia el estado del otro led
