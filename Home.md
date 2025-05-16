@@ -8165,6 +8165,9 @@ isr:
 
 Al ejecutarlo se activa también la excepción.... En principio entonces el problema NO es debido a esto... así que nada... hay que leer más documentación....
 
+Leyendo la documentación de este apartado: "3.8.3.3. Accesses Spanning Multiple PMP Regions" (Pag. 281), se explica brevemente la excepción de causa (1): fallo de instrucción. Está relacionado con la protección de la memoria. Puede ser que por defecto en el modo usuario NO se tenga permiso de ejecución. La cuestión es: ¿Dónde están estos permisos? ¿Cómo se cambian?
+
+
 
 -------
 
