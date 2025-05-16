@@ -8320,6 +8320,9 @@ Así que, el modo usuario tiene permisos para acceder a la rom, periféricos y s
 
 Quiero dar acceso RWX a una región que empiece en 0x1000_0000 y llegue al menos a 0x1000_20fe
 
+Voy a leer este artículo: https://incoresemi.com/risc-v-memory-protection-diving-deep-into-the-complexities/
+
+
 
 
 
