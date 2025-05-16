@@ -8330,6 +8330,112 @@ Voy a hacer la prueba...
 
 ## 37-u-mode
 
+En este programa, en principio, se cambia al modo usuario, aunque todavía hay cosas extrañas.
+
+Partimos de este programa, donde activamos los permisos de ejecución para la memoria flash. Aunque todavía no entiendo bien la codificación, voy a usar los valores indicados por chatgtp
+
+PERO en este primera versión comentamos la escritura en el registro PMPCFG para forzar la excepción. Al ejecutarlo el LED parpadea rápido (porque llega la excepción)
+
+```asm
+#---------------------------
+#-- Funciones de interfaz
+#---------------------------
+.global _start   #-- Punto de entrada
+
+.include "riscv.h"
+.include "regs.h"
+.include "delay.h"
+.include "uart.h"
+.include "ansi.h"
+
+.section .text
+
+# -- Punto de entrada
+_start:
+
+    #-- Acciones de arranque
+    la sp, __stack_top
+    jal runtime_init
+
+    #-- Establecer el vector de interrupcion
+    la t0, isr
+    csrw mtvec, t0
+
+main:
+    #-- Configurar perifericos
+    jal led_init
+    jal uart_init
+
+    CLS
+
+    #-- Configurar los permisos
+    li t0, 0x5FFFFFFF
+    csrw pmpaddr0, t0
+
+    li t1, 0x1F
+    #csrw pmpcfg0, t1
+
+    #---- Mostrar registro PMPCFG0
+    PRINT "PMPCFG0:   "
+    csrr a0, pmpcfg0
+    jal print_0x_hex32
+    NL
+
+    #---- Mostrar registro PMPADDR8
+    PRINT "PMPADDR0:  "
+    csrr a0, pmpaddr0
+    jal print_0x_hex32
+    NL
+
+    #-- Poner a 0 bits del campo MPP
+    #-- Para que el modo de privilegio sea de usuario
+    #li t0, MPRV
+    csrw mstatus, zero
+
+    #-- Meter en mepc la direccion de retorno
+    la t0, user_mode_entry
+    csrw mepc, t0
+
+    #-- Saltar a modo usuario
+    mret 
+
+
+# Código en modo usuario
+user_mode_entry:
+    j .
+
+#------------------------------------------
+#-- Rutina de atencion a la interrupcion 
+#------------------------------------------
+#-- En caso de excepcion el LED parpadea rapidamente
+isr:
+    jal led_blinky3
+```
+
+**Experimento**: Ahora descomentarmos la instrucción. La parte de asignar los permisos es esta:
+
+```asm
+    #-- Configurar los permisos
+    li t0, 0x5FFFFFFF
+    csrw pmpaddr0, t0
+
+    li t1, 0x1F
+    csrw pmpcfg0, t1
+```
+
+Ahora NO SE EJECUTA LA EXCEPCIÓN! Esto es cojonudo!. El LED se queda apagado porque la parte del usuario entra en un bucle infinito
+
+PERO ahora aparece otro problema. Para estar seguros de que se ejecuta el modo usuario, vamos a encender un LED. El nuevo código es este:
+
+```asm
+# Código en modo usuario
+user_mode_entry:
+    jal led_on
+    j .
+```
+
+Sin embargo el LED NO SE ENCIENDE!! ¿Qué cojones se está ejecutando?. En la excepción no entra... He estado probando y probando y no consigo encontrar nada...
+
 TODO....
 
 
