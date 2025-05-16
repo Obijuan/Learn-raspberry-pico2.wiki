@@ -8041,7 +8041,69 @@ El paso al modo usuario no lo tengo resuelto. Como hemos visto, al ejecutar el m
 
 Para hacerlo fácil, se me ocurre guardar la palabra correspondiente halt (j .) en la ram, y hacer que mepc contenga esta dirección, y comprobar si se produce la excepción o no. Si se produce la excepción, hay que seguir invetigando. Si no se produce entonces ya estaría resuelto el problema
 
+Este es el programa que falla. Pasa a modo usuario con código en flash. Se lanza la excepción y se pone a parpadear el LED muy rápidamente. Si hubiese funcionado no debería lucir el led
 
+```asm
+#---------------------------
+#-- Funciones de interfaz
+#---------------------------
+.global _start   #-- Punto de entrada
+
+.include "riscv.h"
+.include "regs.h"
+.include "delay.h"
+.include "uart.h"
+.include "ansi.h"
+
+.section .text
+
+# -- Punto de entrada
+_start:
+
+    #-- Acciones de arranque
+    la sp, __stack_top
+    jal runtime_init
+
+    #-- Establecer el vector de interrupcion
+    la t0, isr
+    csrw mtvec, t0
+
+main:
+    #-- Configurar perifericos
+    jal led_init
+    jal uart_init
+
+    # Configurar el valor del registro mepc: dirección de entrada del modo usuario
+    la t0, user_mode_entry    # Cargar dirección de la etiqueta user_mode_entry en t0
+    csrw mepc, t0             # Guardar esa dirección en el registro mepc
+
+    # Limpiar y establecer el bit MPP en mstatus para seleccionar modo usuario (00)
+    csrr t1, mstatus          # Leer mstatus
+    li t2, ~0x1800             # MPP está en bits 11:12 (0b11 << 11 = 0x1800)
+
+    and t1, t1, t2      # Limpiar los bits MPP (establecerlos a 00 = U-mode)
+    csrw mstatus, t1          # Escribir de nuevo en mstatus
+
+    # Saltar al modo usuario
+    mret                     # Retorno desde modo máquina → salta a mepc en modo usuario
+
+# Código en modo usuario
+user_mode_entry:
+    # Aquí comienza la ejecución en modo usuario
+    j .
+
+
+#------------------------------------------
+#-- Rutina de atencion a la interrupcion 
+#------------------------------------------
+#-- En caso de excepcion el LED parpadea rapidamente
+isr:
+    jal led_blinky3
+```
+
+Ahora lo modificamos para ejecutar el código en RAM (Dir. 0x20000000)
+
+El código máquina de halt es: 0x0000006f
 
 -------
 
