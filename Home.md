@@ -8452,6 +8452,19 @@ Y además lo he puesto tras el led... por lo que parece que sí ejecuta las inst
 
 Se ocurre que dentro de la excepción voy a imprimir el registro mstatus, para ver sus campos
 
+```
+PMPCFG0:   0x0000001F
+PMPADDR0:  0x1FFFFFFC
+MSTATUS: 0x00000000
+  TW:   0  (Timeout Wait)
+  MPRV: 0  (Modify PRiVilegde)
+  MPP:  00 (Previous Privilegde level)
+  MPIE: 0  (Previous Interrupt Enable)
+  MIE:  0  (Interrupt enable)
+```
+
+
+
 TODO....
 
 
