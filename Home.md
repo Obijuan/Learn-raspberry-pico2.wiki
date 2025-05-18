@@ -8673,9 +8673,7 @@ Este es el escenario que tengo montado ahora:
 * Botón de reset en Breadboard, conectado al pin RUN de la Pico2
 * Botón genérico conectado al gpio15
 
-(Foto)  
-
-
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-18-img01-escenario.png)  
 
 
 -------
