@@ -8660,7 +8660,20 @@ isr:
     jal led_blinky3
 ```
 
-TODO....
+# 2025-05-18
+
+## Breakout Board for Raspberry Pi Pico
+
+Me he comprado en Amazon la placa [Breakout Board for Raspberry Pi Pico](https://www.amazon.es/Freenove-Breakout-Raspberry-Terminal-Shield/dp/B0BFB53Y2N?ref_=ast_sto_dp) de Freenove. La placa está muy bien. Tiene LEDs en todos sus GPIOS, y las conexiones son muy fáciles. Tiene pines macho por cada pata de la placa, así como unas mini-clemas para conexiones más sólidas
+
+Este es el escenario que tengo montado ahora:
+
+* Alhambra-II: para usarlo como convertidor USB-serie. Está conectado a la UART0 de la pico2 (Tx y Rx) para mostrar mensajes en la consola
+* Freenove Breakout Board: Es donde está pinchada la pico2
+* Botón de reset en Breadboard, conectado al pin RUN de la Pico2
+* Botón genérico conectado al gpio15
+
+(Foto)  
 
 
 
