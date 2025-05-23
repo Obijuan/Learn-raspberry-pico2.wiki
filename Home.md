@@ -9079,6 +9079,7 @@ La información sobre el protocolo se encuentra en la **Arm Debug Interface spec
 
 El reloj parece que funciona a 5Mhz, pero no lo tengo claro. Si lo pruebo con la FPGA usaré un relog de 1Mhz.
 
+El protocolo se llama **ADI**: Arm Debug Interface (versión 6)
 
 -------
 
