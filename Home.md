@@ -8676,6 +8676,104 @@ Este es el escenario que tengo montado ahora:
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-18-img01-escenario.png)  
 
 
+# 2025-05-23
+
+## 39-Debug-Probe
+
+Me he comprado el depurador para la pico2 en Amazon: https://www.amazon.es/dp/B0C36HXMCB?ref=ppx_yo2ov_dt_b_fed_asin_title  
+Este es el nuevo escenario:
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-23-img01-escenario-debug.png)  
+
+La sonda de prueba tiene 2 conexiones. La de la izquierda es para conectar tx y rx de la pico2, y es para usar **la consola**. Es lo que hemos estado utilizando hasta ahora con la Alhambra-II. La de la derecha es para la depuración propiamente dicha
+
+La documentación del depurador está en este enlace: https://www.raspberrypi.com/documentation/microcontrollers/debug-probe.html
+
+Este es el programa de prueba que estoy usando para probar:
+
+```asm
+#---------------------------
+#-- Funciones de interfaz
+#---------------------------
+.global _start   #-- Punto de entrada
+
+.include "riscv.h"
+.include "regs.h"
+.include "delay.h"
+.include "uart.h"
+.include "ansi.h"
+
+.section .text
+
+# -- Punto de entrada
+_start:
+
+    #-- Acciones de arranque
+    la sp, __stack_top
+    jal runtime_init
+
+    #-- Establecer el vector de interrupcion
+    la t0, isr
+    csrw mtvec, t0
+
+main:
+    #-- Configurar perifericos
+    jal led_init
+    jal uart_init
+
+    CLS
+
+loop:
+    PRINT "HOLA!\n"
+    jal getchar
+    j loop
+
+#------------------------------------------
+#-- Rutina de atencion a la interrupcion 
+#------------------------------------------
+isr:
+    jal led_blinky3
+```
+
+Este es el comando que usamos para lanzar la consola:
+
+```
+tio /dev/ttyACM0 --map ICRNL,INLCRNL
+```
+
+Si la sonda está conectada, NO PODEMOS ACTIVAR EL BOOTLOADER, y por tanto no se nos monta el pico2 como unidad USB
+
+Voy a probar a cargar un programa siguiendo las instrucciones de la sonda.
+
+Sigo las instrucciones pero NO consigo cargar nada en la placa...
+
+```bash
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/39-debug-probe$ openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg -c "adapter speed 5000" -c "program main.elf verify reset exit"
+Open On-Chip Debugger 0.12.0
+Licensed under GNU GPL v2
+For bug reports, read
+        http://openocd.org/doc/doxygen/bugs.html
+adapter speed: 5000 kHz
+
+Info : Using CMSIS-DAPv2 interface with VID:PID=0x2e8a:0x000c, serial=E663AC91D31DA534
+Info : CMSIS-DAP: SWD supported
+Info : CMSIS-DAP: Atomic commands supported
+Info : CMSIS-DAP: Test domain timer supported
+Info : CMSIS-DAP: FW Version = 2.0.0
+Info : CMSIS-DAP: Interface Initialised (SWD)
+Info : SWCLK/TCK = 0 SWDIO/TMS = 0 TDI = 0 TDO = 0 nTRST = 0 nRESET = 0
+Info : CMSIS-DAP: Interface ready
+Info : clock speed 5000 kHz
+Error: Failed to connect multidrop rp2040.dap0
+in procedure 'program'
+** OpenOCD init failed **
+shutdown command invoked
+
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/39-debug-probe$
+```
+
+
+
 -------
 
 (TODO)  
