@@ -9065,6 +9065,7 @@ shutdown command invoked
 obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/39-debug-probe$ 
 ```
 
+Estoy buscando información por internet... pero no encuentro nada...
 
 
 -------
