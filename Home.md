@@ -8774,7 +8774,136 @@ obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/39-debug-probe$
 
 Joder... no consigo nada.... siempre el mismo error. Estoy leyendo foros y foros... en todos dicen que si no funciona es porque la conexión entre los pines no es correcta....
 
+La versión que estoy utilizando de openocd es esta:
 
+```bash
+obijuan@JANEL:~$ openocd --version
+Open On-Chip Debugger 0.12.0
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+obijuan@JANEL:~$
+```
+
+Estoy siguiendo las instrucciones de este foro de adafruit: https://community.sparkfun.com/t/sparkfun-pro-micro-rp2350-debug-problem/60099
+
+En concreto este post indica algo interesante:
+
+```
+It is required to use rp2350.cfg for the RP2350. If you don’t have that file, you probably don’t have the latest OpenOCD installed. Please follow Raspberry Pi’s instructions in Appendix A here: https://datasheets.raspberrypi.com/pico/getting-started-with-pico.pdf
+```
+Voy a compilar a mano el openocd siguiendo las instrucciones del Apéndice A
+
+Me ha compilado todo sin problemas
+
+Ahora pruebo esto:
+
+
+```bash
+obijuan@JANEL:~/Develop/openocd$ src/openocd -s tcl -f interface/cmsis-dap.cfg -f target/rp2350.cfg -c "adapter speed 5000"
+Open On-Chip Debugger 0.12.0+dev-gcf9c0b41c (2025-05-23-18:55)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : Hardware thread awareness created
+Info : Hardware thread awareness created
+Info : Hardware thread awareness created
+Info : Hardware thread awareness created
+cortex_m reset_config sysresetreq
+adapter speed: 5000 kHz
+Info : Listening on port 6666 for tcl connections
+Info : Listening on port 4444 for telnet connections
+Info : Using CMSIS-DAPv2 interface with VID:PID=0x2e8a:0x000c, serial=E663AC91D31DA534
+Info : CMSIS-DAP: SWD supported
+Info : CMSIS-DAP: Atomic commands supported
+Info : CMSIS-DAP: Test domain timer supported
+Info : CMSIS-DAP: FW Version = 2.0.0
+Info : CMSIS-DAP: Interface Initialised (SWD)
+Info : SWCLK/TCK = 0 SWDIO/TMS = 0 TDI = 0 TDO = 0 nTRST = 0 nRESET = 0
+Info : CMSIS-DAP: Interface ready
+Info : clock speed 5000 kHz
+Info : SWD DPIDR 0x4c013477
+Info : [rp2350.dap.core0] Cortex-M33 r1p0 processor detected
+Info : [rp2350.dap.core0] target has 8 breakpoints, 4 watchpoints
+Info : [rp2350.dap.core0] Examination succeed
+Info : [rp2350.dap.core1] Cortex-M33 r1p0 processor detected
+Info : [rp2350.dap.core1] target has 8 breakpoints, 4 watchpoints
+Info : [rp2350.dap.core1] Examination succeed
+Info : starting gdb server for rp2350.dap.core0 on 3333
+Info : Listening on port 3333 for gdb connections
+```
+SIIIIIIIIIIIIIIIIIIIIIIII ya no sale el error!!! Vaaaaamos!!!!
+
+Si ahora desconecto un cable... sale error!! Siiii!!!
+
+Si no conecto por usb la pico2 (y por tanto NO está alimentada) sale también el error:
+
+```bash
+obijuan@JANEL:~/Develop/openocd$ src/openocd -s tcl -f interface/cmsis-dap.cfg -f target/rp2350.cfg -c "adapter speed 5000"
+Open On-Chip Debugger 0.12.0+dev-gcf9c0b41c (2025-05-23-18:55)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : Hardware thread awareness created
+Info : Hardware thread awareness created
+Info : Hardware thread awareness created
+Info : Hardware thread awareness created
+cortex_m reset_config sysresetreq
+adapter speed: 5000 kHz
+Info : Listening on port 6666 for tcl connections
+Info : Listening on port 4444 for telnet connections
+Info : Using CMSIS-DAPv2 interface with VID:PID=0x2e8a:0x000c, serial=E663AC91D31DA534
+Info : CMSIS-DAP: SWD supported
+Info : CMSIS-DAP: Atomic commands supported
+Info : CMSIS-DAP: Test domain timer supported
+Info : CMSIS-DAP: FW Version = 2.0.0
+Info : CMSIS-DAP: Interface Initialised (SWD)
+Info : SWCLK/TCK = 0 SWDIO/TMS = 0 TDI = 0 TDO = 0 nTRST = 0 nRESET = 0
+Info : CMSIS-DAP: Interface ready
+Info : clock speed 5000 kHz
+Error: Error connecting DP: cannot read IDR
+
+
+obijuan@JANEL:~/Develop/openocd$
+```
+
+La versión de openocd que he compilado y que funciona es esta:
+
+```
+obijuan@JANEL:~/Develop/openocd$ src/openocd --version
+Open On-Chip Debugger 0.12.0+dev-gcf9c0b41c (2025-05-23-18:55)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+obijuan@JANEL:~/Develop/openocd$
+```
+
+Lo que tengo que hacer es desintalar el openocd antiguo e instalar este....
+
+El nuevo se instala con esto:
+
+```bash
+obijuan@JANEL:~/Develop/openocd$ sudo make instal
+```
+JODER... ahora me ha dejado de funcionar....
+
+```bobijuan@JANEL:~/Develop/openocd$ src/openocd -s tcl -f interface/cmsis-dap.cfg -f target/rp2350.cfg -c "adapter speed 5000"
+Open On-Chip Debugger 0.12.0+dev-gcf9c0b41c (2025-05-23-18:55)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : Hardware thread awareness created
+Info : Hardware thread awareness created
+Info : Hardware thread awareness created
+Info : Hardware thread awareness created
+cortex_m reset_config sysresetreq
+adapter speed: 5000 kHz
+Info : Listening on port 6666 for tcl connections
+Info : Listening on port 4444 for telnet connections
+Error: unable to find a matching CMSIS-DAP deviceash
+```
+
+¿Qué está pasando?... lo estoy ejecutando desde el repo original
 
 -------
 
