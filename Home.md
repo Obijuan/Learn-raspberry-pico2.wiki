@@ -9073,6 +9073,8 @@ Tengo que probar más cosas, pero no se me ocurre nada... Me gustaría aprender 
 
 SWD Significa Serial Wire Debug. Permite que otro dipositivo ejecute, pare o resetee los cores, así como inspeccionar el estado interno de los cores (registros), acceder a memoria como si fuese un core y cargar un programa y ejecutarlo. Me interesa mucho conocer este protocolo y empezar a frikear con él. Herramientas como openocd, gbd, etc... son super genérica y con muchas abstracciones. Necesito estudiar el funcionamiento desde el bajo nivel...
 
+Hay información en el apartado 3.5 del Datasheet (Pag 84)
+
 
 
 
