@@ -8772,6 +8772,8 @@ shutdown command invoked
 obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/39-debug-probe$
 ```
 
+Joder... no consigo nada.... siempre el mismo error. Estoy leyendo foros y foros... en todos dicen que si no funciona es porque la conexión entre los pines no es correcta....
+
 
 
 -------
