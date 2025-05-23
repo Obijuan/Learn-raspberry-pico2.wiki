@@ -8905,6 +8905,46 @@ Error: unable to find a matching CMSIS-DAP deviceash
 
 ¿Qué está pasando?... lo estoy ejecutando desde el repo original
 
+Si lo ejecuto con sudo sí que funciona...
+
+```bash
+obijuan@JANEL:~/Develop/openocd$ sudo src/openocd -s tcl -f interface/cmsis-dap.cfg -f target/rp2350.cfg -c "adapter speed 5000"
+Open On-Chip Debugger 0.12.0+dev-gcf9c0b41c (2025-05-23-18:55)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : Hardware thread awareness created
+Info : Hardware thread awareness created
+Info : Hardware thread awareness created
+Info : Hardware thread awareness created
+cortex_m reset_config sysresetreq
+adapter speed: 5000 kHz
+Info : Listening on port 6666 for tcl connections
+Info : Listening on port 4444 for telnet connections
+Info : Using CMSIS-DAPv2 interface with VID:PID=0x2e8a:0x000c, serial=E663AC91D31DA534
+Info : CMSIS-DAP: SWD supported
+Info : CMSIS-DAP: Atomic commands supported
+Info : CMSIS-DAP: Test domain timer supported
+Info : CMSIS-DAP: FW Version = 2.0.0
+Info : CMSIS-DAP: Interface Initialised (SWD)
+Info : SWCLK/TCK = 0 SWDIO/TMS = 0 TDI = 0 TDO = 0 nTRST = 0 nRESET = 0
+Info : CMSIS-DAP: Interface ready
+Info : clock speed 5000 kHz
+Info : SWD DPIDR 0x4c013477
+Info : SWD DPIDR 0x4c013477
+Error: Failed to read memory at 0xe000ed00
+Error: [rp2350.dap.core0] Examination failed
+Warn : target rp2350.dap.core0 examination failed
+Info : SWD DPIDR 0x4c013477
+Error: Failed to read memory at 0xe000ed00
+Error: [rp2350.dap.core1] Examination failed
+Warn : target rp2350.dap.core1 examination failed
+Info : starting gdb server for rp2350.dap.core0 on 3333
+Info : Listening on port 3333 for gdb connections
+```
+
+Parece un tema de permisos...
+
 -------
 
 (TODO)  
