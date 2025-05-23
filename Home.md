@@ -9081,6 +9081,8 @@ El reloj parece que funciona a 5Mhz, pero no lo tengo claro. Si lo pruebo con la
 
 El protocolo se llama **ADI**: Arm Debug Interface (versión 6)
 
+**DAP** Es el **Debug Access Port**
+
 -------
 
 (TODO)  
