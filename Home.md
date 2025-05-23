@@ -9085,6 +9085,7 @@ El protocolo se llama **ADI**: Arm Debug Interface (versión 6)
 **DP**: Debug Port  
 **AP**: Access Port  
 
+En el capítulo B4 de la especificación se especifica el Serial Wire Debug Port (SW-DP). En el B4.3 se especifica el nivel físico del interfaz SWD
 
 -------
 
