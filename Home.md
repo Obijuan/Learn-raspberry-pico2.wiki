@@ -8945,6 +8945,42 @@ Info : Listening on port 3333 for gdb connections
 
 Parece un tema de permisos...
 
+Primero localizao el depurador:
+
+```bash
+obijuan@JANEL:~/Develop/openocd$ lsusb
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 002: ID 3554:fc06 CX 2.4G Receiver
+Bus 001 Device 003: ID 0408:5365 Quanta Computer, Inc. HP TrueVision HD Camera
+Bus 001 Device 004: ID 13d3:3567 IMC Networks Wireless_Device
+Bus 001 Device 020: ID 05e3:0610 Genesys Logic, Inc. Hub
+Bus 001 Device 047: ID 2e8a:000c Raspberry Pi Debug Probe (CMSIS-DAP)
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 002 Device 004: ID 05e3:0626 Genesys Logic, Inc. Hub
+```
+
+Ahí está... es la ID 2e8a:000c Raspberry Pi Debug Probe (CMSIS-DAP)
+
+```
+VID:PID=0x2e8a:0x000c
+```
+
+Vamos a crear una regla udev
+
+He añadido esto al fichero `/etc/udev/rules.d/99-picotool.rules`
+
+```
+SUBSYSTEM=="usb", \
+    ATTRS{idVendor}=="2e8a", \
+    ATTRS{idProduct}=="000c", \
+    TAG+="uaccess" \
+    MODE="660", \
+    GROUP="plugdev"
+```
+
+
+
+
 -------
 
 (TODO)  
