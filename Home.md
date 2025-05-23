@@ -9075,8 +9075,9 @@ SWD Significa Serial Wire Debug. Permite que otro dipositivo ejecute, pare o res
 
 Hay información en el apartado 3.5 del Datasheet (Pag 84)
 
+La información sobre el protocolo se encuentra en la **Arm Debug Interface specification, version 6**: https://developer.arm.com/documentation/ihi0074/latest/
 
-
+El reloj parece que funciona a 5Mhz, pero no lo tengo claro. Si lo pruebo con la FPGA usaré un relog de 1Mhz.
 
 
 -------
