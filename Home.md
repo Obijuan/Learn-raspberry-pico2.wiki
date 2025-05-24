@@ -9254,7 +9254,17 @@ Parece que ha funcionado!!!! El core0 se ha detenido, y estamos en modo depuraci
 
 Voy a empezar a usar GDB con los ejemplos del libro sobre el ESP-C3. El log está aquí: https://github.com/Obijuan/Learn-RISCV-ESP32-C3/wiki
 
+El primer comando es **print**: `p`. Se utiliza para imprimir expresiones. Si se usa el parámetro `/x` la impresión es en hexadecimal
 
+```gdb
+(gdb) p 170
+$1 = 170
+(gdb) p /x 170
+$2 = 0xaa
+(gdb) p $2
+$3 = 170
+(gdb) 
+```
 
 
 -------
