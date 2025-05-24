@@ -8678,7 +8678,7 @@ Este es el escenario que tengo montado ahora:
 
 # 2025-05-23
 
-## 39-Debug-Probe
+## 39-Debug-Probe (No resuelto)
 
 Me he comprado el depurador para la pico2 en Amazon: https://www.amazon.es/dp/B0C36HXMCB?ref=ppx_yo2ov_dt_b_fed_asin_title  
 Este es el nuevo escenario:
@@ -9087,6 +9087,21 @@ El protocolo se llama **ADI**: Arm Debug Interface (versión 6)
 
 En el capítulo B4 de la especificación se especifica el Serial Wire Debug Port (SW-DP). En el B4.3 se especifica el nivel físico del interfaz SWD
 
+# 2025-05-24
+
+## 39-Debug-Probe
+
+Voy a seguir intentando poner el depurador en marcha. Se me ha encendido la luz, y es posible que haya otros scripts tcl para el openocd relativos a la rp2350. Voy a echar un vistazo:
+
+```bash
+obijuan@JANEL:~/Develop/openocd/tcl/target$ ls rp*.cfg
+rp2040.cfg  rp2350-dbgkey-nonsecure.cfg  rp2350-rescue.cfg
+rp2350.cfg  rp2350-dbgkey-secure.cfg     rp2350-riscv.cfg
+obijuan@JANEL:~/Develop/openocd/tcl/target$
+```
+
+Ahí es donde veo el script **rp2350-riscv.cfg**!! No tengo claro porqué no funciona, pero el programa que hay cargado actualmente es para el risc-v y es posible que al conectar el depurador el programa ya está en marcha, y los cores se han configurado para RISCV. Así que voy a probar a ver si hay suerte. NO hay nada de documentación sobre esto, por más que busco. Hay sobre la rp2040, y sobre la rp2350 pero con ARMs... para el RISCV hay muy muy poco
+
 -------
 
 (TODO)  
@@ -9096,6 +9111,7 @@ Analizar este ejemplo también: https://github.com/raspberrypi/pico-examples/blo
 
 
 (TODO)
+* Poner en marcha el depurador
 * Poner en marcha gdb
 * Medir la sonda con el osciloscopio: qué señales se obtienen al arrancar?  
 * Acceso a la UART desde el modo usuario
