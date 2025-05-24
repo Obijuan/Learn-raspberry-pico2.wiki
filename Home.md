@@ -9288,6 +9288,77 @@ Reading symbols from main.elf...
 (gdb) 
 ```
 
+## Grabando con el depurador
+
+Antes de seguir con el gdb voy a probar la grabación con el openocd, a ver si ahora funciona
+
+El comando a ejecutar es este:
+
+```bash
+openocd -s tcl -f interface/cmsis-dap.cfg -f target/rp2350-riscv.cfg -c "adapter speed 5000" -c "program main.elf verify reset exit"
+```
+
+Lo he metido en el script `exec.sh`
+
+Probamos a grabar el ejemplo 39-debug-probe:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/39-debug-probe$ ./exec.sh 
+Open On-Chip Debugger 0.12.0+dev-gcf9c0b41c (2025-05-23-18:55)
+Licensed under GNU GPL v2
+For bug reports, read
+        http://openocd.org/doc/doxygen/bugs.html
+Info : Hardware thread awareness created
+Info : Hardware thread awareness created
+adapter speed: 5000 kHz
+Info : Using CMSIS-DAPv2 interface with VID:PID=0x2e8a:0x000c, serial=E663AC91D31DA534
+Info : CMSIS-DAP: SWD supported
+Info : CMSIS-DAP: Atomic commands supported
+Info : CMSIS-DAP: Test domain timer supported
+Info : CMSIS-DAP: FW Version = 2.0.0
+Info : CMSIS-DAP: Interface Initialised (SWD)
+Info : SWCLK/TCK = 0 SWDIO/TMS = 0 TDI = 0 TDO = 0 nTRST = 0 nRESET = 0
+Info : CMSIS-DAP: Interface ready
+Info : clock speed 5000 kHz
+Info : SWD DPIDR 0x4c013477
+Info : [rp2350.dap.core0] datacount=1 progbufsize=2
+Info : [rp2350.dap.core0] Disabling abstract command reads from CSRs.
+Info : [rp2350.dap.core0] Disabling abstract command writes to CSRs.
+Info : [rp2350.dap.core0] Core 0 could not be made part of halt group 1.
+Info : [rp2350.dap.core0] Examined RISC-V core
+Info : [rp2350.dap.core0]  XLEN=32, misa=0x40901105
+Info : [rp2350.dap.core0] Examination succeed
+Info : [rp2350.dap.core1] datacount=1 progbufsize=2
+Info : [rp2350.dap.core1] Disabling abstract command reads from CSRs.
+Info : [rp2350.dap.core1] Disabling abstract command writes to CSRs.
+Info : [rp2350.dap.core1] Core 1 could not be made part of halt group 1.
+Info : [rp2350.dap.core1] Examined RISC-V core
+Info : [rp2350.dap.core1]  XLEN=32, misa=0x40901105
+Info : [rp2350.dap.core1] Examination succeed
+Info : starting gdb server for rp2350.dap.core0 on 3333
+Info : Listening on port 3333 for gdb connections
+** Programming Started **
+Info : RP2040 Flash Probe: 33554432 bytes @0x10000000, in 8192 sectors
+
+Info : Padding image section 0 at 0x10001ff0 with 16 bytes (bank write end alignment)
+** Programming Finished **
+** Verify Started **
+** Verified OK **
+** Resetting Target **
+shutdown command invoked
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/39-debug-probe$ 
+```
+
+Wow!!! Es muy rápido y ya no hay que apretar el botón!!! Ahora es todo mucho más fácil!!!
+
+## 40-GDB-addi
+
+Voy a seguir haciendo pruebas con el GDB. Voy a usar los ejemplos del curso del laboratorio de arquitectura de computadores. Estoy interesado en poder simularlos directamente con el GDB, y después depurarlos con la sonda de raspberry
+
+
+
+
+
 -------
 
 (TODO)  
