@@ -9198,11 +9198,16 @@ Info : Listening on port 3333 for gdb connections
 
 PINTA MUY BIEN!!!! En la sonda están encendidos los 3 leds:
 * LED rojo: Es el de power
-* LED NARANJA Y LED VERDE... Tengo que mirar lo que significan
+* LED NARANJA: DAP_TARGET_RUNNING
+* LED VERDE: DAP_CONNECTED
 
 Así es como está el escenario:
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-24-img01-escenario-debug.png)  
+
+Es el momento de probar el gdb
+
+
 
 -------
 
