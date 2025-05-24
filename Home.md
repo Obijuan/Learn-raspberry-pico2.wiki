@@ -9095,7 +9095,9 @@ Post a analizar: https://forums.raspberrypi.com/viewtopic.php?t=382741
 Analizar este ejemplo también: https://github.com/raspberrypi/pico-examples/blob/master/gpio/hello_gpio_irq/hello_gpio_irq.c  
 
 
-(TODO)  
+(TODO)
+* Poner en marcha gdb
+* Medir la sonda con el osciloscopio: qué señales se obtienen al arrancar?  
 * Acceso a la UART desde el modo usuario
 * Lectura del temporizador del riscv
 * Objetivo: Programa normal que parpadea led. Se fuerza excepcion. El gestor parpadea led a mayor frecuencia
