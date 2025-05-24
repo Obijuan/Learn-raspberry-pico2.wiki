@@ -9267,7 +9267,26 @@ $3 = 170
 ```
 Las expresiones impresas se asignan a variables ($1, $2...) que luego se pueden utilizar en otras expresiones
 
+Cuando se ensambla con -g se añaden todos los símbolos en el elf, y se puede depurar. Con el gdb podemos listar el fichero fuente con el comando `list`:
 
+```gdb
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/39-debug-probe$ gdb-multiarch main.elf 
+GNU gdb (Ubuntu 15.0.50.20240403-0ubuntu1) 15.0.50.20240403-git
+[...]
+Reading symbols from main.elf...
+(gdb) list
+1       #----------------------------
+2       #-- FUNCIONES DE INTERFAZ
+3       #----------------------------
+4       .global print_mstatus
+5       .global print_misa
+6       .global print_mie
+7       .global print_mtvec
+8       .global print_mip
+9       .global print_mcause
+10
+(gdb) 
+```
 
 -------
 
