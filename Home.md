@@ -9265,6 +9265,8 @@ $2 = 0xaa
 $3 = 170
 (gdb) 
 ```
+Las expresiones impresas se asignan a variables ($1, $2...) que luego se pueden utilizar en otras expresiones
+
 
 
 -------
