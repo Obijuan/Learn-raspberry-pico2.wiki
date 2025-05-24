@@ -9102,6 +9102,61 @@ obijuan@JANEL:~/Develop/openocd/tcl/target$
 
 Ahí es donde veo el script **rp2350-riscv.cfg**!! No tengo claro porqué no funciona, pero el programa que hay cargado actualmente es para el risc-v y es posible que al conectar el depurador el programa ya está en marcha, y los cores se han configurado para RISCV. Así que voy a probar a ver si hay suerte. NO hay nada de documentación sobre esto, por más que busco. Hay sobre la rp2040, y sobre la rp2350 pero con ARMs... para el RISCV hay muy muy poco
 
+Primero lo ejecuto en modo servidor sin conectar el depurador. Esto es lo que obtengo:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/39-debug-probe$ openocd -s tcl -f interface/cmsis-dap.cfg -f target/rp2350-riscv.cfg -c "adapter speed 5000"
+Open On-Chip Debugger 0.12.0+dev-gcf9c0b41c (2025-05-23-18:55)
+Licensed under GNU GPL v2
+For bug reports, read
+        http://openocd.org/doc/doxygen/bugs.html
+Info : Hardware thread awareness created
+Info : Hardware thread awareness created
+adapter speed: 5000 kHz
+Info : Listening on port 6666 for tcl connections
+Info : Listening on port 4444 for telnet connections
+Error: unable to find a matching CMSIS-DAP device
+
+Error: [rp2350.dap.core0] Unsupported DTM version: -1
+Error: [rp2350.dap.core0] Could not identify target type.
+Error: [rp2350.dap.core1] Unsupported DTM version: -1
+Error: [rp2350.dap.core1] Could not identify target type.
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/39-debug-probe$
+```
+
+Lo dejo aquí como referencia. Ahora conecto SOLO el depurador, sin enchufarlo a la pico2. También lo dejo aquí como referencia:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/39-debug-probe$ openocd -s tcl -f interface/cmsis-dap.cfg -f target/rp2350-riscv.cfg -c "adapter speed 5000"
+Open On-Chip Debugger 0.12.0+dev-gcf9c0b41c (2025-05-23-18:55)
+Licensed under GNU GPL v2
+For bug reports, read
+        http://openocd.org/doc/doxygen/bugs.html
+Info : Hardware thread awareness created
+Info : Hardware thread awareness created
+adapter speed: 5000 kHz
+Info : Listening on port 6666 for tcl connections
+Info : Listening on port 4444 for telnet connections
+Info : Using CMSIS-DAPv2 interface with VID:PID=0x2e8a:0x000c, serial=E663AC91D31DA534
+Info : CMSIS-DAP: SWD supported
+Info : CMSIS-DAP: Atomic commands supported
+Info : CMSIS-DAP: Test domain timer supported
+Info : CMSIS-DAP: FW Version = 2.0.0
+Info : CMSIS-DAP: Interface Initialised (SWD)
+Info : SWCLK/TCK = 0 SWDIO/TMS = 0 TDI = 0 TDO = 0 nTRST = 0 nRESET = 0
+Info : CMSIS-DAP: Interface ready
+Info : clock speed 5000 kHz
+Error: Error connecting DP: cannot read IDR
+
+
+Error: [rp2350.dap.core0] Unsupported DTM version: -1
+Error: [rp2350.dap.core0] Could not identify target type.
+Error: [rp2350.dap.core1] Unsupported DTM version: -1
+Error: [rp2350.dap.core1] Could not identify target type.
+```
+
+Ahora conecto la pico2, a ver qué pasa... el momento de la verdad...
+
 -------
 
 (TODO)  
