@@ -9205,7 +9205,52 @@ Así es como está el escenario:
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-24-img01-escenario-debug.png)  
 
-Es el momento de probar el gdb
+Es el momento de probar el gdb. El openocd lo dejamos lanzado. Ahora arrancamos el gdb y ejecutamos los comandos que se muestran en el manual:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/39-debug-probe$ gdb-multiarch main.elf 
+GNU gdb (Ubuntu 15.0.50.20240403-0ubuntu1) 15.0.50.20240403-git
+Copyright (C) 2024 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Type "show copying" and "show warranty" for details.
+This GDB was configured as "x86_64-linux-gnu".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+<https://www.gnu.org/software/gdb/bugs/>.
+Find the GDB manual and other documentation resources online at:
+    <http://www.gnu.org/software/gdb/documentation/>.
+
+For help, type "help".
+Type "apropos word" to search for commands related to "word"...
+Reading symbols from main.elf...
+(gdb) target remote localhost:3333
+Remote debugging using localhost:3333
+getchar () at uart.s:139
+139         li t0, UART0_UARTF
+(gdb) monitor reset init
+(gdb) continue
+Continuing.
+```
+
+Al ejecutar `target remote localhost:3333` ya no se produce un error, sino que se muestra la instrucción que está en la línea 139 de la uart.s (que es correcta!!!)
+
+Tras ejecutar todos los comandos esto es lo que ha aparecido en la consola del openocd:
+
+```bash
+Info : accepting 'gdb' connection on tcp/3333
+rp2350.dap.core0 halted due to debug-request.
+rp2350.dap.core1 halted due to debug-request.
+Info : RP2040 Flash Probe: 33554432 bytes @0x10000000, in 8192 sectors
+
+Info : New GDB Connection: 1, Target rp2350.dap.core0, state: halted
+Warn : Prefer GDB command "target extended-remote :3333" instead of "target remote :3333"
+```
+
+Parece que ha funcionado!!!! El core0 se ha detenido, y estamos en modo depuración!!!! Es el momento de aprender un poco sobre gdb, y sus comandos. Me imagino que desde el terminal del gdb podré ver la memoria, acceder a los registros, etc...
+
+## GDB
 
 
 
