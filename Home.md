@@ -9202,7 +9202,7 @@ PINTA MUY BIEN!!!! En la sonda están encendidos los 3 leds:
 
 Así es como está el escenario:
 
-
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-24-img01-escenario-debug.png)  
 
 -------
 
