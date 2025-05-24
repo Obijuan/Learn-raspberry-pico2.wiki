@@ -9252,6 +9252,9 @@ Parece que ha funcionado!!!! El core0 se ha detenido, y estamos en modo depuraci
 
 ## GDB
 
+Voy a empezar a usar GDB con los ejemplos del libro sobre el ESP-C3. El log está aquí: https://github.com/Obijuan/Learn-RISCV-ESP32-C3/wiki
+
+
 
 
 -------
