@@ -9714,6 +9714,9 @@ Así es como han quedado los archivos de configuración:
 }
 ```
 
+## Depurando en la pico2
+
+Voy a probar a depurar este mismo programa pero en la pico2, en vez del simulador
 
 -------
 
