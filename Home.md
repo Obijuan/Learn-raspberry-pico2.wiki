@@ -9501,7 +9501,109 @@ loop:
     j loop 
 ```
 
+Ejecutamos el comando `./sim.sh` que es un script que lanza el Qemu y luego el GDB:
 
+```bash
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/40-gdb-addi$ ./sim.sh 
+GNU gdb ('corev-openhw-gcc-ubuntu2204-20240530') 15.0.50.20240416-git
+Copyright (C) 2024 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Type "show copying" and "show warranty" for details.
+This GDB was configured as "--host=x86_64-pc-linux-gnu --target=riscv32-corev-elf".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+<'https://www.embecosm.com'>.
+Find the GDB manual and other documentation resources online at:
+    <http://www.gnu.org/software/gdb/documentation/>.
+
+For help, type "help".
+Type "apropos word" to search for commands related to "word"...
+Reading symbols from main.elf...
+(gdb)
+```
+
+Primero nos conectamos al qemu con el comando:
+
+```bash
+(gdb) target remote :3333
+Remote debugging using :3333
+_start () at main.s:9
+9           li t0, 0
+(gdb) 
+```
+
+Mirando desde el VSCode los números de línea, establecemos un breakpoint en la instrucción `j .`
+
+```asm
+(gdb) b 15
+Breakpoint 1 at 0x10000028: file main.s, line 15.
+```
+
+Ahora mostramos la instrucción apuntada por el PC:
+
+```asm
+(gdb) disass $pc
+Dump of assembler code for function _start:
+=> 0x10000020 <+0>:     li      t0,0
+End of assembler dump.
+```
+
+Damos un paso
+
+```bash
+(gdb) si
+loop () at main.s:13
+13          addi t0, t0, 1
+```
+
+Ahora el comando continue (`c`). Se para en el breakpoint. Observamos el valor de t0
+
+```bash
+(gdb) c
+Continuing.
+
+Breakpoint 1, loop () at main.s:15
+15          j loop 
+(gdb) info reg t0
+t0             0x1      1
+```
+
+Para que nos muestre el valor del registro t0 cada vez que se detiene ejecutamos este comando:
+
+```asm
+(gdb) display $t0
+1: $t0 = 1
+```
+
+Ahora le camos a continuar varias veces:
+
+```asm
+(gdb) c
+Continuing.
+
+Breakpoint 1, loop () at main.s:15
+15          j loop 
+1: $t0 = 2
+(gdb) c
+Continuing.
+
+Breakpoint 1, loop () at main.s:15
+15          j loop 
+1: $t0 = 3
+(gdb) c
+Continuing.
+
+Breakpoint 1, loop () at main.s:15
+15          j loop 
+1: $t0 = 4
+(gdb)
+```
+
+Vemos cómo el contador de t0 va aumentando...
+
+Si queremos reiniciar la simulación no hay más remedio que salir del gdb (`q`) y volver a ejecutar `sim.sh`
 
 -------
 
