@@ -9851,7 +9851,36 @@ Y así es como se lanza el GDB
 riscv32-unknown-elf-gdb -q --interpreter=mi2
 ```
 
+OK... ya tengo una primera versión, que he llamado Test (de momento), que me permite depurar. Aunque con la limitación de no ver los registros en el depurador
 
+```json
+{
+            "name": "Test",
+            "cwd": "${workspaceFolder}/${relativeFileDirname}",
+            "executable": "main.elf",
+            "request": "launch",
+            "type": "cortex-debug",
+            "servertype": "openocd",
+            //"serverpath": "openocd",
+            "gdbPath": "/home/obijuan/.pico-sdk/toolchain/RISCV_RPI_2_0_0_5/bin/riscv32-unknown-elf-gdb",
+            "device": "rp2350",
+            "configFiles": [
+                "interface/cmsis-dap.cfg",
+                "target/rp2350-riscv.cfg"
+            ],
+            "svdFile": "${userHome}/.pico-sdk/sdk/2.1.1/src/rp2350/hardware_regs/RP2350.svd",
+            "runToEntryPoint": "_start",
+            // Fix for no_flash binaries, where monitor reset halt doesn't do what is expected
+            // Also works fine for flash binaries
+            "overrideLaunchCommands": [
+                "monitor reset init",
+                "load main.elf"
+            ],
+            "openOCDLaunchCommands": [
+                "adapter speed 5000"
+            ]
+        },	
+```
 
 
 -------
