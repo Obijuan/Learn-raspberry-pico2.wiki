@@ -9611,6 +9611,12 @@ Ya simulamos riscv sin el RARs!!!!!! Lo que sería aluciante es poder hacer esto
 
 Voy a ver este vídeo: https://www.youtube.com/watch?v=NbZDowmXzZs
 
+Ahí lo tienen funcionando... pero lo que no funciona es poner los breakpoint en ficheros ensamblador.
+He encontrado una solución aquí:
+
+https://ece362-purdue.github.io/f2022-public-labs/lab-08/lab_08_0.html
+
+
 
 -------
 
