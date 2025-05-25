@@ -9481,6 +9481,27 @@ Los registros se muestran con sus nombres ABI... ¿Sería posible verlos con la 
 
 Parece que no... Bueno... da igual.. tampoco es muy importante
 
+El ejemplo que voy a simular es el clásico del contador:
+
+```riscv
+.global _start   #-- Punto de entrada
+
+.section .text
+
+# -- Punto de entrada
+_start:
+
+    #-- Inicializar contador
+    li t0, 0
+
+loop:
+    #-- Incrementar contador
+    addi t0, t0, 1
+
+    j loop 
+```
+
+
 
 -------
 
