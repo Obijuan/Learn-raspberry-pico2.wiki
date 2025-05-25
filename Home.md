@@ -9361,6 +9361,12 @@ Voy a seguir haciendo pruebas con el GDB. Voy a usar los ejemplos del curso del 
 
 No consigo simular con el gdb...
 
+voy a ir primero recopilando enlaces:
+
+* **Cross compiling and debugging for RISC-V64 with Qemu and VS Code**: https://medium.com/@e1d1/cross-compiling-and-debugging-for-risc-v64-with-qemu-and-vs-code-de36b262d2f2
+* **Toolchains & Cross-debugging**: https://riscv.epcc.ed.ac.uk/issues/toolchains+debugging/
+* [RISC-V Tutorial: Spike Debugging, OpenOCD, GDB](https://www.youtube.com/watch?v=taj2UID0mWk)
+* [RISC-V Bytes: Cross-Platform Debugging with QEMU and GDB](https://danielmangum.com/posts/risc-v-bytes-qemu-gdb/) 
 
 -------
 
