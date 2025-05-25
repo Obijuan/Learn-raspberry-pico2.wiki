@@ -9607,6 +9607,11 @@ Si queremos reiniciar la simulación no hay más remedio que salir del gdb (`q`)
 
 Ya simulamos riscv sin el RARs!!!!!! Lo que sería aluciante es poder hacer esto pero desde el VSCode...
 
+## Simulando con VSCode
+
+Voy a ver este vídeo: https://www.youtube.com/watch?v=NbZDowmXzZs
+
+
 -------
 
 (TODO)  
