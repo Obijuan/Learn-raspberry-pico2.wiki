@@ -9827,7 +9827,11 @@ Voy a instalar la extensión oficial de pico2: [ The official VS Code extension 
 
 Voy a buscar en el github de la extensión, a ver si veo ficheros launch.json: https://github.com/raspberrypi/pico-vscode
 
+No encuentro nada...
 
+Voy a leer este post para poner en marcha la extensión de VSCode
+
+https://www.raspberrypi.com/news/get-started-with-raspberry-pi-pico-series-and-vs-code/
 
 
 -------
