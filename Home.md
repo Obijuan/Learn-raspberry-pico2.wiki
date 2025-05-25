@@ -9639,6 +9639,82 @@ El registro `t0` vale 1. Le damos a continuar un cuantas veces más. Vemos cómo
 
 Ya podemos simular ficheros ensamblador de riscv en el VisualCode!!! ¡¡Vaaaaamos!!!
 
+Ahora el script build.sh se ejecuta al pulsar Ctrl+Shift+B. Lo he metido como una tarea en tasks.json
+
+Así es como han quedado los archivos de configuración:
+
+* **Tasks.json**:
+
+```json
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+          "label": "Run QEMU",
+          "type": "shell",
+          "command": "echo 'QEMU started'; qemu-riscv32 -g 3333 ${workspaceFolder}/${relativeFileDirname}/main.elf",
+          "isBackground": true,
+          "problemMatcher": [
+            {
+              "pattern": [
+                {
+                  "regexp": ".",
+                  "file": 1,
+                  "location": 2,
+                  "message": 3
+								}
+							],
+              "background": {
+                "activeOnStart": true,
+                "beginsPattern": ".",
+                "endsPattern": "QEMU started",
+							}
+						}
+					]
+				},
+        {
+            "label": "build.sh",
+            "type": "shell",                     // Indica que es un comando de shell
+            "command": "./build.sh",             // El comando a ejecutar
+            "options": {
+                "cwd": "${workspaceFolder}/${relativeFileDirname}" // Cambia el directorio de trabajo a la subcarpeta 'scripts'
+            },
+            "group": {
+                "kind": "build",                 // Clasifica esta tarea como una tarea de "build"
+                "isDefault": true                // La convierte en la tarea de build predeterminada
+            },
+            "presentation": {
+                "reveal": "always",              // Muestra el terminal de la tarea siempre
+                "panel": "new"                   // Abre un nuevo panel de terminal para esta tarea
+            },
+            "problemMatcher": ["$gcc"]
+        }
+		]
+}
+```
+
+* **launch.json**:
+
+```json
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug RISC-V",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/${relativeFileDirname}/main.elf",
+            "cwd": "${workspaceFolder}/${relativeFileDirname}",
+            "miDebuggerPath": "/home/obijuan/Develop/pico/corev-openhw-gcc-ubuntu2204-20240530/bin/riscv32-corev-elf-gdb",
+            "miDebuggerServerAddress": "localhost:3333",
+            "stopAtEntry": true,
+            "preLaunchTask": "Run QEMU"
+        }		
+    ]
+}
+```
+
+
 -------
 
 (TODO)  
