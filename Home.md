@@ -9616,6 +9616,7 @@ He encontrado una solución aquí:
 
 https://ece362-purdue.github.io/f2022-public-labs/lab-08/lab_08_0.html
 
+Siii!! Ya funciona! He tenido que instalar la extensión Native Debug. En el enlace instalan una modificación de esta, pero yo he instalado la oficial y ha funcionado
 
 
 -------
