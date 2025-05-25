@@ -9359,6 +9359,7 @@ Voy a seguir haciendo pruebas con el GDB. Voy a usar los ejemplos del curso del 
 
 ## 40-GDB-addi
 
+No consigo simular con el gdb...
 
 
 -------
