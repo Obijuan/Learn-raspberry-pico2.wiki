@@ -9605,6 +9605,8 @@ Vemos cómo el contador de t0 va aumentando...
 
 Si queremos reiniciar la simulación no hay más remedio que salir del gdb (`q`) y volver a ejecutar `sim.sh`
 
+Ya simulamos riscv sin el RARs!!!!!! Lo que sería aluciante es poder hacer esto pero desde el VSCode...
+
 -------
 
 (TODO)  
