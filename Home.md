@@ -9483,7 +9483,7 @@ Parece que no... Bueno... da igual.. tampoco es muy importante
 
 El ejemplo que voy a simular es el clásico del contador:
 
-```riscv
+```asm
 .global _start   #-- Punto de entrada
 
 .section .text
