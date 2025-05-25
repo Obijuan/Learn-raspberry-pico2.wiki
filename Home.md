@@ -9759,6 +9759,63 @@ Info : Listening on port 3333 for gdb connections
 
 Ahora lanzamos el gdb para conectarnos al openocd:
 
+```bash
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/40-gdb-addi$ /home/obijuan/Develop/pico/corev-openhw-gcc-ubuntu2204-20240530/bin/riscv32-corev-elf-gdb -q -ex 'target remote :3333' main.elf
+Reading symbols from main.elf...
+Remote debugging using :3333
+loop () at main.s:13
+13          addi t0, t0, 1
+(gdb) 
+```
+Ponemos un breakpont al comienzo y lanzamos la ejecución:
+
+```gdb
+(gdb) b _start
+Breakpoint 1 at 0x10000020: file main.s, line 9.
+Note: automatically using hardware breakpoints for read-only addresses.
+(gdb) run
+The program being debugged has been started already.
+Start it from the beginning? (y or n) y
+Starting program: /home/obijuan/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/40-gdb-addi/main.elf 
+[New Thread 1]
+[Switching to Thread 1]
+
+Thread 2 "rp2350.dap.core0" hit Breakpoint 1, _start () at main.s:9
+9           li t0, 0
+(gdb)
+```
+
+Ahora ponemos otro breakpoint al final del bucle y le damos a continuar
+
+```gdb
+(gdb) b 15
+Breakpoint 2 at 0x10000028: file main.s, line 15.
+(gdb) c
+Continuing.
+
+Thread 2 "rp2350.dap.core0" hit Breakpoint 2, loop () at main.s:15
+15          j loop 
+(gdb) info reg t0
+t0             0x1      1
+(gdb)
+```
+El regitro t0 vale 1. Le damos a continuar varias veces, y vemos cómo t0 efectivamente se incrementa
+
+```gdb
+(gdb) c
+Continuing.
+
+Thread 2 "rp2350.dap.core0" hit Breakpoint 2, loop () at main.s:15
+15          j loop 
+(gdb) c
+Continuing.
+
+Thread 2 "rp2350.dap.core0" hit Breakpoint 2, loop () at main.s:15
+15          j loop 
+(gdb) info reg t0
+t0             0x3      3
+(gdb)
+```
 
 
 -------
