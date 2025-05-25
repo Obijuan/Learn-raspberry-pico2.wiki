@@ -9366,7 +9366,120 @@ voy a ir primero recopilando enlaces:
 * **Cross compiling and debugging for RISC-V64 with Qemu and VS Code**: https://medium.com/@e1d1/cross-compiling-and-debugging-for-risc-v64-with-qemu-and-vs-code-de36b262d2f2
 * **Toolchains & Cross-debugging**: https://riscv.epcc.ed.ac.uk/issues/toolchains+debugging/
 * [RISC-V Tutorial: Spike Debugging, OpenOCD, GDB](https://www.youtube.com/watch?v=taj2UID0mWk)
-* [RISC-V Bytes: Cross-Platform Debugging with QEMU and GDB](https://danielmangum.com/posts/risc-v-bytes-qemu-gdb/) 
+* 👍[RISC-V Bytes: Cross-Platform Debugging with QEMU and GDB](https://danielmangum.com/posts/risc-v-bytes-qemu-gdb/) 
+
+OK. He encontrado la manera de hacerlo en el último enlace. Es necesario utilizar QEMU. Se puede instalar muy fácilmente en ubuntu con el comando:
+
+```bash
+sudo apt install qemu-user
+```
+
+qemu-user: Es emulación en modo usuario, de sistemas pequeños
+
+También se puede instalar qemu-system, que emula un sistema completo, con entrada/salida, sistema operativo, etc...
+```
+sudo apt install qemu-system
+```
+
+Yo voy a usar qemu-user
+
+Lanzamos el ejecutable con Qemu-user, indicando que la depuración la haremos desde el puerto 3333:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/40-gdb-addi$ qemu-riscv32 -g 3333 main.elf
+```
+
+Desde otro terminal lanzamos el gdb:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/40-gdb-addi$ $HOME/Develop/pico/corev-openhw-gcc-ubuntu2204-20240530/bin/riscv32-corev-elf-gdb main.elf 
+GNU gdb ('corev-openhw-gcc-ubuntu2204-20240530') 15.0.50.20240416-git
+Copyright (C) 2024 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Type "show copying" and "show warranty" for details.
+This GDB was configured as "--host=x86_64-pc-linux-gnu --target=riscv32-corev-elf".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+<'https://www.embecosm.com'>.
+Find the GDB manual and other documentation resources online at:
+    <http://www.gnu.org/software/gdb/documentation/>.
+
+For help, type "help".
+Type "apropos word" to search for commands related to "word"...
+Reading symbols from main.elf...
+(gdb) 
+```
+
+Ahora nos conectamos al programa que se está ejecutando en qemu:
+```gdb
+(gdb) target remote :3333
+Remote debugging using :3333
+_start () at main.s:9
+9           addi x3, x0, 30   #-- x3 = 0 + 30 = 30
+(gdb)
+```
+
+Desensamblamos el código:
+
+```gdb
+Dump of assembler code for function _start:
+=> 0x10000020 <+0>:     li      gp,30
+   0x10000024 <+4>:     j       0x10000024 <_start+4>
+End of assembler dump.
+(gdb)
+```
+
+La flecha nos indica el valor actual del PC. Que también lo podemos ver imprimiendo el valor del registro $pc:
+
+```gdb
+(gdb) print $pc
+$1 = (void (*)()) 0x10000020 <_start>
+(gdb)
+```
+
+Vamos a ver el contenido de todos los registros:
+
+```gdb
+(gdb) info reg
+ra             0x0      0x0
+sp             0x2b2aa9a0       0x2b2aa9a0
+gp             0x0      0x0
+tp             0x0      0x0
+t0             0x0      0
+t1             0x0      0
+t2             0x0      0
+fp             0x0      0x0
+s1             0x0      0
+a0             0x0      0
+a1             0x0      0
+a2             0x0      0
+a3             0x0      0
+a4             0x0      0
+a5             0x0      0
+a6             0x0      0
+a7             0x0      0
+s2             0x0      0
+s3             0x0      0
+s4             0x0      0
+s5             0x0      0
+s6             0x0      0
+s7             0x0      0
+s8             0x0      0
+s9             0x0      0
+s10            0x0      0
+s11            0x0      0
+t3             0x0      0
+t4             0x0      0
+t5             0x0      0
+t6             0x0      0
+pc             0x10000020       0x10000020 <_start>
+```
+
+Los registros se muestran con sus nombres ABI... ¿Sería posible verlos con la nomenclatura x?
+
+
 
 -------
 
