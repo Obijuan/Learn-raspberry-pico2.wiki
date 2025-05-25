@@ -9833,6 +9833,13 @@ Voy a leer este post para poner en marcha la extensión de VSCode
 
 https://www.raspberrypi.com/news/get-started-with-raspberry-pi-pico-series-and-vs-code/
 
+He creado el ejemplo del Blink...
+
+La verdad es que se pone en marcha muy rápidamente... y todo ha ido bien... se puede depurar paso a paso... PERO no se pueden ver los registros desde la parte de depuración... Sí que se pueden ver desde la consola de depuración, con los comandos de gdb correspondinentes
+
+Lo bueno es que sí que puedo ver el launch.json. Voy a analizarlo a ver saco algo en claro
+
+
 
 -------
 
