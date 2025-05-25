@@ -9351,11 +9351,13 @@ obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/39-debug-probe$
 
 Wow!!! Es muy rápido y ya no hay que apretar el botón!!! Ahora es todo mucho más fácil!!!
 
-## 40-GDB-addi
+## 40-GDB-addi (no terminado)
 
 Voy a seguir haciendo pruebas con el GDB. Voy a usar los ejemplos del curso del laboratorio de arquitectura de computadores. Estoy interesado en poder simularlos directamente con el GDB, y después depurarlos con la sonda de raspberry
 
+# 2025-05-25
 
+## 40-GDB-addi
 
 
 
