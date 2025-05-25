@@ -9819,6 +9819,10 @@ t0             0x3      3
 
 ¡¡Ya puedo depurar "dentro" del chip!! ¡¡Vaaaaaamos!!!
 
+## Depurando en la pico2 desde VSCode
+
+Si hago lo mismo que con la simulación, no consigo que funcione con el vscode. Tengo que buscar más información sobre el tema
+
 -------
 
 (TODO)  
