@@ -9629,6 +9629,16 @@ La manera de usarlo es la siguiente:
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-25-img01-gdb-vscode.png)  
 
+En la parte de la izquierda abrimos lo registros y le damos a **continuar** para que alcance el Breakpoint:
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-25-img02-gdb-vscode.png)  
+
+El registro `t0` vale 1. Le damos a continuar un cuantas veces más. Vemos cómo el registro `t0` se ha incrementado:
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-25-img03-gdb-vscode.png)  
+
+Ya podemos simular ficheros ensamblador de riscv en el VisualCode!!! ¡¡Vaaaaamos!!!
+
 -------
 
 (TODO)  
