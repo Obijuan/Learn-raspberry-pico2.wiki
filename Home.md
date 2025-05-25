@@ -9479,6 +9479,7 @@ pc             0x10000020       0x10000020 <_start>
 
 Los registros se muestran con sus nombres ABI... ¿Sería posible verlos con la nomenclatura x?
 
+Parece que no... Bueno... da igual.. tampoco es muy importante
 
 
 -------
