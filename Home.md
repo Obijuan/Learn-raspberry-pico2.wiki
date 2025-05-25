@@ -9817,6 +9817,7 @@ t0             0x3      3
 (gdb)
 ```
 
+¡¡Ya puedo depurar "dentro" del chip!! ¡¡Vaaaaaamos!!!
 
 -------
 
