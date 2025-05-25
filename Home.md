@@ -9618,6 +9618,16 @@ https://ece362-purdue.github.io/f2022-public-labs/lab-08/lab_08_0.html
 
 Siii!! Ya funciona! He tenido que instalar la extensión Native Debug. En el enlace instalan una modificación de esta, pero yo he instalado la oficial y ha funcionado
 
+El repositorio asociado al video de youtube es este: https://github.com/chuckb/riscv-helloworld-c
+
+La manera de usarlo es la siguiente:
+
+1. Seleccionar el archivo main.s en el editor
+2. Establecer breakpoints. Aunque no haya ninguno puesto, siempre para en la primera intrucción
+3. Ir a la depuración y ejecutar DEBUG RISC-V
+4. Ya podemos depurar con normalidad:
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-25-img01-gdb-vscode.png)  
 
 -------
 
