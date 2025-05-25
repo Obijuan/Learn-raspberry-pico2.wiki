@@ -9828,6 +9828,7 @@ Analizar este ejemplo también: https://github.com/raspberrypi/pico-examples/blo
 
 
 (TODO)
+* Automatizar la depuración en la pico2 (añadir a launch)...
 * Medir la sonda con el osciloscopio: qué señales se obtienen al arrancar?  
 * Acceso a la UART desde el modo usuario
 * Lectura del temporizador del riscv
