@@ -9825,6 +9825,8 @@ Si hago lo mismo que con la simulación, no consigo que funcione con el vscode. 
 
 Voy a instalar la extensión oficial de pico2: [ The official VS Code extension for Raspberry Pi Pico development. It includes several features to simplify project creation and deployment. (Single folder workspaces only)](https://marketplace.visualstudio.com/items?itemName=raspberry-pi.raspberry-pi-pico)
 
+Voy a buscar en el github de la extensión, a ver si veo ficheros launch.json: https://github.com/raspberrypi/pico-vscode
+
 
 
 
