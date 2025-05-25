@@ -9716,7 +9716,50 @@ Así es como han quedado los archivos de configuración:
 
 ## Depurando en la pico2
 
-Voy a probar a depurar este mismo programa pero en la pico2, en vez del simulador
+Voy a probar a depurar este mismo programa pero en la pico2, en vez del simulador. Lo primero que hacemos es lanzar el openOCD, que es el software que se comunica con la sonda. Lo dejamos en modo servidor, y se queda a la espera de conectarse con el GDB
+
+```bash
+obijuan@JANEL:~/Develop/Learn-raspberry-pico2/wiki/Log/Ejemplos/40-gdb-addi$ openocd -s tcl -f interface/cmsis-dap.cfg -f target/rp2350-riscv.cfg -c "adapter speed 5000"
+Open On-Chip Debugger 0.12.0+dev-gcf9c0b41c (2025-05-23-18:55)
+Licensed under GNU GPL v2
+For bug reports, read
+        http://openocd.org/doc/doxygen/bugs.html
+Info : Hardware thread awareness created
+Info : Hardware thread awareness created
+adapter speed: 5000 kHz
+Info : Listening on port 6666 for tcl connections
+Info : Listening on port 4444 for telnet connections
+Info : Using CMSIS-DAPv2 interface with VID:PID=0x2e8a:0x000c, serial=E663AC91D31DA534
+Info : CMSIS-DAP: SWD supported
+Info : CMSIS-DAP: Atomic commands supported
+Info : CMSIS-DAP: Test domain timer supported
+Info : CMSIS-DAP: FW Version = 2.0.0
+Info : CMSIS-DAP: Interface Initialised (SWD)
+Info : SWCLK/TCK = 0 SWDIO/TMS = 0 TDI = 0 TDO = 0 nTRST = 0 nRESET = 0
+Info : CMSIS-DAP: Interface ready
+Info : clock speed 5000 kHz
+Info : SWD DPIDR 0x4c013477
+Info : [rp2350.dap.core0] datacount=1 progbufsize=2
+Info : [rp2350.dap.core0] Disabling abstract command reads from CSRs.
+Info : [rp2350.dap.core0] Disabling abstract command writes to CSRs.
+Info : [rp2350.dap.core0] Core 0 could not be made part of halt group 1.
+Info : [rp2350.dap.core0] Examined RISC-V core
+Info : [rp2350.dap.core0]  XLEN=32, misa=0x40901105
+Info : [rp2350.dap.core0] Examination succeed
+Info : [rp2350.dap.core1] datacount=1 progbufsize=2
+Info : [rp2350.dap.core1] Disabling abstract command reads from CSRs.
+Info : [rp2350.dap.core1] Disabling abstract command writes to CSRs.
+Info : [rp2350.dap.core1] Core 1 could not be made part of halt group 1.
+Info : [rp2350.dap.core1] Examined RISC-V core
+Info : [rp2350.dap.core1]  XLEN=32, misa=0x40901105
+Info : [rp2350.dap.core1] Examination succeed
+Info : starting gdb server for rp2350.dap.core0 on 3333
+Info : Listening on port 3333 for gdb connections
+```
+
+Ahora lanzamos el gdb para conectarnos al openocd:
+
+
 
 -------
 
