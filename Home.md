@@ -9823,6 +9823,11 @@ t0             0x3      3
 
 Si hago lo mismo que con la simulación, no consigo que funcione con el vscode. Tengo que buscar más información sobre el tema
 
+Voy a instalar la extensión oficial de pico2: [ The official VS Code extension for Raspberry Pi Pico development. It includes several features to simplify project creation and deployment. (Single folder workspaces only)](https://marketplace.visualstudio.com/items?itemName=raspberry-pi.raspberry-pi-pico)
+
+
+
+
 -------
 
 (TODO)  
