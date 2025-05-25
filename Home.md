@@ -9839,6 +9839,19 @@ La verdad es que se pone en marcha muy rápidamente... y todo ha ido bien... se 
 
 Lo bueno es que sí que puedo ver el launch.json. Voy a analizarlo a ver saco algo en claro
 
+Así se lanza el openocd:
+
+```
+openocd -c "gdb_port 50000" -c "tcl_port 50001" -c "telnet_port 50002" -s /home/obijuan/.pico-sdk/openocd/0.12.0+dev/scripts -f /home/obijuan/.vscode/extensions/marus25.cortex-debug-1.12.1/support/openocd-helpers.tcl -f interface/cmsis-dap.cfg -f target/rp2350-riscv.cfg -c "adapter speed 5000"
+```
+
+Y así es como se lanza el GDB
+
+```
+riscv32-unknown-elf-gdb -q --interpreter=mi2
+```
+
+
 
 
 -------
