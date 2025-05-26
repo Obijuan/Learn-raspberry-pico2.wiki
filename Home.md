@@ -10040,7 +10040,7 @@ x/1wx 0xd0000010
 
 ## 42-user-uart
 
-
+Vamos ahora a intentar resolver el problema de transmitir un carácter por el puerto serie en modo usuario
 
 -------
 
