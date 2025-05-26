@@ -10038,7 +10038,7 @@ También lo podemos leer con:
 x/1wx 0xd0000010
 ```
 
-## 42-user-uart
+## 42-user-uart-putchar
 
 Vamos ahora a intentar resolver el problema de transmitir un carácter por el puerto serie en modo usuario
 
@@ -10235,7 +10235,7 @@ Todavía no he probado si se envía algo por la uart o no... de momento he solve
 SIIIIIIIIIIIIIIIIIIIIIIIIIIII Se imprime la H en el terminal.....   
 Voy a probar fuera del modo debug...
 
-
+SIIII!!! Estupendo!!!
 
 
 -------
