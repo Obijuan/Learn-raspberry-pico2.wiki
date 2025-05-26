@@ -10208,6 +10208,14 @@ but SRAM).
 
 Vamos, que es un error en el store por NO TENER permisos...
 
+Antes de que se produzca el trap leemos el registro de acceso de la uart:
+
+```
+x/1wx 0x400600a0
+0x400600a0:	0x000000fc
+```
+
+Tiene el valor 0xfc... yo estoy escribiendo el 0x03... ¿Qué tal si escribo 0xff?
 
 -------
 
