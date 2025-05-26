@@ -10129,6 +10129,8 @@ isr:
 ```
 Funciona todo perfecto. Voy a depurarlo para familiarizarme con ello y aprender algunas cosas más por el camino, como por ejemplo cómo mostrar la información de los registros csr
 
+Para programar la pico2 con el depurador (grabar un ejecutable) he creado el atajo Ctrl+shift+9 (que estaba libre). Hay que tener el foco en el fichero main, pulsar el atajo y se graba directamente... ¡Muy rápido!
+
 
 
 -------
