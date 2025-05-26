@@ -10393,7 +10393,7 @@ main:
     j monitorv_trap
 ```
 
-## Timer-Riscv
+## 45-mtime
 
 Voy a estudiar el temporizador del RISC-V. Este enlace que he encontrado está MUY BIEN: https://danielmangum.com/posts/risc-v-bytes-timer-interrupts/
 
@@ -10407,6 +10407,70 @@ Leo el registro y se obtiene 0xD... el bit enable está a '1'!!!! Mierda....
 
 He probado a escribir 0x1 en MTIME_CTRL, pero nada... no funciona.... Joder... no consigo que vaya...
 
+Nada... joder... no consigo que vaya....
+
+
+SIIIII!! JODER!! Ya lo tengo!! He tenido que activar el Bit 1 (FULLSPEED). Ahora se actualiza el temporizador en cada ciclo (que creo que es el comportamiento normal)
+
+```asm
+#---------------------------
+#-- Funciones de interfaz
+#---------------------------
+.global _start   #-- Punto de entrada
+
+.include "riscv.h"
+.include "regs.h"
+.include "delay.h"
+.include "uart.h"
+.include "ansi.h"
+
+.section .text
+
+# -- Punto de entrada
+_start:
+
+    #-- Acciones de arranque
+    la sp, __stack_top
+    jal runtime_init
+
+    #-- Establecer el vector de interrupcion
+    la t0, isr_monitor
+    csrw mtvec, t0
+
+main:
+    #-- Configurar perifericos
+    jal led_init
+    jal uart_init
+
+    #-- Encender LED
+    jal led_on
+
+    CLS
+
+    #--- Activar el temporizador del RISCV
+    #--- Que se actualice en cada ciclo
+    li t0, MTIME_CTRL
+    li t1, 0x3
+    sw t1, 0(t0)
+
+loop:
+
+    #-- Leer temporizador del RISCV
+    PRINT "Timer L: "
+    li t0, MTIME
+    lw a0, 0(t0)
+    jal print_hex32
+    NL
+
+    #-- Esperar (espera activa)
+    jal delay
+
+    #-- Repetir 
+    j loop
+```
+
+
+
 -------
 
 (TODO)  
@@ -10416,8 +10480,8 @@ Analizar este ejemplo también: https://github.com/raspberrypi/pico-examples/blo
 
 
 (TODO)
-* Lectura del temporizador del riscv
-* Objetivo: Programa normal que parpadea led. Se fuerza excepcion. El gestor parpadea led a mayor frecuencia
+
+* Interrupción del temporizador del riscv
 * Conexion de 2 leds. Un led parpadea. Cuando el timer genera una interrupcion, se cambia el estado del otro led
 * Kernel de multiplexacion de 2 threads: Cada uno parpadea un led. Cada thread parpadea el led un ratito y llama al servicio de cambio de contexto, que activa el siguiente thread. Este parpadea su led y devuelve control al thread 1
 * Kernel de multiplexacion de 2 threads: Lo mismo, pero ahora el cambio se hace con las interrupciones del temporizador del riscv. Se conmuta de un thread a otro
