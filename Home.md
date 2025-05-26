@@ -10042,6 +10042,11 @@ x/1wx 0xd0000010
 
 Vamos ahora a intentar resolver el problema de transmitir un carácter por el puerto serie en modo usuario
 
+Priimero ponemos en marcha este programa, que enciende el LED, imprime el mensaje "HOLA" en rojo y lo reimprime con cada pulsación de la tecla
+Como he instalado el plugin de la pico2, TENGO UN TERMINAL SERIE INTEGRADO EN VSCODE!! Es la caña!! Esto va a facilitar mucho más las cosas
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-26-img05-monitor.png)  
+
 -------
 
 (TODO)  
