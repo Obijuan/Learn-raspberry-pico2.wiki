@@ -9888,7 +9888,22 @@ OK... ya tengo una primera versión, que he llamado Test (de momento), que me pe
 
 Voy a hacer el programa Blinky con la idea de simularlo en qemu y en la pico2, y así documentar y probar todos los scripts que estoy haciendo
 
+He hecho una primera versión del blinky, que sólo configura el LED y lo enciende. Claro, al probarlo en el simulador PETA: se produce un **segmentation fault**
 
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-26-img01-gdb-vscode.png)  
+
+Esto es debido a que los LEDs están en una región de memoria en la que no hay permisos de escritura. La pregunta ahora es: ¿Cuál es el mapa de memoria? He estado googleando pero no encuentro nada. Parece que para definir el mapa de memoria y perfiéricos hay que usar qemu-system-riscv32. Pero de momento no lo voy a cambiar
+
+Mirando la documentación de qemu-riscv32 he visto que con el parámetro `-d page` se vuelcan las direcciones de memoria asignadas. Así que lo voy a añadirlo a la ejecución de qemu en el fichero tasks.json:
+
+```json
+{
+   "label": "Run QEMU",
+   "type": "shell",
+   "command": "echo 'QEMU started'; qemu-riscv32 -g 3333 -d page ${workspaceFolder}/${relativeFileDirname}/main.elf",
+//--...
+}
+```
 
 
 -------
