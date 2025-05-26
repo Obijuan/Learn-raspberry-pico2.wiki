@@ -10217,6 +10217,8 @@ x/1wx 0x400600a0
 
 Tiene el valor 0xfc... yo estoy escribiendo el 0x03... ¿Qué tal si escribo 0xff?
 
+NADA... joder.... no funciona... su puta madre.... Voy a leer más en el datasheet a ver si descubro algo
+
 -------
 
 (TODO)  
