@@ -10403,6 +10403,10 @@ He hecho un programa para leer el TIMER MTIME... pero siempre se lee 00000000. �
 
 He visto que en el registro MTIME_CTRL sí que hay un bit de enable... pero ¡Está activo en el reset!! Lo voy a imprimir a ver....
 
+Leo el registro y se obtiene 0xD... el bit enable está a '1'!!!! Mierda....
+
+He probado a escribir 0x1 en MTIME_CTRL, pero nada... no funciona....
+
 -------
 
 (TODO)  
