@@ -9882,6 +9882,14 @@ OK... ya tengo una primera versión, que he llamado Test (de momento), que me pe
         },	
 ```
 
+# 2025-05-26
+
+## 41-GDB-blinky
+
+Voy a hacer el programa Blinky con la idea de simularlo en qemu y en la pico2, y así documentar y probar todos los scripts que estoy haciendo
+
+
+
 
 -------
 
