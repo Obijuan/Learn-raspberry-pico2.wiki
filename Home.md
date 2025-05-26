@@ -10232,6 +10232,12 @@ Este código funciona
 
 Todavía no he probado si se envía algo por la uart o no... de momento he solventado este primer error. Voy a depurar a ver qué pasa ahora con la UART...
 
+SIIIIIIIIIIIIIIIIIIIIIIIIIIII Se imprime la H en el terminal.....   
+Voy a probar fuera del modo debug...
+
+
+
+
 -------
 
 (TODO)  
