@@ -10219,6 +10219,19 @@ Tiene el valor 0xfc... yo estoy escribiendo el 0x03... ¿Qué tal si escribo 0xf
 
 NADA... joder.... no funciona... su puta madre.... Voy a leer más en el datasheet a ver si descubro algo
 
+¡¡¡VAAAAMOS!!! Ya he conseguido establecer los bits de ACCESSCTRL_UART0. En el datasheet dice que en todos los registros SALVO los GPIOS, hay que escribir en los 16 bits de mayor peso el valor 0xacce...  y es que JODER... esto está lleno de TRAMPAS!!
+
+Este código funciona
+
+```asm
+#-- Establecer permisos para acceder a la UART 
+    li t0, ACCESSCTRL_UART0
+    li t1, 0xacce00ff
+    sw t1, 0(t0)
+```
+
+Todavía no he probado si se envía algo por la uart o no... de momento he solventado este primer error. Voy a depurar a ver qué pasa ahora con la UART...
+
 -------
 
 (TODO)  
