@@ -10047,6 +10047,10 @@ Como he instalado el plugin de la pico2, TENGO UN TERMINAL SERIE INTEGRADO EN VS
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-26-img05-monitor.png)  
 
+Ahora pasamos a modo usuario, como ya sabemos. El LED se debería encender sin problemas, y se debe producir una excepción al escribir al acceder a la uart. Vamos a comprobarlo
+
+
+
 -------
 
 (TODO)  
