@@ -10174,6 +10174,41 @@ Exactamente al leer el flag de status de la UART:
  lw t1, 0(t0)  
 ```
 
+Siguiendo el manual, para acceder a la uart0 hay que escribir algo como esto:
+
+```asm
+#-- Establecer permisos para acceder a la UART 
+    li t0, ACCESSCTRL_UART0
+    li t1, 0x3
+    sw t1, 0(t0)
+```
+
+Sin embargo, al hacerlo (en modo privilegiado) se produce otra excepción, esta vez de tipo 7:
+
+```
+MSTATUS: 0x00001800
+  TW:   0  (Timeout Wait)
+  MPRV: 0  (Modify PRiVilegde)
+  MPP:  11 (Previous Privilegde level)
+  MPIE: 0  (Previous Interrupt Enable)
+  MIE:  0  (Interrupt enable)
+MCAUSE: 0x00000007
+  INTERRUPT: 0  (Exception(0)/Interrupt(1))
+  CODE:      7  (Cause of the trap)
+```
+
+Según leo en el manual esta es la causa:
+
+```
+0x7 → STORE_FAULT: Store/AMO access fault. A store/AMO failed a PMP
+check, or encountered a downstream bus error. Also set if an AMO is
+attempted on a region that does not support atomics (on RP2350, anything
+but SRAM).
+```
+
+Vamos, que es un error en el store por NO TENER permisos...
+
+
 -------
 
 (TODO)  
