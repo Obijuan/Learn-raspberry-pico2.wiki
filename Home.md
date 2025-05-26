@@ -10401,6 +10401,7 @@ El temporizador del RISC-V NO ESTÁ ACCESIBLE MEDIANTE REGISTROS CSR, sino que e
 
 He hecho un programa para leer el TIMER MTIME... pero siempre se lee 00000000. ¿Habrá algún bit por ahí de start/stop?
 
+He visto que en el registro MTIME_CTRL sí que hay un bit de enable... pero ¡Está activo en el reset!! Lo voy a imprimir a ver....
 
 -------
 
