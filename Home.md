@@ -10397,6 +10397,11 @@ main:
 
 Voy a estudiar el temporizador del RISC-V. Este enlace que he encontrado está MUY BIEN: https://danielmangum.com/posts/risc-v-bytes-timer-interrupts/
 
+El temporizador del RISC-V NO ESTÁ ACCESIBLE MEDIANTE REGISTROS CSR, sino que está mapeado en memoria. Y por tanto NO está estandarizado, sino que depende de la implementación. En el caso de la placa pico2 está mapeado en el SIO
+
+He hecho un programa para leer el TIMER MTIME... pero siempre se lee 00000000. ¿Habrá algún bit por ahí de start/stop?
+
+
 -------
 
 (TODO)  
