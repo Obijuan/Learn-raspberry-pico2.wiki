@@ -10393,6 +10393,10 @@ main:
     j monitorv_trap
 ```
 
+## Timer-Riscv
+
+Voy a estudiar el temporizador del RISC-V. Este enlace que he encontrado está MUY BIEN: https://danielmangum.com/posts/risc-v-bytes-timer-interrupts/
+
 -------
 
 (TODO)  
@@ -10423,3 +10427,4 @@ Analizar este ejemplo también: https://github.com/raspberrypi/pico-examples/blo
 * The Adventures of OS: Making a RISC-V Operating System using Rust: https://osblog.stephenmarz.com/index.html
 * run Linux on the RISC-V cores of the Raspberry Pi Pico 2’s RP2350: https://www.xda-developers.com/linux-risc-v-cores-raspberry-pi-pico-2-rp2350/
 * RISC-V Memory Protection: Diving Deep into the Complexities: https://incoresemi.com/risc-v-memory-protection-diving-deep-into-the-complexities/
+* [RISC-V Bytes: Timer Interrupts](https://danielmangum.com/posts/risc-v-bytes-timer-interrupts/): https://danielmangum.com/posts/risc-v-bytes-timer-interrupts/  
