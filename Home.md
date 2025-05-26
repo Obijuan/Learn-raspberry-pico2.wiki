@@ -10153,6 +10153,20 @@ user_mode_entry:
 
 Y como era de esperar, se ejecuta la excepción
 
+```
+MSTATUS: 0x00000000
+  TW:   0  (Timeout Wait)
+  MPRV: 0  (Modify PRiVilegde)
+  MPP:  00 (Previous Privilegde level)
+  MPIE: 0  (Previous Interrupt Enable)
+  MIE:  0  (Interrupt enable)
+MCAUSE: 0x00000005
+  INTERRUPT: 0  (Exception(0)/Interrupt(1))
+  CODE:      5  (Cause of the trap)
+```
+
+Voy a ejecutarlo paso a paso para ver exactamente donde peta...
+
 -------
 
 (TODO)  
