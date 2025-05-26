@@ -9971,10 +9971,72 @@ loop:
 
 Las funciones que comienzan por `sim_` son iguales que las normales, PERO que escriben en una posición de memoria con permisos, para que no pete. Este programa, al simularlo, no hace nada, claro... no tenemos leds... pero simula perfectamente
 
+Para enviar comando directamente al gdb hay que poner primero la orden `-exec`. Así, por ejemplo, para ver el registro t0 pondríamos esto: `-exec info reg t0`
+
+Para ver una dirección de memoria pondríamos esto:
+
+```
+-exec x/1wx 0x0x2aaac000
+```
+
+Para escribir un valor en la dirección se hace con:
+
+```
+-exec set *(unsigned int*)0x2aaac000 = 0xcafebaca
+```
+
 Ahora vamos a probar este mismo programa pero en hardware real, depurándolo
 
-Si lo cargamos directamente en la pico2 sólo vemos que el LED está encendido. Es porque NO hemos metido pausas entre el encendido y apagado del LED. 
+Si lo cargamos directamente en la pico2 sólo vemos que el LED está encendido. Es porque NO hemos metido pausas entre el encendido y apagado del LED
 
+Lo depuramos. Si vamos paso a paso vemos cómo efectivamente el LED se enciende y se apaga... Esto es muy poderoso!!!
+
+El programa que estamos usando es este:
+
+```asm
+.global _start   #-- Punto de entrada
+
+.section .text
+
+# -- Punto de entrada
+_start:
+
+    #-- Acciones de arranque
+    la sp, __stack_top
+
+main:
+
+    #-- Configurar perifericos
+    jal led_init
+
+loop:
+    jal led_on
+    jal led_off
+    j loop
+```
+
+En este pantallazo se muestra la depuración justo tras encender el LED:
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-26-img04-gdb-vscode.png)  
+
+Lo interesante es que con el gdb podemos cambiar también el LED, escribiendo/lenyendo de la dirección 0xD0000010 (GPIO_OUT)
+
+Con este comando se enciende el LED:
+
+```gdb
+set *(unsigned int *)0xd0000010 = -1
+```
+Y con este se apaga:
+
+```gdb
+set *(unsigned int *)0xd0000010 = 0
+```
+
+También lo podemos leer con:
+
+```gdb
+x/1wx 0xd0000010
+```
 
 -------
 
