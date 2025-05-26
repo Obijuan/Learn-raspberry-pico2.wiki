@@ -10336,7 +10336,7 @@ isr:
 
 En la consola vemos las cadenas "HOLA!", y se reciben correctamente las teclas pulsadas
 
-## 43-traps (II)
+## 43-Monitorv-traps  
 
 Esta es una nueva versión del programa que imprime las TRAPs que ocurren. Ya están cubiertas TODAS las excepciones. Se ha dividido en el programa principal y la aplicación **monitorv-trap**, que está en otro fichero
 
