@@ -10047,7 +10047,6 @@ Analizar este ejemplo también: https://github.com/raspberrypi/pico-examples/blo
 
 
 (TODO)
-* Blinky
 * Acceso a la UART desde el modo usuario
 * Lectura del temporizador del riscv
 * Objetivo: Programa normal que parpadea led. Se fuerza excepcion. El gestor parpadea led a mayor frecuencia
