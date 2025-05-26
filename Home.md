@@ -10038,6 +10038,10 @@ También lo podemos leer con:
 x/1wx 0xd0000010
 ```
 
+## 42-user-uart
+
+
+
 -------
 
 (TODO)  
