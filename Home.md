@@ -10167,6 +10167,13 @@ MCAUSE: 0x00000005
 
 Voy a ejecutarlo paso a paso para ver exactamente donde peta...
 
+Exactamente al leer el flag de status de la UART:
+
+```asm
+ li t0, UART0_UARTF
+ lw t1, 0(t0)  
+```
+
 -------
 
 (TODO)  
