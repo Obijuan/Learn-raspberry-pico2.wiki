@@ -9940,6 +9940,42 @@ Lo simulamos:
 
 Y comprobamos que efectivamente en esa dirección podemos escribir
 
+Este es el programa que vamos a simular:
+
+```asm
+.global _start   #-- Punto de entrada
+
+.section .text
+
+# -- Punto de entrada
+_start:
+
+    #-- Acciones de arranque
+    la sp, __stack_top
+
+main:
+
+    #-- Simulacion: Comprobar si podemos escribir un valor en la memoria
+    li t0, 0x2aaac000
+    li t1, 0xCAFEBACA
+    sw t1, 0(t0)
+
+    #-- Configurar perifericos
+    jal sim_led_init
+
+loop:
+    jal sim_led_on
+    jal sim_led_off
+    j loop
+```
+
+Las funciones que comienzan por `sim_` son iguales que las normales, PERO que escriben en una posición de memoria con permisos, para que no pete. Este programa, al simularlo, no hace nada, claro... no tenemos leds... pero simula perfectamente
+
+Ahora vamos a probar este mismo programa pero en hardware real, depurándolo
+
+Si lo cargamos directamente en la pico2 sólo vemos que el LED está encendido. Es porque NO hemos metido pausas entre el encendido y apagado del LED. 
+
+
 -------
 
 (TODO)  
