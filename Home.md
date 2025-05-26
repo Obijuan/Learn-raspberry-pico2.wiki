@@ -9936,8 +9936,9 @@ main:
 
 Lo simulamos:
 
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-26-img03-gdb-vscode.png)  
 
-
+Y comprobamos que efectivamente en esa dirección podemos escribir
 
 -------
 
