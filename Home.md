@@ -9905,6 +9905,39 @@ Mirando la documentación de qemu-riscv32 he visto que con el parámetro `-d pag
 }
 ```
 
+Al comenzar la simulación en la parte de la derecha vemos que tras arrancar QEMU aparece información sobre la memoria
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Log/Images/2025-05-26-img02-gdb-vscode.png)  
+
+Nos fijamos que hay una región donde la memoria tiene permisos de lectura y escritura. Comienza en: 0x2aaac000
+
+Vamos a hacer un mini-programa para comprobar que efectivamente podemos escribir en esa dirección:
+
+```asm
+.global _start   #-- Punto de entrada
+
+.section .text
+
+# -- Punto de entrada
+_start:
+
+    #-- Acciones de arranque
+    la sp, __stack_top
+
+main:
+
+    #-- Simulacion: Comprobar si podemos escribir un valor en la memoria
+    li t0, 0x2aaac000
+    li t1, 0xCAFEBACA
+    sw t1, 0(t0)
+
+    j .
+```
+
+Lo simulamos:
+
+
+
 
 -------
 
