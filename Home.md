@@ -10941,6 +10941,90 @@ Timer: 00000000-40D0FD0D
 CMP:   00000000-60CDCFC5
 ```
 
+## 48-mtime-measure
+
+El temporizador mide el tiempo en ciclos. En este ejemplo medimos el tiempo que tarda la instrucción 'nop'. En el propio tiempo se mide la lectura del temporizador
+
+```asm
+#---------------------------
+#-- Funciones de interfaz
+#---------------------------
+.global _start   #-- Punto de entrada
+
+.include "riscv.h"
+.include "regs.h"
+.include "delay.h"
+.include "uart.h"
+.include "ansi.h"
+
+.section .text
+
+# -- Punto de entrada
+_start:
+
+    #-- Acciones de arranque
+    la sp, __stack_top
+    jal runtime_init
+
+    #-- Establecer el vector de interrupcion
+    la t0, isr_monitor
+    csrw mtvec, t0
+
+main:
+    #-- Configurar perifericos
+    jal led_init
+    jal uart_init
+
+    #-- Apagar LED
+    jal led_off
+
+    #-- Arrancar temporizador
+    li t0, MTIME_CTRL
+    li t1, 0x3
+    sw t1, 0(t0)
+
+    CLS
+
+loop:
+
+    #-- Comenzar medición
+    li t0, MTIME
+    lw t1, 0(t0)
+
+    #--- Instrucciones a medir
+    nop
+
+    #-- Terminar la medición
+    lw t2, 0(t0)
+
+    #-- Calcular el número de ciclos
+    sub s0, t2, t1
+    PRINT "Ciclos: "
+    mv a0, s0
+    jal print_unsigned_int
+    NL
+
+    jal getchar
+
+    j loop 
+```
+
+Al ejecutarlo primero se indica que tarda 52 ciclos, y el resto de veces 2...
+
+```bash
+Ciclos: 52
+Ciclos: 2
+Ciclos: 2
+Ciclos: 2
+Ciclos: 2
+Ciclos: 2
+Ciclos: 2
+```
+
+¡Esto es debido a la CHACHE!!! Las instrucciones se leen de la memoria flash serie, y por eso tardan mucho. Pero una vez que están cacheadas se ejecutan en 1 ciclo (1 ciclo para nop y otro para la lectura del temporizador)
+
+
+
 -------
 
 (TODO)  
