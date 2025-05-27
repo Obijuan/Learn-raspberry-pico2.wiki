@@ -10895,7 +10895,7 @@ main:
 
 Este es el menú con las nuevas opciones para activar/desactivar el timer. Al apretar 9 se activa el timer y llegan las interrupciones. Al apretar `a` se para el temporizador
 
-```
+```bash
 Test de interrupciones
 Modo actual: MAQUINA
 
