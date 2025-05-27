@@ -10852,6 +10852,95 @@ CMP:   00000000-80127369
 Timer: 00000000-6899EA28
 ```
 
+## 47-monitorv-trap
+
+Integramos la interrupción del timer en la rutina de atención a la interrupción del monitorv-trap
+
+```asm
+#---------------------------
+#-- Funciones de interfaz
+#---------------------------
+.global _start   #-- Punto de entrada
+
+.include "riscv.h"
+.include "regs.h"
+.include "delay.h"
+.include "uart.h"
+.include "ansi.h"
+
+.section .text
+
+# -- Punto de entrada
+_start:
+
+    #-- Acciones de arranque
+    la sp, __stack_top
+    jal runtime_init
+
+    #-- Establecer el vector de interrupcion
+    la t0, isr_monitor
+    csrw mtvec, t0
+
+main:
+    #-- Configurar perifericos
+    jal led_init
+    jal uart_init
+
+    #-- Apagar LED
+    jal led_off
+
+    #-- Ejecutar la aplicacion
+    j monitorv_trap
+```
+
+Este es el menú con las nuevas opciones para activar/desactivar el timer. Al apretar 9 se activa el timer y llegan las interrupciones. Al apretar `a` se para el temporizador
+
+```
+Test de interrupciones
+Modo actual: MAQUINA
+
+1.- Ecall
+2.- Instruccion ilegal
+3.- BREAKPOINT
+4.- LOAD en direccion NO alineada
+5.- STORE en direccion NO alineada
+6.- Pasar a modo usuario
+7.- Acceso a memoria no permitida (Lectura)
+8.- Acceso a memoria no permitida (Escritura)
+9.- Activar temporizador RISCV
+a.- Desactivar temporizador RISCV
+> 9
+Activando timer RISC-V...
+> ----> Interrupción!
+MSTATUS: 0x00001880
+  TW:   0  (Timeout Wait)
+  MPRV: 0  (Modify PRiVilegde)
+  MPP:  11 (Previous Privilegde level)
+  MPIE: 1  (Previous Interrupt Enable)
+  MIE:  0  (Interrupt enable)
+MCAUSE: 0x80000007
+  INTERRUPT: 1  (Exception(0)/Interrupt(1))
+  CODE:      7  (Cause of the trap)
+TIPO: Interrupcion
+TIMER RISCV!!
+Timer: 00000000-206A187D
+CMP:   00000000-4066EABF
+----> Interrupción!
+MSTATUS: 0x00001880
+  TW:   0  (Timeout Wait)
+  MPRV: 0  (Modify PRiVilegde)
+  MPP:  11 (Previous Privilegde level)
+  MPIE: 1  (Previous Interrupt Enable)
+  MIE:  0  (Interrupt enable)
+MCAUSE: 0x80000007
+  INTERRUPT: 1  (Exception(0)/Interrupt(1))
+  CODE:      7  (Cause of the trap)
+TIPO: Interrupcion
+TIMER RISCV!!
+Timer: 00000000-40D0FD0D
+CMP:   00000000-60CDCFC5
+```
+
 -------
 
 (TODO)  
@@ -10862,7 +10951,7 @@ Analizar este ejemplo también: https://github.com/raspberrypi/pico-examples/blo
 
 (TODO)
 
-* Integrar el timer-riscv en el monitorv-trap
+* Estudiar el mtimer (sin interrupciones)
 * Conexion de 2 leds. Un led parpadea. Cuando el timer genera una interrupcion, se cambia el estado del otro led
 * Kernel de multiplexacion de 2 threads: Cada uno parpadea un led. Cada thread parpadea el led un ratito y llama al servicio de cambio de contexto, que activa el siguiente thread. Este parpadea su led y devuelve control al thread 1
 * Kernel de multiplexacion de 2 threads: Lo mismo, pero ahora el cambio se hace con las interrupciones del temporizador del riscv. Se conmuta de un thread a otro
