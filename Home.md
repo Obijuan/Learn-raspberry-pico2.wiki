@@ -10604,6 +10604,8 @@ MEIP: 0x00000080  (External interrupt pending)
   MSIP:  0 (Software interrupt pending)
 ```
 
+El flag salta!! Bien!!! Ahora es el momento de la verdad... vamos a hacer que salte la interrupción y que se encienda el LED (y que se quede en bucle infinito dentro de la interrupción)  
+
 -------
 
 (TODO)  
