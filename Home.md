@@ -10862,6 +10862,7 @@ Analizar este ejemplo también: https://github.com/raspberrypi/pico-examples/blo
 
 (TODO)
 
+* Integrar el timer-riscv en el monitorv-trap
 * Conexion de 2 leds. Un led parpadea. Cuando el timer genera una interrupcion, se cambia el estado del otro led
 * Kernel de multiplexacion de 2 threads: Cada uno parpadea un led. Cada thread parpadea el led un ratito y llama al servicio de cambio de contexto, que activa el siguiente thread. Este parpadea su led y devuelve control al thread 1
 * Kernel de multiplexacion de 2 threads: Lo mismo, pero ahora el cambio se hace con las interrupciones del temporizador del riscv. Se conmuta de un thread a otro
