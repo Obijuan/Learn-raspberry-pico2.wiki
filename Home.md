@@ -10469,7 +10469,140 @@ loop:
     j loop
 ```
 
+# 2025-05-27
 
+## 45-mtime
+
+Antes de activar las interrupciones vamos a comprobar qué pasa con el flag MIP.MTIP que indica que hay una interrupción pendiente del temporizador. Usamos este programa de prueba:.
+
+```asm
+#---------------------------
+#-- Funciones de interfaz
+#---------------------------
+.global _start   #-- Punto de entrada
+
+.include "riscv.h"
+.include "regs.h"
+.include "delay.h"
+.include "uart.h"
+.include "ansi.h"
+
+.section .text
+
+# -- Punto de entrada
+_start:
+
+    #-- Acciones de arranque
+    la sp, __stack_top
+    jal runtime_init
+
+    #-- Establecer el vector de interrupcion
+    la t0, isr_monitor
+    csrw mtvec, t0
+
+main:
+    #-- Configurar perifericos
+    jal led_init
+    jal uart_init
+
+    #-- Apagar LED
+    jal led_off
+
+    CLS
+
+    #--- Activar el temporizador del RISCV
+    #--- Que se actualice en cada ciclo
+    li t0, MTIME_CTRL
+    li t1, 0x3
+    sw t1, 0(t0)
+
+    #-- Configurar el comparador
+    li t0, MTIMECMPH
+    sw zero, 0(t0)
+    li t0, MTIMECMP
+    li t1, 0x40000000
+    sw t1, 0(t0)
+
+    #-- Activar las interrupciones del temporizador
+    li t0, MIE_MTIE
+    csrs mie, t0
+
+
+    #-- Activar las interrupciones globales
+    #li t0, MSTATUS_MIE
+    #csrs mstatus, t0
+
+loop:
+
+     #-- Leer temporizador del RISCV
+    PRINT "Timer: "
+    li t0, MTIMEH
+    lw a0, 0(t0)
+    jal print_hex32
+    PRINT "-"
+    li t0, MTIME
+    lw a0, 0(t0)
+    jal print_hex32
+    NL
+
+    #-- Imprimir el comparador
+    PRINT "CMP:   "
+    li t0, MTIMECMPH
+    lw a0, 0(t0)
+    jal print_hex32
+    PRINT "-"
+    li t0, MTIMECMP
+    lw a0, 0(t0)
+    jal print_hex32
+    NL
+
+    jal print_mip
+    NL
+    NL
+
+    #-- Esperar (espera activa)
+    jal delay
+    jal delay
+
+    #-- Repetir 
+    j loop
+```
+
+Este es el resultado. El contador se va incrementando y cuando supera al comparador, se activa el bit MTIP. No salta la interrupción porque no están habilitadas las globales todavía (MSTATUS.MIE)  
+
+```asm
+Timer: 00000000-00032C93
+CMP:   00000000-40000000
+MEIP: 0x00000000  (External interrupt pending)
+  MEIE:  0 (External interrupt enable)
+  MTIP:  0 (Timer interrupt pending)
+  MSIP:  0 (Software interrupt pending)
+
+[...]
+
+Timer: 00000000-39A0145F
+CMP:   00000000-40000000
+MEIP: 0x00000000  (External interrupt pending)
+  MEIE:  0 (External interrupt enable)
+  MTIP:  0 (Timer interrupt pending)
+  MSIP:  0 (Software interrupt pending)
+
+
+Timer: 00000000-41DB10D6
+CMP:   00000000-40000000
+MEIP: 0x00000080  (External interrupt pending)
+  MEIE:  0 (External interrupt enable)
+  MTIP:  1 (Timer interrupt pending)
+  MSIP:  0 (Software interrupt pending)
+
+
+Timer: 00000000-4A160D4C
+CMP:   00000000-40000000
+MEIP: 0x00000080  (External interrupt pending)
+  MEIE:  0 (External interrupt enable)
+  MTIP:  1 (Timer interrupt pending)
+  MSIP:  0 (Software interrupt pending)
+```
 
 -------
 
