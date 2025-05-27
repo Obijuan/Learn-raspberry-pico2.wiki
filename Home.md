@@ -11023,6 +11023,9 @@ Ciclos: 2
 
 ¡Esto es debido a la CHACHE!!! Las instrucciones se leen de la memoria flash serie, y por eso tardan mucho. Pero una vez que están cacheadas se ejecutan en 1 ciclo (1 ciclo para nop y otro para la lectura del temporizador)
 
+A partir de ahora ya puedo medir lo que tardan las cosas...
+
+También he implementado la función print_unsigned_int
 
 
 -------
@@ -11035,7 +11038,6 @@ Analizar este ejemplo también: https://github.com/raspberrypi/pico-examples/blo
 
 (TODO)
 
-* Estudiar el mtimer (sin interrupciones)
 * Conexion de 2 leds. Un led parpadea. Cuando el timer genera una interrupcion, se cambia el estado del otro led
 * Kernel de multiplexacion de 2 threads: Cada uno parpadea un led. Cada thread parpadea el led un ratito y llama al servicio de cambio de contexto, que activa el siguiente thread. Este parpadea su led y devuelve control al thread 1
 * Kernel de multiplexacion de 2 threads: Lo mismo, pero ahora el cambio se hace con las interrupciones del temporizador del riscv. Se conmuta de un thread a otro
