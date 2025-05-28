@@ -11027,6 +11027,55 @@ A partir de ahora ya puedo medir lo que tardan las cosas...
 
 También he implementado la función print_unsigned_int
 
+# 2025-05-28
+
+## 49-mtime-leds-blink
+
+Ya tengo un ejemplo de "concurrencia". El programa principal hace parpadear 2 leds, de manera alterna. Mediante interrupciones se hace parpadear el led de test de la pico2, usando el temporizador del riscv
+
+Toda la lógica la he metido en el módulo mtime.s
+
+El programa principal llama a las funciones de este modulo:
+
+```asm
+#---------------------------
+#-- Funciones de interfaz
+#---------------------------
+.global _start   #-- Punto de entrada
+
+.include "riscv.h"
+.include "regs.h"
+.include "delay.h"
+.include "led.h"
+.include "uart.h"
+.include "ansi.h"
+
+.section .text
+
+# -- Punto de entrada
+_start:
+
+    #-- Acciones de arranque
+    la sp, __stack_top
+    jal runtime_init
+
+main:
+    #-- Configurar perifericos
+    jal led_init
+    LED_INIT(2)
+    LED_INIT(3)
+    jal uart_init
+
+    #-- Estados iniciales de los LEDs
+    jal led_off
+    LED_ON(2)
+    LED_OFF(3)
+
+    #-- ¡Que comiencen las pruebas!
+    j mtime_main_test
+```
+
+
 
 -------
 
