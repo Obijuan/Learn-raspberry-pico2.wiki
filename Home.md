@@ -11077,6 +11077,9 @@ main:
 
 He añadido las nuevas funciones que permite configurar y usar cualquier LED, no solo el de test
 
+## Kernel de multiplexación de procesos
+
+Llega el momento de frikear a otro nivel. Voy a estudiar e implementar un kernel de multiplexación de procesos, que permita ejecutar concurrentemente dos procesos independientes. El kernel pasará el control de uno a otro. Lo voy a implementar desde cero, paso a paso
 
 -------
 
