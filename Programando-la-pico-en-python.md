@@ -20,6 +20,11 @@ Para configurar micro-python nos vamos a la pestaña de **interpreter** y pincha
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Libro-programando-la-pico-python/Images/ch2-03-thonny-configure.png)  
 
+Se nos abre una ventana nueva. Ponemos la pico2 en modo **bootloader**. Seleccionamos la **Pico2** y pinchamos en **Install**
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Libro-programando-la-pico-python/Images/ch2-04-thonny-configure.png)  
+
+
 
 
 🚧 (DEBUG) 🚧
