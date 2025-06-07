@@ -40,6 +40,17 @@ Desde la configuración vamos a cambiar **el tema** para que sea **Dark**:
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Libro-programando-la-pico-python/Images/ch2-08-thonny-dark.png)  
 
+Ahora ya podemos probar Micropython. Escrimos es programa en la **consola** (en el intérprete)
+
+```python
+from machine import Pin
+led = Pin("LED", Pin.OUT)
+led.on()
+```
+
+¡Se enciende el LED!
+
+La verdad es que para hacer pruebas rápidas mola mucho!!!!
 
 🚧 (DEBUG) 🚧
 
