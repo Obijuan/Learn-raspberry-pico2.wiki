@@ -14,6 +14,8 @@ El entorno que usan en el libro es [Thonny](https://thonny.org/). Se puede insta
 
 Para configurarlo para la pico nos vamos a **Tools/Options**...  Se abre el menú de preferencias
 
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Libro-programando-la-pico-python/Images/ch2-02-thonny-configure.png)  
+
 
 
 🚧 (DEBUG) 🚧
