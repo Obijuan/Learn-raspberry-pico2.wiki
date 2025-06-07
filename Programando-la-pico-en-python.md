@@ -54,6 +54,35 @@ La verdad es que para hacer pruebas rápidas mola mucho!!!!
 
 Lo interesante es que se escribe en el **intérprete** interactivo
 
+## Capítulo 3
+
+Seguimos probando ejemplo en la consola
+
+* Ejemplo 1:
+```python
+>>> from random import randint
+>>> randint(1, 6)
+5
+>>> 
+```
+
+* Ejemplo 2:
+```python
+>>> x = 10
+>>> x
+10
+>>> 
+```
+* Ejemplo 3:
+```python
+>>> x + 10
+20
+>>> x = x + 1
+>>> x
+11
+>>>
+```
+
 
 
 🚧 (DEBUG) 🚧
