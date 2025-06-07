@@ -16,6 +16,10 @@ Para configurarlo para la pico nos vamos a **Tools/Options**...  Se abre el men�
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Libro-programando-la-pico-python/Images/ch2-02-thonny-configure.png)  
 
+Para configurar micro-python nos vamos a la pestaña de **interpreter** y pinchamos en **Install or update MicroPython**
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Libro-programando-la-pico-python/Images/ch2-03-thonny-configure.png)  
+
 
 
 🚧 (DEBUG) 🚧
