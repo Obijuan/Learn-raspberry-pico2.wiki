@@ -92,7 +92,15 @@ Seguimos probando ejemplo en la consola
 >>> 
 ```
 
+* Ejemplo 5:
 
+```python
+>>> c = 20
+>>> f = (c * 9/5) + 32
+>>> f
+68.0
+>>>
+```
 
 
 
