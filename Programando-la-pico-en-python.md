@@ -36,7 +36,9 @@ Cerramos la ventana y también la de configuración, y nos aparece la ventana pr
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Libro-programando-la-pico-python/Images/ch2-07-thonny-micropython.png)  
 
+Desde la configuración vamos a cambiar **el tema** para que sea **Dark**:
 
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Libro-programando-la-pico-python/Images/ch2-08-thonny-dark.png)  
 
 
 🚧 (DEBUG) 🚧
