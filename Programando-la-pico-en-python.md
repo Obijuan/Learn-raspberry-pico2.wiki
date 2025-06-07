@@ -24,6 +24,10 @@ Se nos abre una ventana nueva. Ponemos la pico2 en modo **bootloader**. Seleccio
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Libro-programando-la-pico-python/Images/ch2-04-thonny-configure.png)  
 
+Se comienza la descarga del firmware y su grabación en la pico2
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Libro-programando-la-pico-python/Images/ch2-05-thonny-configure-installing.png)  
+
 
 
 
