@@ -10,6 +10,10 @@ El libro lo he comprado en Amazon, en este enlace: https://www.amazon.es/dp/1739
 
 El entorno que usan en el libro es [Thonny](https://thonny.org/). Se puede instalar con `sudo apt install python3-tk thonny`. La versión que tengo instalada es la 4.0.1 (aunque la última, que se instala con pip install, es la versión 4.1.7)
 
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Libro-programando-la-pico-python/Images/ch2-01-thonny-ini.png)  
+
+Para configurarlo para la pico nos vamos a **Tools/Options**...  Se abre el menú de preferencias
+
 
 
 🚧 (DEBUG) 🚧
