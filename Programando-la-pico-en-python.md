@@ -83,6 +83,17 @@ Seguimos probando ejemplo en la consola
 >>>
 ```
 
+* Ejemplo 4:
+
+```python
+>>> x += 10
+>>> x
+21
+>>> 
+```
+
+
+
 
 
 🚧 (DEBUG) 🚧
