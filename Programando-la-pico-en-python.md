@@ -28,6 +28,14 @@ Se comienza la descarga del firmware y su grabación en la pico2
 
 ![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Libro-programando-la-pico-python/Images/ch2-05-thonny-configure-installing.png)  
 
+Al terminar, y si todo ha ido bien, esta es al pantalla que veremos:
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Libro-programando-la-pico-python/Images/ch2-06-thonny-configure-installing-done.png)  
+
+Cerramos la ventana y también la de configuración, y nos aparece la ventana principal donde podemos ver que MicroPython aparece en la ventana inferior (la consola)
+
+![](https://github.com/Obijuan/Learn-raspberry-pico2/blob/main/wiki/Libro-programando-la-pico-python/Images/ch2-07-thonny-micropython.png)  
+
 
 
 
