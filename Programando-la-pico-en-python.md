@@ -52,5 +52,9 @@ led.on()
 
 La verdad es que para hacer pruebas rápidas mola mucho!!!!
 
+Lo interesante es que se escribe en el **intérprete** interactivo
+
+
+
 🚧 (DEBUG) 🚧
 
